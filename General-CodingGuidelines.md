@@ -1,0 +1,200 @@
+This document provides the general coding guidelines for C++ code in the OpenSpace project. The guidelines are based on these [guidelines](http://geosoft.no/development/cppstyle.html), but were adapted and modified. Following this document ensures a common coding style for the project. Each developer using their own guidelines will quickly lead to fragmented code and decrease readability and maintainability. That said, it is important to note that these guidelines are not hard and fast rules and are meant for the general case. Please note rule #1; if, in a specific situation, the application of a rule would make the source code less readable it is advised to not follow the rule.
+
+## 1. Violations to the guidelines are allowed if it enhances readability of the code ##
+The main goal of these guidelines is to improve readability and thereby the understanding, the maintainability, and general quality of the code. It is impossible to cover all the specific cases in a general guide and the programmer should be flexible. However, the guidelines should be followed as closely as possible without sacrificing readability.
+
+## 2. Class and method headers must include Doxygen comments ##
+
+## 3. Enumerations should not be in upper case and should be strongly typed ##
+If there is no inherent mapping to integer types, the first value should be manually set to be equal to 0. If possible, prefer strongly typed enumerations for type safety. Setting the first value to 0 will force the values to be consecutive integers and therefore any switch statement will be very efficient. The strongly typed enumerations introduced in C++11 will prevent misuse in client code. If a strongly typed enumeration is not possible (due to mixing with outside code, each enumerated type should contain the enum name as a prefix. This makes it easy to find values for that type as the code completion of any IDE will suggest them.
+{{{
+```cpp
+enum Color {
+    ColorRed = 0,
+    ColorGreen,
+    ...
+}
+enum class Color {
+    Red = 0,
+    Green,
+    ...
+}
+```
+
+## 4. Names for methods or functions must be verbs and written in CamelCase starting with lower case ##
+Methods should be named in such a way that, if applied to a properly named variable, it makes as much grammatical sense as possible. If two methods only differ in the fact that one will return a modified copy while the other changes and object in-place, the passive and active form of the verb should be used respectively
+```vector.normalize(vector)`vs. `normalizedVector = vector.normalized()```
+
+## 5. Names representing namespaces must be all lowercase and must not be nested deeper than two levels ##
+
+## 6. Abbreviations and acronyms must not be uppercase when used as name ##
+```cpp
+exportHtmlSource(); // NOT: exportHTMLSource();
+openDvdPlayer();    // NOT: openDVDPlayer();
+```
+Using all uppercase for the base name will give conflicts with the naming conventions given above. A variable of this type would have to be named dVD, hTML etc. which obviously is not very readable. Another problem is illustrated in the examples above; When the name is connected to another, the readability is seriously reduced; the word following the abbreviation does not stand out as it should.
+
+## 7. Private class variables must have underscore prefix ##
+```cpp
+class SomeClass {
+private:
+  int _depth;
+};
+```
+Apart from its name and its type, the scope of a variable is its most important feature. Indicating class scope by using underscores makes it easy to distinguish class variables from local variables. There are two side effects of the underscore naming convention; first, it simplifies searching for member variables as code completion will list all member variables if ￼`_` is entered. Second, it nicely resolves the problem of finding reasonable variable names for setter methods and constructors:
+```cpp
+void setDepth(int depth) {
+  _depth = depth;
+}
+```
+
+## 8. Variables with a large scope should have long names, variables with a small scope can have short names ##
+Obviously this is just a rule of thumb. Scratch variables used for temporary storage or indices are best kept short. A programmer reading such variables should be able to assume that its value is not used outside of a few lines of code.
+
+## 9. The name of the object is implicit, and should be avoided in a method name ##
+```cpp
+line.getLength();   // NOT: line.getLineLength();
+```
+The latter seems natural in the class declaration, but proves superfluous in use, as shown in the example.
+
+## 10. The terms get/set must be used where an attribute is accessed. The prefix ’get’ must be omitted in case the value is returned. ’get’ is only to be used when the value is returned in a referenced parameter ##
+```cpp
+name = employee.name();
+employee.setName(name);
+string name;
+employee.getName(name);
+value = matrix.element(2, 4);
+matrix.setElement(2, 4, value);
+float value;
+matrix.getElement(2, 4, value);
+```
+The preferred way is returning the value directly, returning by reference should only be a last resort.
+
+## 11. The term `compute` should be used in methods where something is computed. The term `find` can be used in methods where something is looked up ##
+```cpp
+valueSet->computeAverage();
+matrix->computeInverse();
+```
+Give the reader the immediate clue that `compute` is a potentially time-consuming operation, and if used repeatedly, he might consider caching the result, while `find` is a fairly cheap operation.
+
+## 12. The term initialize/deinitialize should be used where an object or a concept is established/destroyed ##
+```cpp
+printer.initializeFontSet();
+printer.deinitializeDriverConnection();
+```
+The American English `initialize` should be preferred over the British English `initialise`. Abbreviation `init` should be avoided. The distinction if work should be done in the constructor/destructor or initialize/deinitialize is not easy to make, but as a rule of thumb: The more expensive and the more sideeffects a method has, the more likely it belongs in the `initialize` method. It makes reusing code between different constructors easier (if no delegating constructors are used).
+
+## 13. The prefix `n` should be used for variables representing a number of objects ##
+```cpp
+nPoints, nLines
+```
+
+## 14. The suffix `i` should be used for variables representing an entity number ##
+`iTable`, `iEmployee`
+This effectively makes these variables named iterators
+
+## 15. The prefixes `is`, `has`, `should`, or `can` should be used for boolean variables and methods ##
+`isSet`, `isVisible`, `isFinished`, `isFound`, `isOpen`
+Using the `is` prefix solves a common problem of choosing bad boolean names like `status` or `flag`. `isStatus` or `isFlag` simply doesn’t fit, and the programmer is forced to choose more meaningful names. There are a few alternatives to the is prefix that fit better in some situations. These are the `has`, `can`, and `should` prefixes:
+```cpp
+bool hasLicense();
+bool canEvaluate();
+bool shouldSort();
+```
+
+## 16. Abbreviations in names must be avoided ##
+```cpp
+computeAverage();   // NOT: compAvg();
+```
+There are two types of words to consider. First are the common words listed in the dictionary. These must never be abbreviated. Never write: `cmd` instead of `command`, `cp` instead of `copy`, `init` instead of `initialize` etc. Then, there are domain specific phrases that are more naturally known through their abbreviations/acronym. These phrases should be kept abbreviated. Never write:
+`HypertextMarkupLanguage` instead of `html`, `CentralProcessingUnit` instead of `cpu`, etc.
+
+## 17. Naming pointers specifically must be avoided ##
+```cpp
+Line* line; // NOT: Line* pLine;
+            // NOT: Line* linePtr;
+```
+Many variables in a C/C++ environment are pointers, so a convention like this is almost impossible to follow. Only when the actual type of an object is of special significance, the name should emphasize the type.
+
+## 18. Negated boolean variable names should be avoided ##
+```cpp
+bool isError; // NOT: isNoError
+bool isFound; // NOT: isNotFound
+```
+The problem arises when such a name is used in conjunction with the logical negation operator as this results in a double negative. It is not immediately apparent what `isNotFound` means.
+
+## 19. All definitions should reside in source files ##
+```cpp
+class MyClass {
+public:
+  int getValue () { return _value; }  // NO!
+  ...
+private:
+  int _value;
+}
+```
+The header files should declare an interface and the source file should implement it. Exceptions can be: simple accessor methods that don’t perform any logic and can be inlined, template classes, template functions, among others. The implementations of those methods should go in a `*.inl` file that is included in the header file and is included at the bottom of the header file. The `inl` file does not require an include guard as it should never be included directly except in the header file it belongs to.
+
+## 20. File content must be kept within 90 columns ##
+90 columns on a moderate font size allows two source files to be opened side-by-side. Sticking to a fixed, manually enforced linebreak improves readability when unintentional line breaks are avoided when passing files between programmers.
+
+## 21. `#include` statements should be at the top of the file, sorted and grouped ##
+Sorted by their hierarchical position in the system and sorted by name with low level files included last. In our project, this means first the parent header (if it is a `cpp` file), then all `openspace` headers, then `ghoul` headers, then all other headers, each group sorted by name.
+```cpp
+#include "com/company/ui/PropertiesDialog.h"
+
+#include "com/company/ui/MainWindow.h"
+#include <qt/qbutton.h>
+#include <qt/qtextfield.h>
+#include <fstream>
+#include <iomanip>
+```
+In addition to showing the individual include files, it also gives a clue about the modules that are involved in the source file. Include file paths must never be absolute. A `cpp` file should always include it’s accompanying header file first and separate the other includes by an empty line.
+
+## 22. The parts of a class must be sorted `public`, `protected` and `private` ##
+Not applicable sections should be left out. The ordering is ”most public first” so people who only wish to use the class can stop reading when they reach the protected/private sections.
+
+## 23. Type conversions must always be done explicitly ##
+Don’t rely on implicit type conversion.
+```cpp
+floatValue = static_cast<float>(intValue); // NOT: floatValue = intValue;
+```
+
+## 24. Implicit test for `0` should not be used other than for boolean variables and pointers ##
+```cpp
+if (nLines != 0) // NOT: if (nLines)
+if (value != 0.0) // NOT: if (value)
+```
+Using an explicit test, the statement gives an immediate clue of the type being tested. Testing pointers for `nullptr` is so common that it can be used.
+
+## 25. Complex conditional expressions must be avoided. Introduce constant temporary boolean variables instead ##
+```cpp
+bool isFinished = (elementNo < 0) || (elementNo > maxElement);
+bool isRepeatedEntry = elementNo == lastElement;
+if (isFinished || isRepeatedEntry) {
+... }
+// NOT:
+if ((elementNo < 0) || (elementNo > maxElement)||
+     elementNo == lastElement) {
+  ...
+}
+```
+By assigning boolean variables to expressions, the program gets automatic documentation. The construction will be easier to read, debug, and maintain.
+
+## 26. Executable statements in conditionals must be avoided ##
+```cpp
+File* fileHandle = open(fileName, "w");
+if (!fileHandle) {
+... }
+// NOT:
+if (!(fileHandle = open(fileName, "w"))) {
+... }
+```
+## 27. The use of magic values in the code should be avoided ##
+Numbers other than `0`, `1`, or `-1` should be declared as named constants instead. The same holds true for string constants, refactoring is made easier if they are defined as a constant.
+
+## 28. `nullptr` must be used instead of `0` or `NULL` for declaring null pointer ##
+`NULL` is part of the standard C library, but is made obsolete in C++ and `0` has a double meaning as an integer and the null pointer. Use the C++11 `nullptr` instead.
+
+## 29. Use `//` for all comments, including multi-line comments ##
+Using `//` comments ensure that it is always possible to comment out entire sections of a file using /\* \*/ for debugging purposes etc. Please note that his rule does not apply to the Doxygen comments in the header, as we use the variant that starts with `/**`
