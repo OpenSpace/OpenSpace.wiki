@@ -28,6 +28,10 @@ Welcome to the OpenSpace wiki!
 
 [[Building GDAL|Ext/GDAL]]
 
+[[C++ Core Guidelines|Misc/CoreGuidelines]]
+
+[[Exception Handling|Misc/ExceptionHandling]]
+
 ## Theses ##
 | Year | Person | Location | Title | Thesis |
 | --- | --- | --- | --- | --- |
