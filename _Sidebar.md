@@ -1,4 +1,4 @@
-* General 
+* [General](https://github.com/OpenSpace/OpenSpace/wiki)
  * [[Getting Started Guide|General/GettingStartedGuide]]
  * [[Coding Guidelines|General/CodingGuidelines]]
  * [[OpenSpace Layout|General/OpenSpaceLayout]]
