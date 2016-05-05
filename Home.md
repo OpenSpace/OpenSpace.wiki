@@ -22,7 +22,7 @@ Welcome to the OpenSpace wiki!
 
 [[Configuration File|Concepts/ConfigurationFile]]
 
-# Misc #
+## Misc ##
 
 [[GPU Issues|Misc/GPUIssues]]
 
