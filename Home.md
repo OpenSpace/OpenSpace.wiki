@@ -1,0 +1,40 @@
+Welcome to the OpenSpace wiki!
+
+## General ##
+
+[[Getting Started Guide|General/GettingStartedGuide]]
+
+[[Coding Guidelines|General/CodingGuidelines]]
+
+[[OpenSpace Layout|General/OpenSpaceLayout]]
+
+## Concepts ##
+
+[[Lua Scripting|Concepts/LuaScripting]]
+
+[[Path Tokens|Concepts/PathTokens]]
+
+[[Scene Files|Concepts/SceneFiles]]
+
+[[Properties|Concepts/Properties]]
+
+[[Modules|Concepts/Modules]]
+
+[[Configuration File|Concepts/ConfigurationFile]]
+
+# Misc #
+
+[[GPU Issues|Misc/GPUIssues]]
+
+[[Building GDAL|Ext/GDAL]]
+
+## Theses ##
+| Year | Person | Location | Title | Thesis |
+| --- | --- | --- | --- | --- |
+| 2013 | Martin Törnros | CCMC | Interactive Visualization of Space Weather Data | [link](http://liu.diva-portal.org/smash/get/diva2:667227/FULLTEXT01.pdf) |
+| 2014 | Victor Sand    | CCMC | Dynamic Visualization of Space Weather Data     | [link](http://liu.diva-portal.org/smash/get/diva2:763094/FULLTEXT01.pdf) |
+| 2014 | Hans-Christian Helltegen | CCMC | Visualizing Space Weather: Acquiring and Rendering Data of Earth's Magnetosphere |
+| 2015 | Anton Arbring | AMNH | Public Dissemination of Deep Space Missions through Immersive Visualization |
+| 2015 | Tomas Forsyth Rosin & Emil Axelsson | CCMC | Spatial­temporal Multi­modal Visualization of Volumetric Simulation and In Situ Satellite Data |
+
+
