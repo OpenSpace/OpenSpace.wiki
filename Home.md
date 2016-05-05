@@ -28,9 +28,9 @@ Welcome to the OpenSpace wiki!
 
 [[Building GDAL|Ext/GDAL]]
 
-[[C++ Core Guidelines|Misc/CoreGuidelines]]
+[C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
 
-[[Exception Handling|Misc/ExceptionHandling]]
+[Exception Handing](https://isocpp.org/wiki/faq/exceptions)
 
 ## Theses ##
 | Year | Person | Location | Title | Thesis |
