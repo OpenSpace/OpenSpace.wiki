@@ -1,0 +1,13 @@
+On this page, we can track the GPUs on which see different issues or which work.
+
+## Working  ##
+| Manufacturer | Model              | Driver Version | Operating System |
+|--------------|--------------------|----------------|------------------|
+| Nvidia       | GeForce GTX 980 Ti | 358.91         |                  |
+| Nvidia       | GeForce GTX 670    | 364.72         | Windows 7        |
+| Nvidia       | Quadro K5000       | 331.82         | Windows 7        |
+
+## Faulty #
+| Manufacturer | Model       | Driver Version | Operating System | Issue |
+|--------------|-------------|----------------|------------------|-------|
+| Nvidia       | Quadro 4000 | 354.56         |                  | Flickering in the anti aliasing, program crash due to high memory usage when scaling up the window (framebuffers allocates too much memory?) |
