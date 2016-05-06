@@ -8,6 +8,8 @@ Welcome to the OpenSpace wiki!
 
 [[OpenSpace Layout|General/OpenSpaceLayout]]
 
+[[FAQ|General/FAQ]]
+
 ## Concepts ##
 
 [[Lua Scripting|Concepts/LuaScripting]]
