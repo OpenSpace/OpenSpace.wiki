@@ -11,3 +11,4 @@ On this page, we can track the GPUs on which see different issues or which work.
 | Manufacturer | Model       | Driver Version | Operating System | Issue |
 |--------------|-------------|----------------|------------------|-------|
 | Nvidia       | Quadro 4000 | 354.56         |                  | Flickering in the anti aliasing, program crash due to high memory usage when scaling up the window (framebuffers allocates too much memory?) |
+| Nvidia       | Quadro 5000 | 340.96         | Linux            | See between triangle edges on geometrys. Only for AbufferRenderer. |
