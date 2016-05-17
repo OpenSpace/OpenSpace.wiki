@@ -35,7 +35,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Configure and generate your CMake files
 - Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your git repository
-- Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace bin dir>/bin/openspace/Debug/`
+- Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace git repo>/bin/openspace/Debug/`
 
 
 #### Notes
