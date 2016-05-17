@@ -3,7 +3,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
-1. [Notes](#notes-on-the-tools-used)
+1. [Notes](#notes)
 
 ## SGCT
 - `brew install glew`
