@@ -19,6 +19,10 @@
   - [Qt](http://www.qt.io/download) A multi-platform GUI library. If you decide to build Qt manually, [[here|Ext/Qt]] are instructions on how to build Qt 5 on Windows.
 
 # 3. Compiling #
+### How-To's & Walkthroughs ###
+1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
+
+### General Guide ###
 1. Clone the Git repository
 2. Check-out the appropriate branch (```master``` for the latest stable version, ```develop``` includes the latest changes). (read the [Branching Model](http://nvie.com/posts/a-successful-git-branching-model) for more information about the branches)
 3. Start CMake and configure using the ```CMakeLists.txt``` file in the OpenSpace directory
