@@ -8,8 +8,6 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 ## SGCT
 - `brew install glew`
 - `brew install nasm`
-- `brew install open-scene-graph`
-- If the Homebrew version of Open Scene Graph isn't compatible with your version of OS X, download the [latest stable source code](http://www.openscenegraph.org/index.php/download-section/stable-releases) and build it using CMake. It may be necessary to manually set the CMake variable `CMAKE_OSX_SYSROOT` to the Xcode Mac SDK (something like `/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/`)
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`
 - Create a `build` directory. Your Xcode project file will live here
