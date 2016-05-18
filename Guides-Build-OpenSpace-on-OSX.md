@@ -24,6 +24,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 ### OpenSpace
 - `brew install boost`
+- `brew install freeimage`
 - `brew install qt5`
 - Homebrew may not link Qt5 by default: it will prompt you to
     `brew link qt5`
@@ -45,6 +46,9 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 #### Notes
 ##### Homebrew
 - If you haven't, [install it, use it](http://brew.sh/).
+
+##### FreeImage
+- You could also brew [DevIL](http://openil.sourceforge.net/) or install [SOIL](http://www.lonesock.net/soil.html), but [FreeImage](http://freeimage.sourceforge.net/) is most actively maintained
 
 ##### ccmake
 - `ccmake` is the curses interface to CMake.
