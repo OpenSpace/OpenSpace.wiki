@@ -17,7 +17,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
-- Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`
+- Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`. If a build error occurs with the file `<sgct build>/lib/mac_cpp11/merge_libs_xcode.sh`, then give it executable permissions.
 - Your source code and bin directory will be in your build directory
 
 ### OpenSpace
