@@ -8,7 +8,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 ## SGCT
 - `brew install glew`
 - `brew install nasm`
-- Install OpenSceneGraph. Try `brew install open-scene-graph` first. If the homebrew version doesn't work with your version of OS X, then download the [latest stable source code](http://www.openscenegraph.org/index.php/download-section/stable-releases) and build it (using CMake in the same manner as elsewhere on this page). It may be necessary to manually set the CMake variable CMAKE_OSX_SYSROOT to the Xcode Mac SDK (something like /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/).
+- `brew install open-scene-graph` If the homebrew version doesn't work with your version of OS X, download the [latest stable source code](http://www.openscenegraph.org/index.php/download-section/stable-releases) and build it using CMake. It may be necessary to manually set the CMake variable `CMAKE_OSX_SYSROOT` to the Xcode Mac SDK (something like `/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/`)
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`
 - Create a `build` directory. Your Xcode project file will live here
@@ -18,7 +18,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
 - `chmod a+x <build dir>/lib/mac_cpp11/merge_libs_xcode.sh` to prevent an access error during the build.
-- Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`.
+- Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your build directory
 
 ### OpenSpace
