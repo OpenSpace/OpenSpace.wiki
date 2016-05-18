@@ -12,7 +12,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <sgct git repo>`[*](#cmake)
+    `ccmake -G Xcode <sgct git repo>`[*](#ccmake)
 - Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
@@ -30,7 +30,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <openspace git repo>`[*](#cmake)
+    `ccmake -G Xcode <openspace git repo>`[*](#ccmake)
 - Run configure in CMake
 - Set `SGCT_ROOT_DIR` to the SGCT repository directory
 - Set `SGCT_LIBRARY` to `${SGCT_ROOT_DIR}/lib` if it doesn't find it
