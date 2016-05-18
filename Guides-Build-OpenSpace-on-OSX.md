@@ -8,16 +8,17 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 ## SGCT
 - `brew install glew`
 - `brew install nasm`
-- `brew install open-scene-graph`
+- Install OpenSceneGraph. Try `brew install open-scene-graph` first. If the homebrew version doesn't work with your version of OS X, then download the [latest stable source code](http://www.openscenegraph.org/index.php/download-section/stable-releases) and build it (using CMake in the same manner as elsewhere on this page). It may be necessary to manually set the CMake variable CMAKE_OSX_SYSROOT to the Xcode Mac SDK (something like /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk/).
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
     `ccmake -G Xcode <sgct git repo>`
+- Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
-- Configure and generate your CMake files
+- Generate your CMake files
 - Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`
-- Your source code and bin directory will be in your git repository
+- Your source code and bin directory will be in your build directory
 
 ### OpenSpace
 - `brew install boost`
@@ -25,14 +26,15 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Homebrew may not link Qt5 by default: it will prompt you to
     `brew link qt5`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
-    `git checkout --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`
+    `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
     `ccmake -G Xcode <openspace git repo>`
+- Run configure in CMake
 - Set `SGCT_ROOT_DIR` to the SGCT repository directory
 - Set `SGCT_LIBRARY` to `${SGCT_ROOT_DIR}/lib` if it doesn't find it
 - Toggle `ON` the `OPENSPACE_MODULE_NEWHORIZONS`
-- Configure and generate your CMake files
+- Generate your CMake files
 - Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your git repository
 - Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace git repo>/bin/openspace/Debug/`
@@ -56,6 +58,6 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 ##### git
 - You might find it easier to [use SSH](https://help.github.com/articles/generating-an-ssh-key/) instead of HTTPS, especially if you're using Two-Factor Authentication with GitHub .
-- If you use the command line interface for `git`, remember that OpenSpace has many submodules. You'll want to `git checkout --recursive` and/or use the `git submodule` commands. The `submodule` commands will need to be run in both the main repository and `ext/ghoul`.
+- If you use the command line interface for `git`, remember that OpenSpace has many submodules. You'll want to `git clone --recursive` and/or use the `git submodule` commands. The `submodule` commands will need to be run in both the main repository and `ext/ghoul`.
 - Feel free to use a git client app instead, like Xcode or [SourceTree](https://www.sourcetreeapp.com/). Make sure you get your submodules though.
 - Did I mention to make sure you get your submodules?
