@@ -1,4 +1,4 @@
-#OSX Build with Xcode & Homebrew
+#OSX Build with Xcode & Homebrew[*](#homebrew)
 The Few-Frills How-To for building on OSX. You like working in the shell and aren't quite sure where to start? This guide is for you.
 
 1. Build [SGCT](#sgct)
@@ -9,10 +9,10 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - `brew install glew`
 - `brew install nasm`
 - Checkout SGCT
-    `git clone https://github.com/opensgct/sgct.git`
+    `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <sgct git repo>`
+    `ccmake -G Xcode <sgct git repo>`[*](#cmake)
 - Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
@@ -22,15 +22,15 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 ### OpenSpace
 - `brew install boost`
-- `brew install freeimage`
+- `brew install freeimage`[*](#freeimage)
 - `brew install qt5`
 - Homebrew may not link Qt5 by default: it will prompt you to
     `brew link qt5`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
-    `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`
+    `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <openspace git repo>`
+    `ccmake -G Xcode <openspace git repo>`[*](#cmake)
 - Run configure in CMake
 - Set `SGCT_ROOT_DIR` to the SGCT repository directory
 - Set `SGCT_LIBRARY` to `${SGCT_ROOT_DIR}/lib` if it doesn't find it
@@ -46,7 +46,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - If you haven't, [install it, use it](http://brew.sh/).
 
 ##### FreeImage
-- You could also brew [DevIL](http://openil.sourceforge.net/) or install [SOIL](http://www.lonesock.net/soil.html), but [FreeImage](http://freeimage.sourceforge.net/) is most actively maintained
+- You could also `brew` [DevIL](http://openil.sourceforge.net/) or install [SOIL](http://www.lonesock.net/soil.html), but [FreeImage](http://freeimage.sourceforge.net/) is most actively maintained
 
 ##### ccmake
 - `ccmake` is the curses interface to CMake.
