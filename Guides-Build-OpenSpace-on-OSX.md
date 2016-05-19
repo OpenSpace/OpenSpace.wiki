@@ -33,7 +33,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
     `ccmake -G Xcode <openspace git repo>`[*](#ccmake)
 - Run configure in CMake
 - Set `SGCT_ROOT_DIR` to the SGCT repository directory
-- Set `SGCT_LIBRARY` to `${SGCT_ROOT_DIR}/lib` if it doesn't find it
+- Set `SGCT_LIBRARY` to `${SGCT_ROOT_DIR}/lib` if it doesn't find it. You many need to turn on advanced mode to see this variable.
 - Toggle `ON` the `OPENSPACE_MODULE_NEWHORIZONS`
 - Generate your CMake files
 - Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj` and compile `ALL_BUILD`
@@ -55,6 +55,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Press `c` to configure your CMake files.
 - Scroll up and down using the arrow keys, press Enter/Return to toggle or edit a value, again to confirm it.
 - When you make changes, confgure with `c` again: you won't be able to generate the build files until you do.
+- `t` will toggle advanced mode.
 - `g` will generate the files.
 - `e` to exit the errors/warning/help screen and take you back to the configuration so you can update it as necessary.
 - `q` will quit without generating changes.
