@@ -1,7 +1,7 @@
 #Windows 10 64-bit Build with Visual Studio & SourceTree[*](#sourcetree)
 The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
-1. Install [CMake][#cmake]
+1. Install [CMake](#cmake)
 1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
 1. [Notes](#notes)
