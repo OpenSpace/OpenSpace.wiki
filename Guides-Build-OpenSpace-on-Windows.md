@@ -1,19 +1,24 @@
 #Windows 10 64-bit Build with Visual Studio & SourceTree[*](#sourcetree)
-The Few-Frills How-To for building on Windows 10. This is a GUI-centric  
+The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
+1. Install [CMake][#cmake]
 1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
 1. [Notes](#notes)
 
+## CMake
+- If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
+- Download the and run the [CMake installer](https://cmake.org/download/#latest)
+- Feeling confident in us? Here's the [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi) to version at time of writing, May 26, 2016
+
 ## SGCT
-- Download and run the [nasm installer](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe)
-- `brew install glew`
-- `brew install nasm`
+- Download and run the [nasm installer](http://www.nasm.us/)
+- Feeling confident in us? Here's the [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe) to version at time of writing, May 26, 2016
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
-- Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <sgct git repo>`[*](#ccmake)
+- Open CMake and set "Where is the source code:" to the `<sgct git repo>`
+- Set "Where to build the binaries:" to the `<sgct build directory>`
 - Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
