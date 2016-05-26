@@ -14,22 +14,23 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 ## SGCT
 - Download and run the [nasm installer](http://www.nasm.us/)
 - Feeling confident in us? Here's the [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe) to version at time of writing, May 26, 2016
+- Default location of the binary is `C:\Users\<username>\AppData\Local\bin\NASM`
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Open CMake and set "Where is the source code:" to the `<sgct git repo>`
 - Set "Where to build the binaries:" to the `<sgct build directory>`
 - Run configure in CMake
-- Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
+- Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM`
 - Generate your CMake files
-- `chmod a+x <build dir>/lib/mac_cpp11/merge_libs_xcode.sh` to prevent an access error during the build.
-- Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`
+- Open the SGCT project in `build/sgct.slm` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your build directory
 
 ### OpenSpace
 - `brew install boost`
 - `brew install freeimage`[*](#freeimage)
-- `brew install qt5`
+- Download and install qt5  to version at time of writing, May 26, 2016
+- Feeling confident in us? Here's the [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
 - Homebrew may not link Qt5 by default: it will prompt you to
     `brew link qt5`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
