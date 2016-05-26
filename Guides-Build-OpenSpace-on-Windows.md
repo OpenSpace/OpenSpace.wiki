@@ -1,3 +1,5 @@
+#IP -- NOT COMPLETE
+
 #Windows 10 64-bit Build with Visual Studio & SourceTree[*](#sourcetree)
 The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
@@ -8,39 +10,37 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
 ## CMake
 - If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
-- Download the and run the [CMake installer](https://cmake.org/download/#latest)
-- Feeling confident in us? Here's the [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi) to version at time of writing, May 26, 2016
+- Download the and run the [CMake installer](https://cmake.org/download/#latest) (the only-possibly-current [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
 
 ## SGCT
-- Download and run the [nasm installer](http://www.nasm.us/)
-- Feeling confident in us? Here's the [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe) to version at time of writing, May 26, 2016
+- Download and run the [nasm installer](http://www.nasm.us/) (the only-possibly-current [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
 - Default location of the binary is `C:\Users\<username>\AppData\Local\bin\NASM`
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
-- Create a `build` directory. Your Xcode project file will live here
+- Create a `build` directory. Your Visual Studio Solution file will live here
 - Open CMake and set "Where is the source code:" to the `<sgct git repo>`
 - Set "Where to build the binaries:" to the `<sgct build directory>`
-- Run configure in CMake
+- Run configure in CMake and choose 
 - Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM`
 - Generate your CMake files
 - Open the SGCT project in `build/sgct.slm` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your build directory
 
 ### OpenSpace
-- `brew install boost`
-- `brew install freeimage`[*](#freeimage)
-- Download and install qt5  to version at time of writing, May 26, 2016
-- Feeling confident in us? Here's the [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe)
-- Homebrew may not link Qt5 by default: it will prompt you to
-    `brew link qt5`
+- Download and install [Boost](http://www.boost.org/users/download/#live) (the only-possibly-current [direct download](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/boost_1_61_0-msvc-14.0-64.exe/download))
+- Default location is `C:\local\boost_<version>`
+- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (the only-possibly-current [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
+- Default location is `C:\Qt`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
-- Create a `build` directory. Your Xcode project file will live here
-- Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <openspace git repo>`[*](#ccmake)
+- Create a `build` directory. Your Visual Studio Solution file will live here
+Open CMake and set "Where is the source code:" to the `<openspace git repo>`
+- Set "Where to build the binaries:" to the `<openspace build directory>`
 - Run configure in CMake
-- Set `SGCT_ROOT_DIR` to the SGCT repository directory
-- Set `SGCT_LIBRARY` to `<sgct build dir>/lib/mac_cpp11/libsgct_cpp11d.a` if it doesn't find it. You many need to turn on advanced mode to see this variable.
+- Set `SGCT_ROOT_DIR` to the `sgct repo dir`
+- Add the `CMAKE_PREFIX_PATH` variable as a `PATH`. Set it to your Qt5 installation `C:\Qt\<version>\msvc2015_64`
+- Run configure again
+- Set `Boost_DIR` to 
 - Toggle `ON` the `OPENSPACE_MODULE_NEWHORIZONS`
 - Generate your CMake files
 - Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj` and compile `ALL_BUILD`
