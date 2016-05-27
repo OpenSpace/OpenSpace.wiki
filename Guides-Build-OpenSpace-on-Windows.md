@@ -3,13 +3,16 @@
 #Windows 10 64-bit Build with Visual Studio & SourceTree[*](#sourcetree)
 The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
-1. Install [CMake](#cmake)
-1. Install [Qt5](#qt5)
-1. Build [Boost](#boost)
+1. Install [Tools](#tools)
+    1. Install [CMake](#cmake)
+    1. Install [Qt5](#qt5)
+    1. Install [NASM](#nasm)
+    1. Build [Boost](#boost)
 1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
 1. [Notes](#notes)
 
+## Tools
 #### CMake
 - If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
 - Download the and run the [CMake installer](https://cmake.org/download/#latest) (the only-possibly-current [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
@@ -17,13 +20,15 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 #### Qt5
 - Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (the only-possibly-current [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
 
+#### NASM
+- Download and run the [nasm installer](http://www.nasm.us/) (the only-possibly-current [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
+
 #### Boost
 - Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. 
 - Navigate to `C:\boost_<version>` in a command prompt and run `bootstrap.bat`
 - Build `b2 address-model=64`
 
 ## SGCT
-- Download and run the [nasm installer](http://www.nasm.us/) (the only-possibly-current [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Visual Studio Solution file will live here
@@ -32,28 +37,24 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 - Run configure in CMake and choose 
 - Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM`
 - Generate your CMake files
-- Open the SGCT project in `build/sgct.slm` and compile `ALL_BUILD`
+- Open the SGCT project in `build/sgct.sln` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your build directory
 
 ### OpenSpace
-
-- Default location is `C:\Qt`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
 - Create a `build` directory. Your Visual Studio Solution file will live here
 Open CMake and set "Where is the source code:" to the `<openspace git repo>`
 - Set "Where to build the binaries:" to the `<openspace build directory>`
-- Run configure in CMake
-- Set `SGCT_ROOT_DIR` to the `sgct repo dir`
 - Add the `CMAKE_PREFIX_PATH` variable as a `PATH`. Set it to your Qt5 installation `C:\Qt\<version>\msvc2015_64`
+- Add the `BOOST_ROOT` variable as a `PATH`. Set it to your Boost build 'C:\boost_<version>`
+- Run configure in CMake
+- Set `SGCT_ROOT_DIR` to the `<sgct build dir>`
 - Run configure again
-- Set `Boost_DIR` to 
-- Toggle `ON` the `OPENSPACE_MODULE_NEWHORIZONS`
 - Generate your CMake files
-- Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj` and compile `ALL_BUILD`
+- Open the OpenSpace project in `build/OpenSpace.sln` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your git repository
 - Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace git repo>/bin/openspace/Debug/`
-
 
 #### Notes
 ##### SourceTree
