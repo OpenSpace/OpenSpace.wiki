@@ -12,7 +12,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <sgct git repo>`[*](#ccmake)
+    `ccmake -G Xcode <sgct repo dir>`[*](#ccmake)
 - Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
@@ -20,7 +20,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Open the Xcode SGCT project `build/sgct.xcodeproj` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your build directory
 
-### OpenSpace
+## OpenSpace
 - `brew install boost`
 - `brew install freeimage`[*](#freeimage)
 - `brew install qt5`
@@ -30,15 +30,15 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <openspace git repo>`[*](#ccmake)
+    `ccmake -G Xcode <openspace repo dir>`[*](#ccmake)
 - Run configure in CMake
-- Set `SGCT_ROOT_DIR` to the SGCT repository directory
+- Set `SGCT_ROOT_DIR` to  `<sgct repo dir>`
 - Set `SGCT_LIBRARY` to `<sgct build dir>/lib/mac_cpp11/libsgct_cpp11d.a` if it doesn't find it. You many need to turn on advanced mode to see this variable.
 - Toggle `ON` the `OPENSPACE_MODULE_NEWHORIZONS`
 - Generate your CMake files
 - Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your git repository
-- Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace git repo>/bin/openspace/Debug/`
+- Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace repo dir>/bin/openspace/Debug/`
 
 
 #### Notes
