@@ -4,17 +4,26 @@
 The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
 1. Install [CMake](#cmake)
+1. Install [Qt5](#qt5)
+1. Build [Boost](#boost)
 1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
 1. [Notes](#notes)
 
-## CMake
+#### CMake
 - If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
 - Download the and run the [CMake installer](https://cmake.org/download/#latest) (the only-possibly-current [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
 
+#### Qt5
+- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (the only-possibly-current [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
+
+#### Boost
+- Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. 
+- Navigate to `C:\boost_<version>` in a command prompt and run `bootstrap.bat`
+- Build `b2 address-model=64`
+
 ## SGCT
 - Download and run the [nasm installer](http://www.nasm.us/) (the only-possibly-current [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
-- Default location of the binary is `C:\Users\<username>\AppData\Local\bin\NASM`
 - Checkout SGCT
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Visual Studio Solution file will live here
@@ -27,9 +36,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 - Your source code and bin directory will be in your build directory
 
 ### OpenSpace
-- Download and install [Boost](http://www.boost.org/users/download/#live) (the only-possibly-current [direct download](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/boost_1_61_0-msvc-14.0-64.exe/download))
-- Default location is `C:\local\boost_<version>`
-- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (the only-possibly-current [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
+
 - Default location is `C:\Qt`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
