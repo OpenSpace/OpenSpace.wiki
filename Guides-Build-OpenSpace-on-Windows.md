@@ -44,7 +44,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Create a `build` directory. Your Visual Studio Solution file will live here
 - Open CMake and set "Where is the source code:" to the `<openspace repo dir>`
 - Set "Where to build the binaries:" to the `<openspace build dir>`
-- Create the `BOOST_ROOT` variable as a `PATH`. Set it to your Boost build 'C:\boost_<version>`
+- Create the `BOOST_ROOT` variable as a `PATH`. Set it to your Boost build `C:\boost_<version>`
 - Create the `CMAKE_PREFIX_PATH` variable as a `PATH`. Set it to your Qt5 build `C:\Qt\<version>\msvc2015_64`
 - Run Configure in CMake.
 - Set `SGCT_ROOT_DIR` to the `<sgct build dir>`
