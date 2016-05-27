@@ -4,6 +4,7 @@
     1. Install [NASM](#nasm)
     1. Build [Boost](#boost)
 1. [Windows 10 with Visual Studio 2015](#windows-10-build-with-visual-studio-2015)
+1. [Notes](#notes)
 
 # Tools
 ##### CMake
@@ -26,7 +27,6 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 
 1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
-1. [Notes](#notes)
 
 ## SGCT
 - Checkout SGCT using SourceTree[*](#sourcetree) or the command line
@@ -55,7 +55,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Copy `Qt5Cored.dll`, `Qt5Guid.dll`, `Qt5Networkd.dll`, & `Qt5Widgetsd.dll` from `C:\Qt\<version>\msvc2015_64` to `<openspace repo dir>/bin/openspace/Debug/`  
 - Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `<openspace repo dir>/bin/openspace/Debug/`
 
-#### Notes
+# Notes
 ##### SourceTree
 - We recommend using SourceTree or the command line instead of Visual Studio's Team Explorer. The Team Explorer does allow you to work with git repositories: however, it doesn't do a great job working with GitHub, especially with submodules and recursive cloning.
 
