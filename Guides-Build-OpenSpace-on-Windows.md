@@ -8,8 +8,8 @@
 
 # Tools
 ##### CMake
-- If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
-- Download the and run the [CMake installer](https://cmake.org/download/#latest) (May 27, 2016 [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
+- If you are upgrading from version 3.4 or earlier, uninstall first
+- Download and run the [CMake installer](https://cmake.org/download/#latest) (May 27, 2016 [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
 
 ##### Qt5
 - Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (May 27, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
