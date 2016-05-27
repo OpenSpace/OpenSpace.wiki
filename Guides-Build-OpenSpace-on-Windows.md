@@ -19,7 +19,6 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 
 ##### Qt5
 - Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (May 27, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
-- Add `C:\Qt5\5.6\msvc2015_64` to your `PATH` environment variable
 
 ##### NASM
 - Download and run the [nasm installer](http://www.nasm.us/) (May 27, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
@@ -49,12 +48,13 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 - Open CMake and set "Where is the source code:" to the `<openspace git repo>`
 - Set "Where to build the binaries:" to the `<openspace build directory>`
 - Create the `BOOST_ROOT` variable as a `PATH`. Set it to your Boost build 'C:\boost_<version>`
+- Create the `CMAKE_PREFIX_PATH` variable as a `PATH`. Set it to your Qt5 build `C:\Qt\<version>\msvc2015_64`
 - Run Configure in CMake.
 - Set `SGCT_ROOT_DIR` to the `<sgct build dir>`
 - Configure again, then Generate your CMake files
 - Open the OpenSpace project in `build/OpenSpace.sln` and compile `ALL_BUILD`
-- Your executables will be in `<openspace repo>/bin`
-- Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace git repo>/bin/openspace/Debug/`
+- Copy `Qt5Cored.dll`, `Qt5Guid.dll`, `Qt5Networkd.dll`, & `Qt5Widgetsd.dll` from `C:\Qt\<version>\msvc2015_64` to `<openspace repo>/bin/openspace/Debug/`  
+- Run `Launcher.exe` or `OpenSpace.exe <args>` from `<openspace git repo>/bin/openspace/Debug/`
 
 #### Notes
 ##### SourceTree
