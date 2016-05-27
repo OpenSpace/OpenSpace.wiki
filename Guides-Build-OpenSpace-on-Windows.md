@@ -7,7 +7,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
     1. Install [NASM](#nasm)
     1. Build [Boost](#boost)
 1. Build [SGCT](#sgct)
-1. Build [OpenSpace](#openspace)
+1. Build [OpenSpace](#OpenSpace)
 1. [Notes](#notes)
 
 ## Tools
