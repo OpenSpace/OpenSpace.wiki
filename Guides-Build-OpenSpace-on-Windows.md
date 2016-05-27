@@ -13,18 +13,18 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 1. [Notes](#notes)
 
 ## Tools
-#### CMake
+##### CMake
 - If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
-- Download the and run the [CMake installer](https://cmake.org/download/#latest) (the only-possibly-current [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
+- Download the and run the [CMake installer](https://cmake.org/download/#latest) (May 27, 2016 [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
 
-#### Qt5
-- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (the only-possibly-current [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
+##### Qt5
+- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (May 27, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
 
-#### NASM
-- Download and run the [nasm installer](http://www.nasm.us/) (the only-possibly-current [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
+##### NASM
+- Download and run the [nasm installer](http://www.nasm.us/) (May 27, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
 
-#### Boost
-- Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. 
+##### Boost
+- Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. (May 27, 2016 [direct download](https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.zip/download))
 - Navigate to `C:\boost_<version>` in a command prompt and run `bootstrap.bat`
 - Build `b2 address-model=64`
 
@@ -35,7 +35,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide.
 - Open CMake and set "Where is the source code:" to the `<sgct git repo>`
 - Set "Where to build the binaries:" to the `<sgct build directory>`
 - Run configure in CMake and choose 
-- Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM`
+- Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe`
 - Generate your CMake files
 - Open the SGCT project in `build/sgct.sln` and compile `ALL_BUILD`
 - Your source code and bin directory will be in your build directory
