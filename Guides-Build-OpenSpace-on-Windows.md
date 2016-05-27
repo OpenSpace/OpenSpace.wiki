@@ -35,7 +35,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Run Configure in CMake. 
 - Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe`
 - Configure again, then Generate your CMake files
-- Open the SGCT project in `build/sgct.sln` and compile `ALL_BUILD`
+- Open the SGCT project in `<sgct build dir>/sgct.sln` and compile `ALL_BUILD`
 - Make a copy of the `<sgct repo dir>/include` directory in `<sgct build dir>`
 
 ## OpenSpace
