@@ -1,4 +1,4 @@
-#Windows 10 64-bit Build with Visual Studio
+# Windows 10 Build with Visual Studio
 The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, and we try to use pre-compiled software when possible to make it simpler.
 
 1. Install [Tools](#tools)
