@@ -27,7 +27,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Build `b2 address-model=64`
 
 ## SGCT
-- Checkout SGCT using SourceTree or the command line
+- Checkout SGCT using SourceTree[*](#sourcetree) or the command line
     `git clone https://github.com/opensgct/sgct.git`[*](#git)
 - Create a `build` directory. Your Visual Studio Solution file will live here
 - Open CMake and set "Where is the source code:" to the `<sgct repo dir>`
@@ -39,7 +39,7 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Make a copy of the `<sgct repo dir>/include` directory in `<sgct build dir>`
 
 ## OpenSpace
-- Checkout OpenSpace-Development recursively using SourceTree or the command line. You probably want the `develop` branch
+- Checkout OpenSpace-Development recursively using SourceTree[*](#sourcetree) or the command line. You probably want the `develop` branch
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
 - Create a `build` directory. Your Visual Studio Solution file will live here
 - Open CMake and set "Where is the source code:" to the `<openspace repo dir>`
