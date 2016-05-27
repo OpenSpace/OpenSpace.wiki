@@ -1,16 +1,11 @@
-# Windows 10 Build with Visual Studio
-The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, and we try to use pre-compiled software when possible to make it simpler.
-
 1. Install [Tools](#tools)
     1. Install [CMake](#cmake)
     1. Install [Qt5](#qt5)
     1. Install [NASM](#nasm)
     1. Build [Boost](#boost)
-1. Build [SGCT](#sgct)
-1. Build [OpenSpace](#openspace)
-1. [Notes](#notes)
+1. [Windows 10 with Visual Studio 2015](#windows-10-build-with-visual-studio-2015)
 
-## Tools
+# Tools
 ##### CMake
 - If you have a 3.4 or earlier version of CMake, uninstall it so it won't conflict with newer versions
 - Download the and run the [CMake installer](https://cmake.org/download/#latest) (May 27, 2016 [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
@@ -25,6 +20,13 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. (May 27, 2016 [direct download](https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.zip/download))
 - Navigate to `C:\boost_<version>` in a command prompt and run `bootstrap.bat`
 - Build `b2 address-model=64`
+
+# Windows 10 Build with Visual Studio 2015
+The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, and we try to use pre-compiled software when possible to make it simpler.
+
+1. Build [SGCT](#sgct)
+1. Build [OpenSpace](#openspace)
+1. [Notes](#notes)
 
 ## SGCT
 - Checkout SGCT using SourceTree[*](#sourcetree) or the command line
