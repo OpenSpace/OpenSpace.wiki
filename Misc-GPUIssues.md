@@ -6,6 +6,7 @@ On this page, we can track the GPUs on which see different issues or which work.
 | Nvidia       | GeForce GTX 980 Ti | 358.91         |                  |
 | Nvidia       | GeForce GTX 670    | 364.72         | Windows 7        |
 | Nvidia       | Quadro K5000       | 331.82         | Windows 7        |
+| Nvidia       | Quadro M5000       | 362.56         | Windows 8.1      |
 
 ## Faulty #
 | Manufacturer | Model       | Driver Version | Operating System | Issue |
