@@ -17,7 +17,7 @@
     - `Control Panel` -> `System and Security` -> `System` OR Right click on `This PC` ->  `Properties`
     - Choose `Advanced system settings` -> `Environment Variables`
     - Find `Path` and choose `Edit`
-    - Add Qt5 with `New` and set it to `C:\Qt5\<version>\msvc2015_64`
+    - Add Qt5 with `New` and set it to `C:\Qt5\<version>\msvc2015_64\bin`
     - Apply your changes and reboot
 
 ##### NASM
@@ -57,7 +57,6 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Set `Boost_INCLUDE_DIR` variable to your Boost build `C:\boost_<version>`
 - Configure again, then Generate your CMake files
 - Open the OpenSpace project in `<openspace build dir>/OpenSpace.sln` and compile `ALL_BUILD`
-- Copy `Qt5Cored.dll`, `Qt5Guid.dll`, `Qt5Networkd.dll`, & `Qt5Widgetsd.dll` from `C:\Qt\<version>\msvc2015_64` to `<openspace repo dir>/bin/openspace/Debug/`  
 - Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `<openspace repo dir>/bin/openspace/Debug/`
 
 # Notes
