@@ -13,6 +13,12 @@
 
 ##### Qt5
 - Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (May 27, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
+- Add Qt5 to your Path
+    - `Control Panel` -> `System and Security` -> `System` OR Right click on `This PC` ->  `Properties`
+    - Choose `Advanced system settings` -> `Environment Variables`
+    - Find `Path` and choose `Edit`
+    - Add Qt5 with `New` and set it to `C:\Qt5\<version>\msvc2015_64`
+    - Apply your changes and reboot
 
 ##### NASM
 - Download and run the [nasm installer](http://www.nasm.us/) (May 27, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
@@ -46,7 +52,6 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 - Create a `build` directory. Your Visual Studio Solution file will live here
 - Open CMake and set "Where is the source code:" to the `<openspace repo dir>`
 - Set "Where to build the binaries:" to the `<openspace build dir>`
-- Create the `CMAKE_PREFIX_PATH` variable as a `PATH`. Set it to your Qt5 build `C:\Qt\<version>\msvc2015_64`
 - Run Configure in CMake.
 - Set `SGCT_ROOT_DIR` to the `<sgct build dir>`
 - Set `Boost_INCLUDE_DIR` variable to your Boost build `C:\boost_<version>`
