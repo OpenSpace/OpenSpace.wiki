@@ -14,7 +14,7 @@
 ##### Qt5
 - Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (May 27, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
 - Add Qt5 to your Path
-    - `Control Panel` -> `System and Security` -> `System` OR Right click on `This PC` ->  `Properties`
+    - `Control Panel` -> `System and Security` -> `System` OR right click `This PC` ->  `Properties`
     - Choose `Advanced system settings` -> `Environment Variables`
     - Find `Path` and choose `Edit`
     - Add Qt5 with `New` and set it to `C:\Qt5\<version>\msvc2015_64\bin`
