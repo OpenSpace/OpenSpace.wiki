@@ -46,7 +46,7 @@ CURL_LIB = $(CURL_DIR)\libcurl_imp.lib wsock32.lib wldap32.lib winmm.lib
 
 ### Running the Build Script ###
 
-When the environment is set up, run
+When the environment is set up, open Visual Studio Developer Command Prompt and run
 `nmake /f makefile.vc`
 in the GDAL folder.
 
