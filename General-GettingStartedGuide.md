@@ -22,6 +22,7 @@
 ### How-To's & Walkthroughs ###
 1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
 1. [[Build OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
+1. [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 
 ### General Guide ###
 1. Clone the Git repository
