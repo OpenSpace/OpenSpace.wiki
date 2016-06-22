@@ -41,6 +41,8 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace repo dir>/bin/openspace/Debug/`
 
 
+***
+
 #### Notes
 ##### Homebrew
 - If you haven't, [install it, use it](http://brew.sh/).
