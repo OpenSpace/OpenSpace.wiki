@@ -1,4 +1,4 @@
-#OSX Build with Xcode & Homebrew[<sup>1</sup>](#homebrew)
+#OSX Build with Xcode & Homebrew[<sup>1</sup>](#1. Homebrew)
 The Few-Frills How-To for building on OSX. You like working in the shell and aren't quite sure where to start? This guide is for you.
 
 1. Build [SGCT](#sgct)
@@ -9,10 +9,10 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 - `brew install glew`
 - `brew install nasm`
 - Checkout SGCT
-    `git clone https://github.com/opensgct/sgct.git`[<sup>2</sup>](#git)
+    `git clone https://github.com/opensgct/sgct.git`[<sup>2</sup>](#2. git)
 - Create a `build` directory. Your Xcode project file will live here
 - Run CMake from your `build` directory, passing the repository's directory
-    `ccmake -G Xcode <sgct repo dir>`[<sup>3</sup>](#ccmake)
+    `ccmake -G Xcode <sgct repo dir>`[<sup>3</sup>](#3. ccmake)
 - Run configure in CMake
 - Scroll down to set an explicit `NASM` path if not set already `/usr/local/bin/nasm`
 - Generate your CMake files
@@ -22,7 +22,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 ## OpenSpace
 - `brew install boost`
-- `brew install freeimage`[<sup>4</sup>](#freeimage)
+- `brew install freeimage`[<sup>4</sup>](#4. freeimage)
 - `brew install qt5`
 - Homebrew may not link Qt5 by default: it will prompt you to
     `brew link qt5`
