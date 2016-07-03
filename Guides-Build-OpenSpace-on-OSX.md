@@ -1,4 +1,4 @@
-#OSX Build with Xcode & Homebrew[<sup>1</sup>](#Homebrew)
+#OSX Build with Xcode & Homebrew[<sup>1</sup>](#homebrew)
 The Few-Frills How-To for building on OSX. You like working in the shell and aren't quite sure where to start? This guide is for you.
 
 1. Build [SGCT](#sgct)
@@ -22,7 +22,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 ## OpenSpace
 - `brew install boost`
-- `brew install freeimage`[<sup>4</sup>](#FreeImage)
+- `brew install freeimage`[<sup>4</sup>](#freeimage)
 - `brew install qt5`
 - Homebrew may not link Qt5 by default: it will prompt you to
     `brew link qt5`
