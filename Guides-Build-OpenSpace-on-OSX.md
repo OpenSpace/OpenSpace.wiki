@@ -23,9 +23,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 ## OpenSpace
 - `brew install boost`
 - `brew install freeimage`[<sup>4</sup>](#freeimage)
-- `brew install qt5`
-- Homebrew may not link Qt5 by default: it will prompt you to
-    `brew link qt5`
+- `brew install qt5` followed by `brew link qt5 --force`
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[<sup>2</sup>](#git)
 - Create a `build` directory. Your Xcode project file will live here
