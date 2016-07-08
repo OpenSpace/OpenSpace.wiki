@@ -23,7 +23,12 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 ## OpenSpace
 - `brew install boost`
 - `brew install freeimage`[<sup>4</sup>](#freeimage)
-- `brew install qt5` followed by `brew link qt5 --force`
+- Install Qt5 either using Homebrew or from source.   Building from source can take almost 3 hours on a relatively new Mac laptop.   If you install via brew you have to add some soft links that they neglect:
+> `brew install qt5`   
+> `brew link qt5 --force`  
+> `ln -s /usr/local/opt/qt5/mkspecs /usr/local/mkspecs`  
+> `ln -s /usr/local/opt/qt5/plugins /usr/local/plugins`  
+
 - Checkout OpenSpace-Development recursively. You probably want the `develop` branch
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[<sup>2</sup>](#git)
 - Create a `build` directory. Your Xcode project file will live here
@@ -43,7 +48,7 @@ The Few-Frills How-To for building on OSX. You like working in the shell and are
 
 1.  
 ##### Homebrew
-Homebrew is the missing package manager for OS X.  Homewbrew installs the stuff you need that apple didn't.    See [http://brew.sh](http://brew.sh/).
+Homebrew is the missing package manager for OS X.  Homewbrew installs the stuff you need that apple didn't. It's easy to install and uninstall packages with Homebrew.   See [http://brew.sh](http://brew.sh/).
 
 1.  
 ##### git
