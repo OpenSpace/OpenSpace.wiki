@@ -127,3 +127,23 @@ openspace.bindKey("v", "openspace.time.setTime('2015-03-15T02:00:00.00')");
 will change the time to the 15th of March 2015 when `v` is pressed.
 
 The first argument is the name of a key (for example: "a", "Shift+a", "Ctrl+Alt+D", etc). The second argument is the Lua command (see above) that gets executed whenever the key is pressed.
+
+The file `scripts/bind_keys.lua` can be executed in the `preInitialization` or `postInitialization` step using the line `dofile("${SCRIPTS}/bind_keys.lua")` which will set reusable default keys and define some useful helper functions (`scripts/common.lua`). These helper functions are:
+- `helper.setCommonKeys()`: Set the default key bindings:
+```lua
+    openspace.bindKey("F1", "openspace.gui.toggle()")
+    openspace.bindKey("F2", "openspace.setPerformanceMeasurement(true)")
+    openspace.bindKey("F3", "openspace.setPerformanceMeasurement(false)")
+
+    openspace.bindKey("PRINT_SCREEN", "openspace.takeScreenshot()")
+    openspace.bindKey("SPACE", "openspace.time.togglePause()")
+
+    openspace.bindKey("COMMA", "openspace.setRenderer('Framebuffer');")
+    openspace.bindKey("PERIOD", "openspace.setRenderer('ABuffer');")
+
+    openspace.bindKey("f", helper.property.invert('Interaction.rotationalFriction'))
+    openspace.bindKey("Shift+f", helper.property.invert('Interaction.zoomFriction'))
+```
+- `helper.setDeltaTimeKeys({})`: A convenience method to bind different delta times to numeric keys. The argument to the function has to be a list (for example: `helper.setDeltaTimeKeys({1, 2, 5, 10, 20})`). The first ten arguments are bound to the keys 1-0, the second batch of ten are bound to Shift+1 - Shift+0, the third to Ctrl+1 - Ctrl-0 and the forth batch to Alt-1 - Alt-0
+
+- `helper.property.invert(): This function will toggle a specific boolean property that is passed by name (see example above for rotational and zoom friction)
