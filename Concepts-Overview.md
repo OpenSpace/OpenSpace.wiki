@@ -103,6 +103,7 @@ return {
         "constellationbounds",
     }
 }
+```
 
 ### Important things ###
 The two functions `preInitialization` and `postInitialization` are called when the scene is loaded. You can use the prior to set the simulation time (here set to the time of the local machine) and perform key bindings (in this case by calling another script `scripts/bind_keys.lua`. The latter can be used to set the default values for objects in the scene. The important values to change is the list of `Modules`. All names in this list that are not commented out (that have the `--` before) have to be valid directories in `data/scene` and will be included in the scene. In this example, we add the entire solar system, the Digital Universe stars, a Milky Way background, and the bounds of the constellations.
