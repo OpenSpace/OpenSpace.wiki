@@ -14,3 +14,4 @@ On this page, we can track the GPUs on which see different issues or which work.
 |--------------|-------------|----------------|------------------|-------|
 | Nvidia       | Quadro 4000 | 354.56         |                  | Flickering in the anti aliasing, program crash due to high memory usage when scaling up the window (framebuffers allocates too much memory?) |
 | Nvidia       | Quadro 5000 | 340.96         | Linux            | See between triangle edges on geometrys. Only for AbufferRenderer. |
+| Nvidia       | GeForce GT 635M | 368.39     | Windows 10       | ABuffer causes crash |
