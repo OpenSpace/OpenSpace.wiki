@@ -151,3 +151,75 @@ The file `scripts/bind_keys.lua` can be executed in the `preInitialization` or `
 - `helper.setDeltaTimeKeys({})`: A convenience method to bind different delta times to numeric keys. The argument to the function has to be a list (for example: `helper.setDeltaTimeKeys({1, 2, 5, 10, 20})`). The first ten arguments are bound to the keys 1-0, the second batch of ten are bound to Shift+1 - Shift+0, the third to Ctrl+1 - Ctrl-0 and the forth batch to Alt-1 - Alt-0
 
 - `helper.property.invert(): This function will toggle a specific boolean property that is passed by name (see example above for rotational and zoom friction)
+
+# Scene Graph Nodes #
+Potential objects in the scene are grouped into directories in the `data/scene` folder. Each folder contains a single object or a group of objects that can be included into a scene by adding it to the `Modules` list of the loaded `.scene` file. For example the `earth` module contains only the information to render Earth, whereas the `newhorizons` module contains all the projectable planets and moons, as well as the trail of the spacecraft, and the spacecraft itself.
+
+## Structure ##
+Each directory must either recursively contain other directories or have a `.mod` file with the same name as the directory itself (for example, the `earth` directory contains an `earth.mod` file). This file describes (in Lua) the objects in the scene that are added if this module is loaded. An annotated example from the `earth.mod`:
+```lua
+return {
+    {
+        Name = "EarthBarycenter",  -- This is the name of the object and has to be unique
+        Parent = "SolarSystemBarycenter", -- The parent of this newly defined object. The parent has to exist
+        Ephemeris = { -- This defines the ephemeris of the object
+            Type = "Spice", -- The type of the ephemeris, right now only "Spice", and "Static" are supported
+            Body = "EARTH BARYCENTER", -- In this case, Spice requires a Body, a Reference (frame), and an Observer to determine the location
+            Reference = "ECLIPJ2000",
+            Observer = "SUN",
+            Kernels = { -- A list of kernels that are to be loaded
+                "${OPENSPACE_DATA}/spice/de430_1850-2150.bsp"
+            }
+        },
+    },
+    {   
+        Name = "Earth",
+        Parent = "EarthBarycenter",
+        Renderable = { -- A Renderable is something that will be rendered and shows up on the screen
+            Type = "RenderablePlanet", -- In this case, it is of the type RenderablePlanet, which renders a planetary body
+            Frame = "IAU_EARTH", -- The Spice frame and body used by RenderablePlanet to determine the incident light direction
+			Body = "EARTH",
+            Geometry = { -- This object defines the type of geometry that this RenderablePlanet is based on
+                Type = "SimpleSphere", -- In this case a triaxial ellipsoid with all axes being the same 
+                Radius = { 6.371, 6 }, -- The radius of the three axes
+                Segments = 100 -- As a sphere has to be tesselated, this value determined the tessellation level
+            },
+            Textures = { -- A list of textures that can be loaded for the RenderablePlanet
+                Type = "simple",
+                Color = "textures/earth_bluemarble.jpg", -- The basic daytime texture
+                Night = "textures/earth_night.jpg", -- The night side texture
+                Height = "textures/earth_bluemarble_height.jpg", -- A height map that can show topological features
+            }
+        },
+    },
+    {   
+        Name = "EarthTrail", -- The trail of the Earth around the Sun
+        Parent = "SolarSystemBarycenter", -- Relative to the solar system's barycenter
+        Renderable = {
+            Type = "RenderableTrail", -- It is a renderable of type "RenderableTrail"
+            Body = "EARTH", -- Spice Body, Frame, and Observer similar to the Spice ephemeris above
+            Frame = "GALACTIC",
+            Observer = "SUN",
+            RGB = { 0.5, 0.8, 1.0}, -- The color of the trail
+            TropicalOrbitPeriod = 365.242, -- These temporary values define the level of tessellation of the orbit. The TropicalOrbitPeroid is exactly what it says in days
+            EarthOrbitRatio = 1, -- The EarthOrbitRatio is the ratio between this objects year and an Earth year
+            DayLength = 24 -- The length of the day in hours
+        },
+    },
+    {
+        Name = "EarthMarker",
+        Parent = "Earth",
+        Renderable = {
+            Type = "RenderablePlane", -- This renderable shows a (potentially screen aligned) plane containing a custom texture
+            Size = {3.0, 11.0}, -- The size in real units (in this case 3 * 10^11 meters)
+            Origin = "Center",
+            Billboard = true, -- If Billboard is "true", the plane will always be facing the camera, otherwise it can be oriented arbitrarily 
+            Texture = "textures/marker.png" -- The texture that should be on the billboard
+        },
+	Ephemeris = {
+            Type = "Static", -- A Static ephemeris placing it at (0,0,0) m away from the parents origin
+            Position = {0, 0, 0, 0}
+        }
+    }
+}
+```
