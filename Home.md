@@ -12,6 +12,8 @@ Welcome to the OpenSpace wiki!
 
 ## Concepts ##
 
+[[Overview|Concepts/Overview]]
+
 [[Lua Scripting|Concepts/LuaScripting]]
 
 [[Path Tokens|Concepts/PathTokens]]
