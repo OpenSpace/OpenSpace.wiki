@@ -107,3 +107,23 @@ return {
 
 ### Important things ###
 The two functions `preInitialization` and `postInitialization` are called when the scene is loaded. You can use the prior to set the simulation time (here set to the time of the local machine) and perform key bindings (in this case by calling another script `scripts/bind_keys.lua`. The latter can be used to set the default values for objects in the scene. The important values to change is the list of `Modules`. All names in this list that are not commented out (that have the `--` before) have to be valid directories in `data/scene` and will be included in the scene. In this example, we add the entire solar system, the Digital Universe stars, a Milky Way background, and the bounds of the constellations.
+
+# Interaction #
+## GUI ##
+While OpenSpace is running, an on-screen GUI can be opened, which is per default mapped to the `F1` key. Many of the user-facing values can be changed here. The `SceneGraph Properties` window contains all of the objects in the scene with all their changeable values (for example and exaggeration factor for the size of an object, whether it should be shaded or not, etc). In clustered environments, the GUI will only show up on the Master machine.
+
+## Console Scripting ##
+Another way to interact with OpenSpace is to use the built-in console by pressing the key left. A command prompt (a red `$` sign with a white caret underneath) opens up that understands Lua commands. The `TAB` key can be used for auto-completion here. All commands defined by OpenSpace are explained in the `LuaScripting.txt` file in the base directory.
+
+## Key Bindings ##
+As mentioned above, it is possible to bind actions to keys for each scene. This is done in either the `preInitialization` or `postInitialization` function of the respective `.scene` file by executing the `openspace.bindKey` function. For example:
+``lua
+openspace.bindKey("F1", "openspace.gui.toggle()")
+```
+will bind the default key F1 to toggling the visibility of the GUI. 
+```lua
+openspace.bindKey("v", "openspace.time.setTime('2015-03-15T02:00:00.00')");
+```
+will change the time to the 15th of March 2015 when `v` is pressed.
+
+The first argument is the name of a key (for example: "a", "Shift+a", "Ctrl+Alt+D", etc). The second argument is the Lua command (see above) that gets executed whenever the key is pressed.
