@@ -21,7 +21,7 @@
     - Apply your changes and reboot
 
 ##### NASM
-- Download and run the [nasm installer](http://www.nasm.us/) (May 27, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.01/win64/nasm-2.12.01-installer-x64.exe))
+- Download and run the [nasm installer](http://www.nasm.us/) (July 15, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
 
 ##### Boost
 - Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. (May 27, 2016 [direct download](https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.zip/download))
