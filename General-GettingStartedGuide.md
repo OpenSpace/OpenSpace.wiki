@@ -1,7 +1,11 @@
+This page outlines the steps and resources required to build OpenSpace.   You don't need to follow these instructions just to download and use an OpenSpace binary
 # 0. Hardware requirements #
   - OpenGL 4.2
+  - 56GB of disk space (if you want to build Qt5 from source)
 
-# 1. Suggested Applications/Tools #
+# 1. Developer Tools #
+
+
 ## Windows ##
   - [SourceTree](http://www.sourcetreeapp.com) A free and powerful Git client usable or Windows and Mac
   - [Visual Studio 2015](http://www.visualstudio.com)
@@ -12,9 +16,10 @@
 - [XCode](https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12) The standard IDE on OSX. 
 - [CMake](http://www.cmake.org) A multi-platform project-generation tool
 
+Compiling SGCT requires that [NASM](http://www.nasm.us) is installed on the system and included in the system path. On Mac OS, Xcode comes with a preinstalled nasm which does not support 64 bit, which is automatically used; you will need to point CMake to your own installed ```nasm``` instead.
+
 # 2. Required libraries #
-  - [SGCT](https://github.com/opensgct/sgct) The Simple Graphics Cluster Toolkit developed at C-Research, Linköping Universty.
-  - Compiling SGCT requires that [NASM](http://www.nasm.us) is installed on the system and included in the system path. On Mac OS, Xcode comes with a preinstalled nasm which does not support 64 bit, which is automatically used; you will need to point CMake to your own installed ```nasm``` instead
+  - [SGCT](https://github.com/opensgct/sgct) The Simple Graphics Cluster Toolkit developed at C-Research, Linköping Universty.  (requires NASM -- see above)
   - [Boost](http://www.boost.org) A C++ library that adds many different features, a sort-of staging ground for C++ standards. If you decide to build it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html). Please be aware to build the library in 64 bit mode by invoking ```b2 address-model=64``` to build the library.
   - [Qt](http://www.qt.io/download) A multi-platform GUI library. If you decide to build Qt manually, [[here|Ext/Qt]] are instructions on how to build Qt 5 on Windows.
 
