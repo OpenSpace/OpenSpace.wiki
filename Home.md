@@ -1,4 +1,4 @@
-Welcome to the OpenSpace wiki!
+Welcome to the OpenSpace wiki! In here, you will find all various information that we collected regarding the OpenSpace project.
 
 ## General ##
 
