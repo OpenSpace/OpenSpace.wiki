@@ -10,6 +10,8 @@ Welcome to the OpenSpace wiki!
 
 [[FAQ|General/FAQ]]
 
+[[Internal|Internal]]
+
 ## Concepts ##
 
 [[Overview|Concepts/Overview]]
