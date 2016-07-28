@@ -28,6 +28,8 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [[Configuration File|Concepts/ConfigurationFile]]
 
+[[Launcher|Concepts/Launcher]]
+
 ## Misc ##
 
 [[GPU Issues|Misc/GPUIssues]]
