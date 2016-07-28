@@ -9,10 +9,10 @@
 # Tools
 ##### CMake
 - If you are upgrading from version 3.4 or earlier, uninstall first
-- Download and run the [CMake installer](https://cmake.org/download/#latest) (May 27, 2016 [direct download](https://cmake.org/files/v3.5/cmake-3.5.2-win32-x86.msi))
+- Download and run the [CMake installer](https://cmake.org/download/#latest) (July 28, 2016 [direct download](https://cmake.org/files/v3.6/cmake-3.6.1-win32-x86.msi))
 
 ##### Qt5
-- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (July 15, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
+- Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (July 28, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
 - Add Qt5 to your Path
     - `Control Panel` -> `System and Security` -> `System` OR right click `This PC` ->  `Properties`
     - Choose `Advanced system settings` -> `Environment Variables`
@@ -21,40 +21,26 @@
     - Apply your changes and reboot
 
 ##### NASM
-- Download and run the [nasm installer](http://www.nasm.us/) (July 15, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
+- Download and run the [nasm installer](http://www.nasm.us/) (July 28, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
 
 ##### Boost
-- Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. (July 15, 2016 [direct download](https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.zip/download))
+- Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `C:\`. Don't use a pre-compiled binary. (July 28, 2016 [direct download](https://sourceforge.net/projects/boost/files/boost/1.61.0/boost_1_61_0.zip/download))
 - Navigate to `C:\boost_<version>` in a command prompt and run `bootstrap.bat`
 - Build `b2 address-model=64`
 
 # Windows 10 Build with Visual Studio 2015
 The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, and we try to use pre-compiled software when possible to make it simpler.
 
-1. Build [SGCT](#sgct)
 1. Build [OpenSpace](#openspace)
-
-## SGCT
-- Checkout SGCT using SourceTree[*](#sourcetree) or the command line
-    `git clone https://github.com/opensgct/sgct.git`[*](#git)
-- Create a `build` directory. Your Visual Studio Solution file will live here
-- Open CMake and set "Where is the source code:" to the `<sgct repo dir>`
-- Set "Where to build the binaries:" to the `<sgct build dir>`
-- Run Configure in CMake. 
-- Scroll down to set an explicit `NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe`
-- Configure again, then Generate your CMake files
-- Open the SGCT project in `<sgct build dir>/sgct.sln` and compile `ALL_BUILD`
-- Make a copy of the `<sgct repo dir>/include` directory in `<sgct build dir>`
-
 ## OpenSpace
-- Checkout OpenSpace-Development recursively using SourceTree[*](#sourcetree) or the command line. You probably want the `develop` branch
-    `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace-Development.git`[*](#git)
+- Checkout OpenSpace recursively using SourceTree[*](#sourcetree) or the command line. You probably want the `develop` branch
+    `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace.git`[*](#git)
 - Create a `build` directory. Your Visual Studio Solution file will live here
 - Open CMake and set "Where is the source code:" to the `<openspace repo dir>`
 - Set "Where to build the binaries:" to the `<openspace build dir>`
-- Run Configure in CMake.
-- Set `SGCT_ROOT_DIR` to the `<sgct build dir>`
-- Set `Boost_INCLUDE_DIR` variable to your Boost build `C:\boost_<version>`
+- Run Configure in CMake. Expect errors.
+- Set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or to your install location
+- Set `Boost_INCLUDE_DIR` variable to your Boost build `C:\boost_<version>` or to your install location
 - Configure again, then Generate your CMake files
 - Open the OpenSpace project in `<openspace build dir>/OpenSpace.sln` and compile `ALL_BUILD`
 - Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `<openspace repo dir>/bin/openspace/Debug/`
