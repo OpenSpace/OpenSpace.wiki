@@ -1,27 +1,30 @@
 On this page, we can track the GPUs on which see different issues or which work.
 
 ## Working  ##
-| Manufacturer | Model              | Driver Version | Operating System |
+| Manufacturer | Model              | Driver<br> Version | Operating System |
 |--------------|--------------------|----------------|------------------|
 | Nvidia       | GeForce GTX 980 Ti | 358.91         |                  |
 | Nvidia       | GeForce GTX 980    | 368.22         | Windows 7        |
 | Nvidia       | GeForce GTX 670    | 364.72         | Windows 7        |
 | Nvidia       | Quadro K5000       | 331.82         | Windows 7        |
 | Nvidia       | Quadro M5000       | 362.56         | Windows 8.1      |
+| Intel        | Iris 1536MB        |                | macOS 10.10 (Yosemite) |
+| Intel        | Iris Pro           |                | macOS 10.11 (El&nbsp;Capitan)|
 
 ## Faulty ##
-| Manufacturer | Model       | Driver Version | Operating System | Issue |
-|--------------|-------------|----------------|------------------|-------|
+| Manufacturer | Model      | Driver<br> Version | Operating&nbsp;System | Issue |
+|--------------|------------|----------------|------------------|-------|
 | Nvidia       | Quadro 4000 | 354.56         |                  | Flickering in the anti aliasing, program crash due to high memory usage when scaling up the window (framebuffers allocates too much memory?) |
 | Nvidia       | Quadro 5000 | 340.96         | Linux            | See between triangle edges on geometrys. Only for AbufferRenderer. |
 | Nvidia       | GeForce GT 635M | 368.39, 368.69 | Windows 10   | ABuffer causes crash |
+| Intel        | HD Graphics 515 |                | macOS 10.11 (El&nbsp;Capitan)|  SIGSEGV  |
 
 ## Unknown ##
-| Manufacturer | Model       | Driver Version | Operating System | Issue |
+| Manufacturer | Model       | Driver<br> Version | Operating&nbsp;System | Issue |
 |--------------|-------------|----------------|------------------|-------|
-| NVIDIA       |GeForce GTX 970M ||||
-| NVIDIA       |GeForce GTX 960M ||||
-| Intel        |HD graphics ||||
+| NVIDIA       |GeForce GTX 970M  
+| NVIDIA       |GeForce GTX 960M  
+| Intel        |HD graphics  
 | Intel        |HD Graphics 
 | Intel        |HD graphics 520
 | NVIDIA       |GeForce 940M 
@@ -49,7 +52,5 @@ On this page, we can track the GPUs on which see different issues or which work.
 |NVIDIA        |GeForce GT 940M
 |NVIDIA        |Quadro M3000M
 |NVIDIA        |Quadro M5000M
-
-NVIDIA® GeForce® GTX 960M(1)
-
-NVIDIA® GeForce® GTX960M(1)
+|NVIDIA®       |GeForce® GTX 960M
+|NVIDIA®       |GeForce® GTX960M
