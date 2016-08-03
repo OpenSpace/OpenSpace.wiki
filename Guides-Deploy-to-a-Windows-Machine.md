@@ -2,7 +2,7 @@ You've got your Visual Studio build running smoothly on your development machine
 
 ## Deploy OpenSpace
 
-1. Your new machine will still require Visual Studios C++ libraries, so make sure the same version is installed on it, or install both the [Visual C++ Redistributable for Visual Studio 2015](https://www.microsoft.com/en-us/download/details.aspx?id=48145) and the [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784).
+1. Your new machine will still require Visual Studios C++ libraries, so make sure the same version is installed on it, or install both the [Visual C++ 2015 Redistributable Update 2](https://www.microsoft.com/en-us/download/details.aspx?id=51682) and the [Visual C++ Redistributable Packages for Visual Studio 2013](https://www.microsoft.com/en-us/download/details.aspx?id=40784).
 1. Run the Launcher and sync on your development machine (we recommend this because localizing the Launcher with Qt is more complicated).
 1. After you've synced, create a new `openspace` folder. Copy your `openspace.cfg`
  as well as the `bin`, `config`, `data`, `modules`, `scripts`, and `shaders` directories to it.
