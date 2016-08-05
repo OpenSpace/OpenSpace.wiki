@@ -80,6 +80,12 @@ Running the test GdalWmsTest should not fail if everything works correctly.
 (The test is currently only in our git branch feature/globebrowsing)
 
 ## OSX ##
+
+GDAL on homebrew is currently only stable at 1.11.5. To try and unsupported beta version 2+, use
+`brew install gdal --HEAD`
+
+Or compile from source
+
 ## Linux ##
 
 
