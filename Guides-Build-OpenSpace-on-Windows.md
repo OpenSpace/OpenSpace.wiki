@@ -20,6 +20,8 @@
     - Add Qt5 with `New` and set it to `C:\Qt5\<version>\msvc2015_64\bin`
     - Apply your changes and reboot
 
+Problems may occur when starting an exe that depend on Qt if multiple versions of Qt exists on the system and an incorrect DLL is found. If the OpenSpace Launcher gives error messages related to a Qt DLL, a workaround is to copy the correct Qt DLLs (Qt5Core.dll, Qt5Cored.dll, Qt5Gui.dll, Qt5Guid.dll, Qt5Widgets.dll and Qt5Widgetsd.dll) to the build directory, or to the directory where the exe is located.
+
 ##### NASM
 - Download and run the [nasm installer](http://www.nasm.us/) (July 28, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
 
