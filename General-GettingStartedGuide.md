@@ -27,6 +27,7 @@ Compiling SGCT requires that [NASM](http://www.nasm.us) is installed on the syst
 ### How-To's & Walkthroughs ###
 1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
 1. [[Build OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
+1. [[Build OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
 1. [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 
 ### General Guide ###
