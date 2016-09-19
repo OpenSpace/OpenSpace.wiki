@@ -5,7 +5,6 @@
     1. Build [Boost](#boost)
 1. [Windows 10 with Visual Studio 2015](#windows-10-build-with-visual-studio-2015)
 1. [Notes](#notes)
-1. [Deployment](#deployment)
 
 # Tools
 ##### CMake
@@ -60,19 +59,3 @@ The Few-Frills How-To for building on Windows 10. This is a GUI-centric guide, a
 ##### git
 - You might find it easier to [use SSH](https://help.github.com/articles/generating-an-ssh-key/) instead of HTTPS, especially if you're using Two-Factor Authentication with GitHub.
 - If you use the command line interface for `git`, remember that OpenSpace has many submodules. You'll want to `git clone --recursive` and/or use the `git submodule` commands. The `submodule` commands will need to be run in both the main repository and `ext/ghoul`.
-
-# Deployment
-Files and folders to be included in a deployment:
-1. `bin`
-  1. Should contain at least `OpenSpace.exe` and `Launcher.exe`
-  1. Files should be moved from `bin\openspace\Release\` to `bin`
-1. `config`
-1. `data`
-  1. The data folder contains downloaded files as well, which do not have to be packaged. So it is the pure `data` folder from the Git repository only that needs to be deployed as the rest 
-1. `modules`
-  1. In general, only the `shaders` folder in each module needs to be retained; we are not enforcing that right now, though
-1. `scripts`
-1. `shaders`
-1. `CREDITS`
-1. `LICENSE`
-1. `openspace.cfg`
