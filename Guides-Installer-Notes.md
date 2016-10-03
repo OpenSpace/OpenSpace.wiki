@@ -1,23 +1,36 @@
-These notes describe both general (platform independent) and specific (platform dependent) considerations for installing OpenSpace on user machines. That is to say, for preparing installation packages for OpenSpace.   
+This page is for general (platform independent) and specific (platform dependent) information about creating installer packages for OpenSpace.   
 
-If you are a developer and you have already built OpenSpace and just want to make a quick copy to another machine, you can easily do by following instructions on this separate page: [[Deploy to a Windows Machine|``Guides/Deploy to a Windows Machine]]
+If you are a developer, or in any case if you've just built OpenSpace from source, there is a shortcut for copying the proper files to another machine, described here: [[Deploy to a Windows Machine|Guides Deploy to a Windows Machine]]   This page is for constructing an installer package for distribution to general users.
 
 
 ## Directory Structure
-As much as possible, the directory structure should be the same on all platforms.
+Out of all the directories in the OpenSpace source tree and build directory, these are the ones that need to be packaged for the client computer.
 
-|Directory| Approx. Size| Description |
-|          |
+| Directory | Approx. Size | Description |
+| --- | --- | --- |
+| bin      | ?? | Executable files |
+| config   | ?? | configuration files |
+| data     | | |
+| data/scene | | |
+| data/spice | | |
+| data/fonts| |  |
+| modules  | | |
+| scripts  | | |
+| shaders | | |
 
 ## Environment Variables/Registry
 
-## Platform-Specific
+## Platform Specific
+
 ### Windows
+How to create an MSI installation database for Windows)
+
 ### Mac OS X
+(How to create a .pkg file for Mac)
 
 ### Linux
-(General notes for a Linux install will go here)
-#### Debian/Ubuntu 
- (instructions specific to building a .deb package will go here)
+(General notes for installing on Linux)
+#### Debian/Ubuntu
+(Specific to creating a .deb package)
 #### Fedora/Red Hat
- (instructions specific to building a .rpm package will go here)
+(Specific to creating a .rpm package)

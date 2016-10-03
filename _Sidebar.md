@@ -9,6 +9,12 @@
  * [[Properties|Concepts/Properties]]
  * [[Modules|Concepts/Modules]]
  * [[Configuration File|Concepts/ConfigurationFile]]
+* Guides
+ * [[Building OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
+ * [[Building OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
+ * [[Building OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
+ * [[Installer Notes|Guides/Installer Notes]]
+ * [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 * Misc
  * [[GPU Issues|Misc/GPUIssues]]
  * [[Building GDAL|Ext/GDAL]]
