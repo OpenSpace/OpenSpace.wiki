@@ -1,5 +1,3 @@
-The Launcher is used to set up an initial OpenSpace installation, or to download files associated with particular "modules". 
-
 The Launcher automatically detects all .scene files in the data/scene folder and extracts the modules that are necessary for each available scene.
 
 Each module can specify required files in three different ways. The files are specified in a file named <module>.data (for example, earth.data for the earth module. The .data file must be a Lua script that returns a map. The available keys are: FileDownload, FileRequest, TorrentFiles. and the value for each key must be a list that specifies a single download instance.
