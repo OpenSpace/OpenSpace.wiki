@@ -1,1 +1,43 @@
-This is a place holder for what will show up here tonight.
+This page shows the status of builds on the [OpenSpace Jenkins server](http://jenkins.openspace.com):
+<style>
+  td { text-align: center; }
+table { border-collapse: collapse; }
+table, th, td { border: 1px solid grey; }
+td.mono { font-family: "Courier New, Courier, monospace" }
+</style><table> 
+<tr><TH class=mono> Branch </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
+<tr><td class=mono> master </td> 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bmaster%7D/' target=_blank>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {master})
+   </a> </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+<tr><td class=mono> develop </td> 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bdevelop%7D/'>
+   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {develop})</a> </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+<tr><td class=mono> feature/dynamicRootGraph </td> 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20dynamicRootGraph%7D/'>
+   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature dynamicRootGraph})  
+    </a> </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+<tr><td class=mono> feature/globebrowsing </td> 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20globebrowsing%7D/1/' target=_blank>
+  ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature globebrowsing})</a> </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+<tr><td class=mono> feature/starnames </td> 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20starnames%7D/'>
+   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature starnames})
+     </a>   </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+</tr>
+</table> 
