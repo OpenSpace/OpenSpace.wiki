@@ -26,12 +26,14 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
   <td> ? </td>
 </tr>
+
 <tr><td class=mono> feature/globebrowsing </td> 
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20globebrowsing%7D/1/' target=_blank>
   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature globebrowsing})</a> </td>
   <td> ? </td>
   <td> ? </td>
 </tr>
+
 <tr><td class=mono> feature/starnames </td> 
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20starnames%7D/'>
    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature starnames})
@@ -39,5 +41,51 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
   <td> ? </td>
 </tr>
+
+<tr><TH class=mono> Deployment </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
+
+<tr><td class=mono> Windows x64 master </td> 
+  <td> ? </td>
+  <td> <a href='http://130.236.132.168:8080/job/Deployment/job/Windows%20x64%20master/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=Deployment/Windows x64 master)</a>  </td>
+  <td> ? </td>
 </tr>
+
+<tr><td class=mono> Windows x64 develop </td> 
+  <td> ? </td>
+  <td> <a href='http://130.236.132.168:8080/job/Deployment/job/Windows%20x64%20develop/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=Deployment/Windows x64 develop)</a> </td>
+  <td> ? </td>
+</tr>
+
+<tr><TH class=mono> Externals </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
+
+<tr><td class=mono> SGCT </td> 
+  <td>  <a href='http://130.236.132.168:8080/job/Externals/job/SGCT/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=Externals/SGCT)</a>  </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+
+<tr><td class=mono> Lua </td> 
+  <td> <a href='http://130.236.132.168:8080/job/Externals/job/Lua/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=Externals/Lua)</a>   </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+
+<tr><td class=mono> SPICE </td> 
+  <td> <a href='http://130.236.132.168:8080/job/Externals/job/Spice/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=Externals/Spice)</a> </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+
+<tr><td class=mono> SPICE </td> 
+  <td> <a href='http://130.236.132.168:8080/job/Externals/job/Kameleon/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=Externals/Kameleon)</a>  </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+
 </table> 
