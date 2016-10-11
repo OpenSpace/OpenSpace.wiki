@@ -32,7 +32,6 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
   <td> ? </td>
 </tr>
-
 <tr><td class=mono> feature/starnames </td> 
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20starnames%7D/'>
    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature starnames})
@@ -40,23 +39,5 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
   <td> ? </td>
 </tr>
-
-<tr><TH class=mono> Deployment </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
-
-<tr><td class=mono> Windows x64 master  </td> 
- <td> ? </td> 
- <td> <a href='http://130.236.132.168:8080/job/Deployment/job/Windows%20x64%20master/'>
-     ![](http://130.236.132.168:8080/buildStatus/icon?job=Deployment/Windows x64 master)</a>  </td>
-  <td> ? </td>
 </tr>
-
-<tr><td class=mono> Windows x64 develop  </td> 
-  <td> ? </td>
-  <td> <a href='http://130.236.132.168:8080/job/Deployment/job/Windows%20x64%20develop/'>
-      ![](http://130.236.132.168:8080/buildStatus/icon?job=Deployment/Windows x64 develop)</a>  </td>
-  <td> ? </td>  
-</tr>
-
-
-
 </table> 
