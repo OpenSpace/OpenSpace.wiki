@@ -60,6 +60,13 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 
 <tr><TH class=mono> Externals </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
 
+<tr><td class=mono> Ghoul </td> 
+  <td> <a href='http://130.236.132.168:8080/job/Ghoul/job/Ghoul/'>
+     ![](http://130.236.132.168:8080/buildStatus/icon?job=Ghoul/Ghoul)</a>  </td>
+  <td> ? </td>
+  <td> ? </td>
+</tr>
+
 <tr><td class=mono> SGCT </td> 
   <td>  <a href='http://130.236.132.168:8080/job/Externals/job/SGCT/'>
     ![](http://130.236.132.168:8080/buildStatus/icon?job=Externals/SGCT)</a>  </td>
@@ -81,11 +88,10 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
 </tr>
 
-<tr><td class=mono> SPICE </td> 
+<tr><td class=mono> Kameleon </td> 
   <td> <a href='http://130.236.132.168:8080/job/Externals/job/Kameleon/'>
     ![](http://130.236.132.168:8080/buildStatus/icon?job=Externals/Kameleon)</a>  </td>
   <td> ? </td>
   <td> ? </td>
 </tr>
-
 </table> 
