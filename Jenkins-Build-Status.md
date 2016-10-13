@@ -10,7 +10,8 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bmaster%7D/' target=_blank>
     ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {master})
    </a> </td>
-  <td> ? </td>
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Win/1/'>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Win&build=1)</a> </td>
   <td> ? </td>
 </tr>
 <tr><td class=mono> develop </td> 
