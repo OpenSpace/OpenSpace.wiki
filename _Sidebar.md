@@ -8,6 +8,7 @@
  * [[Scene Files|Concepts/SceneFiles]]
  * [[Properties|Concepts/Properties]]
  * [[Modules|Concepts/Modules]]
+   * [[Globe Browsing|Concepts/Modules/GlobeBrowsing]]
  * [[Configuration File|Concepts/ConfigurationFile]]
 * Guides
  * [[Building OpenSpace on Linux|Guides/Build OpenSpace on Linux]]

@@ -25,6 +25,7 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 [[Properties|Concepts/Properties]]
 
 [[Modules|Concepts/Modules]]
+* [[GlobeBrowsing|Concepts/Modules/GlobeBrowsing]]
 
 [[Configuration File|Concepts/ConfigurationFile]]
 
@@ -48,5 +49,4 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 | 2014 | Hans-Christian Helltegen | CCMC | Visualizing Space Weather: Acquiring and Rendering Data of Earth's Magnetosphere |
 | 2015 | Anton Arbring | AMNH | Public Dissemination of Deep Space Missions through Immersive Visualization |
 | 2015 | Tomas Forsyth Rosin & Emil Axelsson | CCMC | Spatial­temporal Multi­modal Visualization of Volumetric Simulation and In Situ Satellite Data |
-
 
