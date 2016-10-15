@@ -1,0 +1,50 @@
+This page outlines the steps and resources required to build OpenSpace.   You don't need to follow these instructions just to download and use an OpenSpace binary, but you currently need to be able to build from source to get the latest version of OpenSpace
+
+# 0. Hardware requirements #
+  - OpenGL 4.2
+  - 56GB of disk space (if you want to build Qt5 from source)
+
+# 1. Developer Tools #
+## Git Client ##
+Git is a popular source code management system (SCM) which is especially useful for collaboration and distributed work.  The source code and supporting files for OpenSpace are made available publicly via GitHub at https://github.com/OpenSpace/OpenSpace .    You will therefore need a git client to retrieve the source code.   OpenSpace uses git submodules, so you will find life is easier if your use a git client which supports   `clone --recursive` and `git submodule` commands.  (Not all do.  Xcode on Mac, for example, does not, so beware.)
+  - [SourceTree](http://www.sourcetreeapp.com) A free and powerful Git client usable on both Windows and Mac, 
+  - [SmartGit](http://www.syntevo.com/smartgit/) is another GUI Git client which runs on Windows and Mac and can do recursive cloning.   SmartGit is free for non-commercial use. 
+  - The XCode IDE on Mac does not (yet) do recursive cloning or git submodule commands, but installing XCode does also make git available for the Command Line Interface (CLI) in the Terminal app, and the command line version of git does support the `--recusive` flag
+  - On Linux you can simply install the git package with `yum` or `apt-get` and use the `git` command from the command line.
+
+## CMake ##
+  - [CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily make it easy to configure and build OpenSpace on Windows, Mac, and Linux.
+
+## Compiler / IDE ##
+- [Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows, and you'll want the newest version of the Microsoft C++ compiler to go with it
+- [XCode](https://itunes.apple.com/us/app/xcode/id497799835?ls=1&mt=12) is the standard IDE on OSX.  You can get it from the Mac App store at no cost.
+- On Linux you can install either g++ or clang compilers, using either yum or apt-get, and use either emacs or vi or any other editor of your choice.
+
+# 2. Required libraries #
+  - [NASM](http://www.nasm.us) is required to compile SGCT, and it has to be a version of nasm which supports 64 bits.  On Xcode on MacOS X comes with a preinstalled nasm which does not support 64 bit, which is automatically used; you will therefore need to install a newer version and point CMake to your own installed ```nasm``` instead.
+  - [SGCT](https://github.com/opensgct/sgct) is The Simple Graphics Cluster Toolkit, which was developed at C-Research, Linköping Universty.  (requires NASM -- see above)
+  - [Boost](http://www.boost.org) is a C++ library that adds many different features, a sort-of staging ground for C++ standards.  If you decide to build it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html).  Please be sure to build the library in 64 bit mode by invoking ```b2 address-model=64``` to build the library.
+  - [Qt](http://www.qt.io/download) is a multi-platform GUI library. It's needed to build the Launcher, but it is not needed to build the OpenSpace executable.   If you decide to build Qt manually, [[here|Ext/Qt]] are instructions on how to build Qt 5 on Windows.
+
+# 3. Compiling #
+Roughly speaking, here are the steps required to build OpenSpace:
+1. Clone the Git repository (including all submodules, so use `--recursive` or the equivalent)
+2. Check-out the appropriate branch (```master``` for the latest stable version, ```develop``` includes the latest changes). (read [Branching Model](http://nvie.com/posts/a-successful-git-branching-model) for more information about git branches)
+3. Start CMake and "configure" using the ```CMakeLists.txt``` file in the OpenSpace directory
+4. Set the ```SGCT_ROOT_DIR``` variable to point at the base directory of SGCT
+5. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically)
+6. Use CMake to "generate" a project file
+7. Compile
+
+### Platform-specific Instructions ###
+1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
+1. [[Build OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
+1. [[Build OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
+1. [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
+
+# 4. After compiling #
+- See the [[OpenSpace Layout|General/OpenSpaceLayout]] page for more information about the structure of OpenSpace
+- The source code is written in C++14 with the feature set supported by Visual Studio 2015 Update 2. The available features are detailed [here](http://blogs.msdn.com/b/vcblog/archive/2015/06/19/c-11-14-17-features-in-vs-2015-rtm.aspx)
+- Developers, before committing to the repository, read the post about [Structuring commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).   In general you can push to whatever feature branch you have been working on, but don't push directly to the "master" or "develop" branches.  Instead, send a "pull" request and one of the Codemasters will pull your branch into one of those branches.
+- [Learning Git](http://pcottle.github.io/learnGitBranching) is a good, interactive webpage to learn the basics of using  Git
+
