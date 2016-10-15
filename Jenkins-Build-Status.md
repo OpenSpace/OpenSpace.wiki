@@ -21,24 +21,23 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
 </tr>
 <tr><td class=mono> feature/dynamicRootGraph </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20dynamicRootGraph%7D/'>
-   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {dynamicRootGraph})  
-    </a> </td>
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7BdynamicRootGraph%7D/' target=_blank>
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {dynamicRootGraph})</a> </td>
   <td> ? </td>
   <td> ? </td>
 </tr>
 
 <tr><td class=mono> feature/globebrowsing </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20globebrowsing%7D/1/' target=_blank>
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bglobebrowsing%7D/' target=_blank>
   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {globebrowsing})</a> </td>
   <td> ? </td>
   <td> ? </td>
 </tr>
 
 <tr><td class=mono> feature/NewAtmosphere </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20starnames%7D/'>
-   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature NewAtmosphere})
-     </a>   </td>
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20NewAtmosphere%7D/'>
+   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {feature NewAtmosphere})</a>
+         </td>
   <td> ? </td>
   <td> ? </td>
 </tr>
