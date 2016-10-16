@@ -5,6 +5,7 @@ This page outlines the steps and resources required to build OpenSpace.   You do
   - 56GB of disk space (if you want to build Qt5 from source)
 
 # 1. Developer Tools #
+To build OpenSpace on any platform you will need a Git client (preferably one that can deal with recursive submodules), the CMake utility, and a compiler (and perhaps a full IDE, such as Xcode or Visual Studio).
 ## Git Client ##
 Git is a popular source code management system (SCM) which is especially useful for collaboration and distributed work.  The source code and supporting files for OpenSpace are made available publicly via GitHub at https://github.com/OpenSpace/OpenSpace .    You will therefore need a git client to retrieve the source code.   OpenSpace uses git submodules, so you will find life is easier if your use a git client which supports   `clone --recursive` and `git submodule` commands.  (Not all do.  Xcode on Mac, for example, does not, so beware.)
   - [SourceTree](http://www.sourcetreeapp.com) A free and powerful Git client usable on both Windows and Mac, 
@@ -13,7 +14,12 @@ Git is a popular source code management system (SCM) which is especially useful 
   - On Linux you can simply install the git package with `yum` or `apt-get` and use the `git` command from the command line.
 
 ## CMake ##
-  - [CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily make it easy to configure and build OpenSpace on Windows, Mac, and Linux.
+[CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily configure and build OpenSpace on Windows, Mac, and Linux.    Here's how to get it:
+  - Windows: download and install the client from  http://www.cmake.org.   
+  - MacOS X: Either install the client from http://www.cmake.org or download and build from source.
+  - Linux: You can install the package using either `yum` or `apt-get`, or download and build from source.
+
+If you favor the command line you can use the `cmake` command, but you might also like to know that you can use `ccmake`, which is CMake with an interactive curses interface.
 
 ## Compiler / IDE ##
 - [Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows, and you'll want the newest version of the Microsoft C++ compiler to go with it
