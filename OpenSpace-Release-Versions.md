@@ -3,7 +3,7 @@ OpenSpace versions labeled by a version number of the form MM.mm.rr,  where MM i
 As development procedes, some versions get tagged with names.   This table indicates which version numbers go with which tags, and some notes about each:
 
 <table>
-<tr><TH>Version </TH> <TH> Name </TH> <TH> Date</TH> <TH>Notes</TH> </tr>
+<tr><TH>Version</TH> <TH>____Name____</TH> <TH>____Date____</TH> <TH Notes </TH> </tr>
 
 <tr><td> 0.10 </td>
     <td> Prerelease-5 </td>
@@ -19,6 +19,12 @@ As development procedes, some versions get tagged with names.   This table indic
 </tr>
 
 <tr><td> 0.40 </td>
+     <td> Prerelease-9  </td>
+     <td> 2016-7-11 </td>
+     <td> This pre-release version was prepared for a meeting at the AMNH of the ISI User Network. 
+           </td>
+
+<tr><td> 0.50 </td>
      <td>  </td>
      <td>  </td>
      <td>
