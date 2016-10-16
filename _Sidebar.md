@@ -1,5 +1,5 @@
 * [General](https://github.com/OpenSpace/OpenSpace/wiki)
- * [[Getting Started Guide|General/GettingStartedGuide]]
+ * [[Getting Started Guide|General/Getting Started Guide]]
  * [[Coding Guidelines|General/CodingGuidelines]]
  * [[OpenSpace Layout|General/OpenSpaceLayout]]
 * Concepts

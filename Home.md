@@ -2,7 +2,7 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 ## General ##
 
-[[Getting Started Guide|General/GettingStartedGuide]]
+[[Getting Started Guide|General/Getting Started Guide]]
 
 [[Coding Guidelines|General/CodingGuidelines]]
 
