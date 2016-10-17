@@ -49,10 +49,14 @@ Alternatively, you can go to the home pages for each of these open source softwa
 Using the GUI version simply press the "Generate" button.   For the curses CLI version press "g". 
   
 ### Build and Run
-- Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj`, select the target/scheme `ALL_BUILD` and build it.
-- Your source code and bin directory will be in your git repository
-- Run `open -n Launcher.app` or `OpenSpace <args>` from `<openspace repo dir>/bin/openspace/Debug/`
-***
+- Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj`.  Since you are already doing so much with the CLI you can do this with 
+
+    `open OpenSpace.xcodeproj`
+
+- Select the target/scheme `ALL_BUILD` (if it isn't already) and build it (pull down Product -> Build)
+- Your source code and bin directory will be in the top-level OpenSpace directory (just above the build subdirectory)
+- Run `open -n Launcher.app` or `OpenSpace <args>` from `OpenSpace/bin/openspace/Debug/`
+ 
 
 ## Notes
 
