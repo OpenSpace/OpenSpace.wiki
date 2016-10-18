@@ -34,13 +34,20 @@ If you favor the command line you can use the `cmake` command, but you might als
 
 # 3. Compiling #
 Roughly speaking, here are the steps required to build OpenSpace:
+
 1. Clone the Git repository (including all submodules, so use `--recursive` or the equivalent)
-2. Check-out the appropriate branch (```master``` for the latest stable version, ```develop``` includes the latest changes). (read [Branching Model](http://nvie.com/posts/a-successful-git-branching-model) for more information about git branches)
-3. Start CMake and "configure" using the ```CMakeLists.txt``` file in the OpenSpace directory
-4. Set the ```SGCT_ROOT_DIR``` variable to point at the base directory of SGCT
-5. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically)
-6. Use CMake to "generate" a project file
-7. Compile
+
+1. Check-out the appropriate branch (```master``` for the latest stable version, ```develop``` includes the latest changes). (read [Branching Model](http://nvie.com/posts/a-successful-git-branching-model) for more information about git branches)
+
+1. Start CMake and "configure" using the ```CMakeLists.txt``` file in the OpenSpace directory
+
+1. Set the ```SGCT_ROOT_DIR``` variable to point at the base directory of SGCT
+
+1. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically)
+
+1. Use CMake to "generate" a project file
+
+1. Compile
 
 ### Platform-specific Instructions ###
 1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
