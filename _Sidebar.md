@@ -3,6 +3,7 @@
  * [[Coding Guidelines|General/CodingGuidelines]]
  * [[OpenSpace Layout|General/OpenSpaceLayout]]
 * Concepts
+ * [[Glossary|Concepts/Glossary]]
  * [[Lua Scripting|Concepts/LuaScripting]]
  * [[Path Tokens|Concepts/PathTokens]]
  * [[Scene Files|Concepts/SceneFiles]]
