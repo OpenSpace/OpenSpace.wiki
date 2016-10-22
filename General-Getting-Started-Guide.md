@@ -1,4 +1,10 @@
-This page outlines the steps and resources required to build OpenSpace.   You don't need to follow these instructions just to download and use an OpenSpace binary, but you currently need to be able to build from source to get the latest version of OpenSpace
+This page outlines the steps and resources required to build OpenSpace on all platforms.   You don't need to follow these instructions just to download and use an OpenSpace binary (when packages become avilable) but you currently need to be able to build from source to get the latest version of OpenSpace.
+
+There are also separate pages with more particular information for each platform: 
+[[Windows|Guides/Build OpenSpace on Windows]],
+[[MacOS X|Guides/Build OpenSpace on OSX]], 
+and [[Linux|Guides/Build OpenSpace on Linux]].
+
 
 # 0. Hardware requirements #
   - OpenGL 4.2
