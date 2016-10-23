@@ -1,4 +1,4 @@
-Once you get OpenSpace to build, it's time to run it.
+Once you get OpenSpace to build, it's time to run it.  This page will eventually be a set of cogent notes on how to get started, with links to more details.   Now it's a mish-mash of info, but it's better than nothing.
 
 1. The first thing you should do is run `Launcher.exe`, which will set up some additional directories (if they don't already exist) and download some additional files (Alex, what?)
 
@@ -7,3 +7,7 @@ Once you get OpenSpace to build, it's time to run it.
  
 A great deal of information about getting started with OpenSpace may be found at
 http://openspaceproject.com/?page_id=596  (this will be migrated to this page over time)
+
+## Alex Bock [14:45]  
+1. There is `F1` to get the ImGUI up and running
+2. After the first run, look in the `documentation` folder. It has a `LuaScripting.html` file that contains a short description of all available scripts
