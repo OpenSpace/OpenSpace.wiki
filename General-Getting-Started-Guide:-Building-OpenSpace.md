@@ -19,6 +19,9 @@ Git is a popular source code management system (SCM) which is especially useful 
   - The XCode IDE on Mac does not (yet) do recursive cloning or git submodule commands, but installing XCode does also make git available for the Command Line Interface (CLI) in the Terminal app, and the command line version of git does support the `--recusive` flag
   - On Linux you can simply install the git package with `yum` or `apt-get` and use the `git` command from the command line.
 
+[Learning Git](http://pcottle.github.io/learnGitBranching) is a good, interactive webpage to learn the basics of using  Git
+
+
 ## CMake ##
 [CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily configure and build OpenSpace on Windows, Mac, and Linux.    Here's how to get it:
   - Windows: download and install the client from  http://www.cmake.org.   
@@ -59,11 +62,12 @@ Roughly speaking, here are the steps required to build OpenSpace:
 1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
 1. [[Build OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
 1. [[Build OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
-1. [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 
 # 4. After compiling #
 - See the [[OpenSpace Layout|General/OpenSpaceLayout]] page for more information about the structure of OpenSpace
-- The source code is written in C++14 with the feature set supported by Visual Studio 2015 Update 2. The available features are detailed [here](http://blogs.msdn.com/b/vcblog/archive/2015/06/19/c-11-14-17-features-in-vs-2015-rtm.aspx)
-- Developers, before committing to the repository, read the post about [Structuring commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).   In general you can push to whatever feature branch you have been working on, but don't push directly to the "master" or "develop" branches.  Instead, send a "pull" request and one of the Codemasters will pull your branch into one of those branches.
-- [Learning Git](http://pcottle.github.io/learnGitBranching) is a good, interactive webpage to learn the basics of using  Git
+- See the [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]] page for additional information about what goes where on Windows (and how to copy from one machine to another).
 
+- The source code is written in C++14 with the feature set supported by Visual Studio 2015 Update 2. The available features are detailed [here](http://blogs.msdn.com/b/vcblog/archive/2015/06/19/c-11-14-17-features-in-vs-2015-rtm.aspx)
+
+- Developers, before committing to the repository, read the post about [Structuring commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).   In general you can push to whatever feature branch you have been working on, but don't push directly to the "master" or "develop" branches.  Instead, send a "pull" request and one of the Codemasters will pull your branch into one of those branches.
+ 
