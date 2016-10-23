@@ -4,4 +4,6 @@ Once you get OpenSpace to build, it's time to run it.
 
 1.  Then run `OpenSpace.exe`
 
-1. Then what?
+ 
+A great deal of information about getting started with OpenSpace may be found at
+http://openspaceproject.com/?page_id=596  (this will be migrated to this page over time)
