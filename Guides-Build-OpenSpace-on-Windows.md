@@ -2,16 +2,16 @@ This page began as the Few-Frills How-To for building on Windows 10, but now we 
 
 Quick summary:
 
-1. Install [Development Tools](#tools)
+1. [Development Tools](#tools)
    1. Git client (one of SourceTree, SmartGit, or Git for Windows)
    1. [CMake](#cmake)
    1. [Visual Studio](#Visual Studio 2015)
    1. [NASM](#nasm)
-1. Build/Install  Libraries
+1. [Build/Install Libraries](#Build/Install Libraries)
    1. [Qt5](#qt5)
    1. [Boost](#boost)
    1. SGCT
-1. Build OenSpace
+1. [Build OpenSpace](#Build OpenSpace)
    1. Get OpenSpace and submodules   
    1. BuildOpenSpace
 1. [Notes](#notes)
