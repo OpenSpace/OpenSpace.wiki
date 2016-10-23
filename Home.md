@@ -2,7 +2,9 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 ## General ##
 
-[[Getting Started Guide|General/Getting Started Guide]]
+[[Getting Started Guide: Building OpenSpace|General/Getting Started Guide: Building OpenSpace]]
+
+[[Getting Started Guide: Using OpenSPace|General/Getting Started Guide: Using OpenSpace]]
 
 [[Coding Guidelines|General/CodingGuidelines]]
 
@@ -13,6 +15,8 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 [[Internal|Internal]]
 
 ## Concepts ##
+
+[[Glossary|Concepts/Glossary]]
 
 [[Overview|Concepts/Overview]]
 
