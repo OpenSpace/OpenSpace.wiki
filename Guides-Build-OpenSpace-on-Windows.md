@@ -55,8 +55,8 @@ Problems may occur when starting an exe that depend on Qt if multiple versions o
 #### Build Boost
 As of this writing it's necessary on Windows to build Boost from source.  Don't use a pre-compiled binary. 
 - Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `develop\Boost`. 
-- Navigate to `develop\boost_<version>` in a Windows command prompt and run `bootstrap.bat`
-- Build `b2 address-model=64`
+- Navigate to `develop\boost_<version>` in a Windows command prompt and give the command `.\bootstrap.bat`
+- When bootstrapping is done, give the command  `.\b2 address-model=64`
 
 #### Build SGCT
 (this part was missing.  (Hey, it still is!))
