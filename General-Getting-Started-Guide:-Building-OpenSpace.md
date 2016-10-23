@@ -11,7 +11,7 @@ and [[Linux|Guides/Build OpenSpace on Linux]].
   - 56GB of disk space (if you want to build Qt5 from source)
 
 # 1. Developer Tools #
-To build OpenSpace on any platform you will need a Git client (preferably one that can deal with recursive submodules), the CMake utility, and a compiler (and perhaps a full IDE, such as Xcode or Visual Studio).
+To build OpenSpace on any platform you will need a Git client (preferably one that can deal with recursive submodules), the CMake utility, and a C++ compiler (and perhaps a full IDE, such as Xcode or Visual Studio).
 ## Git Client ##
 Git is a popular source code management system (SCM) which is especially useful for collaboration and distributed work.  The source code and supporting files for OpenSpace are made available publicly via GitHub at https://github.com/OpenSpace/OpenSpace .    You will therefore need a git client to retrieve the source code.   OpenSpace uses git submodules, so you will find life is easier if your use a git client which supports   `clone --recursive` and `git submodule` commands.  (Not all do.  Xcode on Mac, for example, does not, so beware.)
   - [SourceTree](http://www.sourcetreeapp.com) A free and powerful Git client usable on both Windows and Mac, 
