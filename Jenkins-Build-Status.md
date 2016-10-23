@@ -48,10 +48,11 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
 </tr>
 
-<tr><td class=mono> feature/starnames </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bfeature%20starnames%7D/' 
-          target=_blank>
-   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {starnames})
+<tr><td class=mono> feature/keplerTle </td> 
+  <td> 
+   <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-keplerTle/' 
+      target=_blank>
+      ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-keplerTle)
      </a>   </td>
   <td> ? </td>
   <td> ? </td>
