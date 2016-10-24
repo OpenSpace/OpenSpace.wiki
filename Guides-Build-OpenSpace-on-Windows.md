@@ -21,9 +21,8 @@ Quick summary:
 The source code for OpenSpace is distributed via [[GitHub|https://github.com/OpenSpace/OpenSpace]], and so you will need a git client to obtain a copy of the source code.   OpenSpace uses git submodules, so a client which can handle these gracefully is preferred.   These include:
    1. SourceTree
    1. SmartGit
-   1. Git for Windows? (Need to confirm it can do submodules)
-Visual Studio's Team Explorer does allow you to work with git repositories: however, it doesn't do a great job working with GitHub, especially with submodules and recursive cloning.
-
+   1. Git GUI (a part of the basic git [download](http://git-scm.com/download)
+ 
 #### Visual Studio 2015
 [Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.  Installation could take a while (like an hour or so, depending on the machine).
 
@@ -59,6 +58,7 @@ As of this writing it's necessary on Windows to build Boost from source.  Don't 
 - When bootstrapping is done, give the command  `.\b2 address-model=64`
 
 #### Build SGCT
+https://github.com/opensgct/sgct
 (this part was missing.  (Hey, it still is!))
 
 ## Build OpenSpace
