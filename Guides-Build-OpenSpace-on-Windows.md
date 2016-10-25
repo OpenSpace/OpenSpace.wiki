@@ -68,15 +68,17 @@ You probably want the `develop` branch (for the newest features or for developme
     `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace.git` 
 
 #### Build OpenSpace
-1. Create a `build` sub-directory.   Your Visual Studio Solution file will live here.
-1. Open CMake and set "Where is the source code:" to the `<openspace repo dir>`
-1. Set "Where to build the binaries:" to the `<openspace build dir>`
-- Run Configure in CMake. Expect errors.
-- Set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or to your install location
-- Set `Boost_INCLUDE_DIR` variable to your Boost build `C:\boost_<version>` or to your install location
-- Configure again, then Generate your CMake files
-- Open the OpenSpace project in `<openspace build dir>/OpenSpace.sln` and compile `ALL_BUILD`
-- Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `<openspace repo dir>/bin/openspace/Debug/`
+1. Create a `build` sub-directory under the OpenSpace source directory created above by cloning the git repository.   For example, `develop\OpenSpace`.   Your Visual Studio Solution file will live in the build subdirectory. 
+1. Open CMake and set "Where is the source code:" to the `<openspace repo dir>` , for example `develop/OpenSpace`. 
+1. Set "Where to build the binaries:" to the build subdirectory, eg. `develop\OpenSpace\build`
+1. Press the `Configure` button in CMake.  Expect errors, which you will correct (help below):
+ - Set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or to your install location
+ - Set `Boost_INCLUDE_DIR` variable to your Boost build `C:\boost_<version>` or to your install location.   Alternatively, add a new entry called BOOST_ROOT and set it to the top-level directory of where you build Boost (above).  For example, `develop\boost_1_61_0`.
+ - Configure again, as needed, until you resolve all the settings.
+ - Press the `Generate` button.   This creates the Visusal Studio Solution (.sln) file and supporting Project (.vcxproj) files.  
+1. Navigate to the build directory and open the main VS Solution file, called `OpenSpace.sln` 
+1. Highlight the ALL_BUILD target, right-click on it and select "Build" 
+1. Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `<openspace repo dir>/bin/openspace/Debug/`
 
 ## Notes
 ##### CMake
