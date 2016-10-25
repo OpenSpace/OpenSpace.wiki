@@ -24,7 +24,7 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
    1. Git GUI (a part of the basic git [download](http://git-scm.com/download)
  
 #### Visual Studio 2015
-[Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.  Installation could take a while (like an hour or so, depending on the machine).
+[Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.   You can also select a git client here ("Git GUI").   Installation could take a while (like an hour or so, depending on the machine).
 
 #### CMake
 - If you are upgrading from version 3.4 or earlier, uninstall first.   We require CMake 3.5 or newer.
@@ -58,9 +58,9 @@ As of this writing it's necessary on Windows to build Boost from source.  Don't 
 - When bootstrapping is done, give the command  `.\b2 address-model=64`
 
 #### Build SGCT
-https://github.com/opensgct/sgct
-(this part was missing.  (Hey, it still is!))
-
+It's not clear you have to build SGCT separately anymore.   There may be sufficient libraries in ext/sgct/ 
+(investigating...)
+But you'll still need to point CMake to SGCT somehow.
 ## Build OpenSpace
 #### Get via Git
 Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command line. 
