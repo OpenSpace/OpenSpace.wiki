@@ -11,6 +11,9 @@
  * [[Properties|Concepts/Properties]]
  * [[Modules|Concepts/Modules]]
    * [[Globe Browsing|Concepts/Modules/GlobeBrowsing]]
+      * [[Changing Layered Rendering|Concepts/Modules/GlobeBrowsing/ChangingLayeredRendering]]
+      * [[General Use|Concepts/Modules/GlobeBrowsing/GeneralUse]]
+      * [[Build Local DEM Patches to Load With OpenSpace|Concepts/Modules/GlobeBrowsing/BuildLocalDEMPatchestoLoadWithOpenSpace]]
  * [[Configuration File|Concepts/ConfigurationFile]]
 * Guides
  * [[Building OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
