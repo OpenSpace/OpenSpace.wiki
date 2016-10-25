@@ -1,0 +1,23 @@
+# Developer Tools
+* git
+* GCC 5+
+* CMake 3.4+
+* OpenGL 4.1+
+
+# Libraries
+* GLEW
+* FreeImage or SOIL
+* NASM   `sudo apt-get install nasm`
+* `sudo apt-get install libxrandr-dev libxinerama-dev xorg-dev  `
+* `sudo apt-get install qt5-default libcurl4-ssl-dev libboost-dev libboost-chrono-dev libboost-system-dev libboost-date-time-dev libboost-thread-dev libgdal-dev`
+
+# OpenSpace
+
+ git clone --recursive https://github.com/OpenSpace/OpenSpace.git`
+ cd OpenSpace`
+ git checkout develop`
+ mkdir build`
+ cd build
+ cmake ..
+
+
