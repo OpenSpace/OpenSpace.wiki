@@ -10,9 +10,7 @@ Quick summary:
 1. [Build/Install Libraries](#Build/Install Libraries)
    1. [Qt5](#qt5)
    1. [Boost](#boost)
-   1. [Build OpenSpace](#Build OpenSpace)
-   1. Get OpenSpace and submodules   
-   1. BuildOpenSpace
+1. [Build OpenSpace](#Build OpenSpace)
 1. [Notes](#notes)
 
 ## Development Tools
@@ -20,24 +18,24 @@ Quick summary:
 The source code for OpenSpace is distributed via [[GitHub|https://github.com/OpenSpace/OpenSpace]], and so you will need a git client to obtain a copy of the source code.   OpenSpace uses git submodules, so a client which can handle these gracefully is preferred.   These include:
    1. SourceTree
    1. SmartGit
-   1. Git GUI (a part of the basic git [download](http://git-scm.com/download)
+   1. Git GUI (a part of the basic git [download](http://git-scm.com/download) or Visual Studio)
  
 #### Visual Studio 2015
 [Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.   You can also select a git client here ("Git GUI").   Installation could take a while (like an hour or so, depending on the machine).
 
 #### CMake
-- If you are upgrading from version 3.4 or earlier, uninstall first.   We require CMake 3.5 or newer.
 - Download and run the [CMake installer](https://cmake.org/download/#latest) (July 28, 2016 [direct download](https://cmake.org/files/v3.6/cmake-3.6.1-win32-x86.msi))
+- If you are upgrading from version 3.4 or earlier, uninstall first.   We require CMake 3.5 or newer.
 
 #### NASM
-- NASM is needed to build SGCT (below).  Download and run the [nasm installer](http://www.nasm.us/) (July 28, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
+- NASM is needed to build SGCT.   Download and run the [nasm installer](http://www.nasm.us/) (July 28, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
 
 ## Build/Install Libraries
 
 ##### Advice on directory structure
 Building OpenSpace will be easier if you follow a few guidelines about where you put the source code and where you build OpenSpace the the libraries it needs.
 - OpenSpace depends on several other software components, which are loaded as git submodules when you do a recursive clone.  These are all in the `ext/` subdirectory.   One of these is a library called Ghoul, and Ghoul has it's own submodules, in `ext/Ghoul/ext/`.
-- OpenSpace also depends on some libraries that are separate, like SGCT and Boost.   These should be built in a "nearby" directory.   So one strategy that could make things easier is to create a common directory (we'll called it `develop` and then clone the various components in that directory.   Then OpenSpace would be in `develop/OpenSpace`, and SGCT in `develop/SGCT`, and Boost would be in `develop\Boost`.
+- OpenSpace also depends on some libraries that are separate, like Qt and Boost.   These should be built in a "nearby" directory.   So one strategy that could make things easier is to create a common directory (we'll called it `develop` and then clone the various components in that directory.   Then OpenSpace would be in `develop/OpenSpace`, and Boost would be in `develop\Boost`.
 
 #### Qt5
 - Download and run the [Qt5 installer](http://www.qt.io/download-open-source/) (July 28, 2016 [direct download](http://download.qt.io/official_releases/online_installers/qt-unified-windows-x86-online.exe))
@@ -56,7 +54,6 @@ As of this writing it's necessary on Windows to build Boost from source.  Don't 
 - Navigate to `develop\boost_<version>` in a Windows command prompt and give the command `.\bootstrap.bat`
 - When bootstrapping is done, give the command  `.\b2 address-model=64`
 
-
 ## Build OpenSpace
 #### Get via Git
 Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command line. 
@@ -69,14 +66,14 @@ You probably want the `develop` branch (for the newest features or for developme
 1. Set "Where to build the binaries:" to the build subdirectory, eg. `develop\OpenSpace\build`
 1. Press the `Configure` button in CMake.  Expect errors, which you will then correct:
  - The first time you press `Configure` you are asked to select a "generator" for the project.  Select "Visual Studio 14 2015 Win64"  (the Win64 is the important part)
- - In CMake, set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or wherever it was installed.   It has to be set to the executable, not to the folder it's in (but the default seems to want a folder).
+ - In CMake, set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or wherever it was installed.   It has to be set to the executable, but the browse button will only let you select the folder.   After you do so, add "NASM.exe" to the filepath.
  - In CMake, add an entry for BOOST_ROOT, which is a PATH, and set the value to the top-level directory of where you build Boost (above).  For example, `develop\boost_1_61_0`.
  - Configure again, as needed, until you resolve all the errors (except anything that says "this warning is for project developers")
- - You can start over by pulling down "File->Delete Cache" and 
- - Press the `Generate` button.   This creates the Visusal Studio Solution (.sln) file and supporting Project (.vcxproj) files.  
-1. Navigate to the build directory and open the main VS Solution file, called `OpenSpace.sln` 
-1. Highlight the ALL_BUILD target, right-click on it and select "Build" 
-1. Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `<openspace repo dir>/bin/openspace/Debug/`
+ - You can start over by pulling down "File->Delete Cache".
+ - Press the `Generate` button.   This creates the Visual Studio Solution (.sln) file and supporting Project (.vcxproj) files.  
+1. Navigate to the build directory and open the main Solution file, called `OpenSpace.sln` 
+1. Right-click on the ALL_BUILD target and select "Build" 
+1. Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `OpenSpace/bin/openspace/Debug/`
 
 ## Notes
 ##### CMake
