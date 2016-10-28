@@ -10,8 +10,7 @@ Quick summary:
 1. [Build/Install Libraries](#Build/Install Libraries)
    1. [Qt5](#qt5)
    1. [Boost](#boost)
-   1. SGCT
-1. [Build OpenSpace](#Build OpenSpace)
+   1. [Build OpenSpace](#Build OpenSpace)
    1. Get OpenSpace and submodules   
    1. BuildOpenSpace
 1. [Notes](#notes)
@@ -57,10 +56,7 @@ As of this writing it's necessary on Windows to build Boost from source.  Don't 
 - Navigate to `develop\boost_<version>` in a Windows command prompt and give the command `.\bootstrap.bat`
 - When bootstrapping is done, give the command  `.\b2 address-model=64`
 
-#### Build SGCT
-It's not clear you have to build SGCT separately anymore.   There may be sufficient libraries in ext/sgct/ 
-(investigating...)
-But you'll still need to point CMake to SGCT somehow.
+
 ## Build OpenSpace
 #### Get via Git
 Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command line. 
