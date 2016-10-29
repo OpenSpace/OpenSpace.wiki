@@ -40,6 +40,7 @@ If you favor the command line you can use the `cmake` command, but you might als
   - [SGCT](https://github.com/opensgct/sgct) is The Simple Graphics Cluster Toolkit, which was developed at C-Research, Linköping Universty.  (requires NASM -- see above)
   - [Boost](http://www.boost.org) is a C++ library that adds many different features, a sort-of staging ground for C++ standards.  If you decide to build it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html).  Please be sure to build the library in 64 bit mode by invoking ```b2 address-model=64``` to build the library.
   - [Qt](http://www.qt.io/download) is a multi-platform GUI library. It's needed to build the Launcher, but it is not needed to build the OpenSpace executable.   If you decide to build Qt manually, [[here|Ext/Qt]] are instructions on how to build Qt 5 on Windows.
+  - [GDAL](http://www.gdal.org/) is the Geospatial Data Abstraction Library.  You'll need this if you want to use the new globe browsing feature of OpenSpace.  If you don't, then you can uncheck 
 
 # 3. Compiling #
 Roughly speaking, here are the steps required to build OpenSpace:
@@ -52,9 +53,11 @@ Roughly speaking, here are the steps required to build OpenSpace:
 
 1. Set the ```SGCT_ROOT_DIR``` variable to point at the base directory of SGCT
 
-1. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically)
+1. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically).  ALteratively, set ```BOOST_ROOT``` to the top level directory of where you built Boost.
 
-1. Use CMake to "generate" a project file
+1. If you want to use the globe browsing feature you will need to build GDAL, and in CMake check the box for `OPENSPACE_MODULE_GLOBEBROWSING`.  If you don't use GDAL you must uncheck this in the CMake configuration.
+
+1. Once you have the configuration set with no errors, use CMake to "generate" a project file
 
 1. Compile
 
