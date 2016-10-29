@@ -4,7 +4,7 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [[Getting Started Guide: Building OpenSpace|General/Getting Started Guide: Building OpenSpace]]
 
-[[Getting Started Guide: Using OpenSPace|General/Getting Started Guide: Using OpenSpace]]
+[[Getting Started Guide: Using OpenSpace|General/Getting Started Guide: Using OpenSpace]]
 
 [[Coding Guidelines|General/CodingGuidelines]]
 
