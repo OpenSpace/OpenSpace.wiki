@@ -10,6 +10,7 @@
 * NASM   `sudo apt-get install nasm`
 * `sudo apt-get install libxrandr-dev libxinerama-dev xorg-dev  `
 * `sudo apt-get install qt5-default libcurl4-ssl-dev libboost-dev libboost-chrono-dev libboost-system-dev libboost-date-time-dev libboost-thread-dev libgdal-dev`
+(for Ubuntu, instead og `libcurl4-ssl-dev`, use `libcurlr-openssl-dev`.)
 
 # OpenSpace
 
@@ -20,4 +21,5 @@
  cd build
  cmake ..
 
+# Troubleshooting
 
