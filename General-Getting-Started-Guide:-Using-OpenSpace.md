@@ -8,6 +8,9 @@ Once you get OpenSpace to build, it's time to run it.  This page will eventually
 A great deal of information about getting started with OpenSpace may be found at
 http://openspaceproject.com/?page_id=596  (this will be migrated to this page over time)
 
+## Keyboard Commands
+To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, which are listed here: [[OpenSpace Keyboard Commands]]
+
 ## Alex Bock [14:45]  
 1. There is `F1` to get the ImGUI up and running
 2. After the first run, look in the `documentation` folder. It has a `LuaScripting.html` file that contains a short description of all available scripts
