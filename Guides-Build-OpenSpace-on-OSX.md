@@ -1,6 +1,30 @@
-#OSX Build with Xcode & Homebrew 
-This is the Few-Frills How-To for building on OSX.  You like working in the shell and aren't quite sure where to start?   This guide is for you  (until we get something better...)
+#Compiling OpenSpace on MacOS X
 
+This page describes the details of how to compile OpenSpace on MacOS X.   
+For a more general overview for all platforms, see [[Getting Started Guide: Building OpenSpace|General Getting Started Guide: Building OpenSpace]]
+
+##Quick summary:
+
+1. Install the [Development Tools](#tools)
+   1. Git client (one of SourceTree, SmartGit, or Git for Windows)
+   1. [CMake](#cmake) to build Xcode configuration file
+   1. [Homebrew](#Homebrew) to install libraries and other tools
+   1. [Xcode](#Xcode) is the compiler and IDE on Mac
+   1. [NASM](#nasm) 
+1. Install or build the [Libraries](#Build/Install Libraries)
+   1. [Qt5](#qt5)
+   1. [Boost](#boost)
+1. [Build OpenSpace](#Build OpenSpace)
+1. [Notes](#notes)
+
+## Development Tools
+#### Git Client 
+The source code for OpenSpace is distributed via [[GitHub|https://github.com/OpenSpace/OpenSpace]], and so you will need a git client to obtain a copy of the source code.   OpenSpace uses git submodules, so a client which can handle these gracefully is preferred.   These include:
+   1. SourceTree
+   1. SmartGit
+   1. Git GUI (a part of the basic git [download](http://git-scm.com/download)  
+Xcode includes git, but the Xcode IDE cannot deal with recursive submodules.  Once Xcode is installed, you can also use git via the command line in the Terminal app.
+ 
 ## Homebrew
 Homebrew is billed as "the missing package manager" for OS X.  Homewbrew installs the stuff you need that apple didn't.   It's easy to install and uninstall packages with Homebrew.   See [http://brew.sh](http://brew.sh/) for instructions and to download and install Homebrew.
 
@@ -14,11 +38,14 @@ Once you have installed homebrew you can use it to install other useful utilitie
 - `ln -s /usr/local/opt/qt5/mkspecs /usr/local/mkspecs`  
 - `ln -s /usr/local/opt/qt5/plugins /usr/local/plugins` 
 
-Alternatively, you can go to the home pages for each of these open source software projects and download the source code and install the results.   Homebrew just makes it easier to get these libraries and tools installed so you can move forward to building OpenSpace. 
+Alternatively, you can go to the home pages for each of these open source software projects and download the source code and install the results.   Homebrew just makes it easier to get these libraries and tools installed so you can move forward to building OpenSpace.   (Also, as of this writing you can't build freeimage from the source code they distribute, so you'll have to install it via homebrew.)
+
+##Xcode
+Xcode is the Interactive Development Environment (IDE) tool for Mac.  It's how you compile code on a Mac.  It's a free install from the Mac App Store.
 
 ## OpenSpace
 ### Get the source with Git
-- Checkout OpenSpace/OpenSpace recursively using git.[<sup>1</sup>](#git)  You probably want either the `develop` branch (for the newest features) or the `master` branch (if you value stability).   The command is:
+- Checkout OpenSpace/OpenSpace recursively using git.[<sup>1</sup>](#git)  You probably want either the `develop` branch (for the newest features) or the `master` branch (if you value stability).   If you are using git via the command line the command is:
  
   `git clone --recursive --branch develop  https://github.com/OpenSpace/OpenSpace.git `
  
@@ -28,12 +55,13 @@ Alternatively, you can go to the home pages for each of these open source softwa
 
  1. Run the GUI version of CMake (the CMake App that you installed from http://www.cmake.org).  Set the Build directory to the subdirectory you just created, and set the Source directory to the directory just above it.  Press the "Configure" button, and deal with any problems.
 
- 1. Run the command line version of CMake which uses the curses library<sup>5</sup>, called `ccmake` (note the extra letter 'c').    In the Terminal app, change to the OpenSpace/build subdirectory and give the command `ccmake`, passing it the path to the source directory (which is just the directory above, aka the ".." directory).    Thus:
+ 1. Run the command line version of CMake which uses the curses library<sup>5</sup>, called `ccmake` (note the extra letter 'c').    In the Terminal app, change to the OpenSpace/build subdirectory and give the command `ccmake`, passing it the path to the source directory (which is just the directory above, aka the ".." directory).  You also want to tell it you will use Xcode as the generator (otherwise the default is to create Unix Makefiles).   Thus:
 
     ` ccmake -G Xcode .. `
  
-- Within CMake, set `NASM` to  `/usr/local/bin/nasm`  (that's where Homebrew puts it (or at least a link to it), or where you should put it if you build nasm from source)
-- Within CMake, confirm that `OPENSPACE_MODULE_NEWHORIZONS` is `ON`  
+- Within CMake, set `NASM` to  `/usr/local/bin/nasm`  (that's where Homebrew puts it (or at least a link to it), or where you should put it if you build nasm from source).   There is a default version of NASM installed on all Mac's, but it's not equiped to do 64bit code.
+- Within CMake, confirm that `OPENSPACE_MODULE_NEWHORIZONS` is `ON` 
+- If you built Boost from source then you need to tell CMake where it is.   Within CMake, create a new  
 
 - Do the "configure" step in CMake.  For the GUI version simply press the "Configure" button.  For the curses CLI version press "c". 
 - Fix any other configuration errors.  You may have to tweak and adjust and re-run the configure step several times.  For example, it has been reported that if CMake cannot find the Qt5 libraries you might help it do so by setting the following:
