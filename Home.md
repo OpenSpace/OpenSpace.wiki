@@ -12,8 +12,6 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [[FAQ|General/FAQ]]
 
-[[Internal|Internal]]
-
 ## Concepts ##
 
 [[Glossary|Concepts/Glossary]]
