@@ -16,9 +16,9 @@
       * [[Build Local DEM Patches to Load With OpenSpace|Concepts/Modules/GlobeBrowsing/BuildLocalDEMPatchestoLoadWithOpenSpace]]
  * [[Configuration File|Concepts/ConfigurationFile]]
 * Guides
- * [[Building OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
- * [[Building OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
- * [[Building OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
+ * [[Compiling OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
+ * [[Compiling OpenSpace on Windows|Guides/Compile OpenSpace on Windows]]
+ * [[Compiling OpenSpace on OSX|Guides/Compile OpenSpace on OSX]]
  * [[Installer Notes|Guides/Installer Notes]]
  * [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 * Misc
