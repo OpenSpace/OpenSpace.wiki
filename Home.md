@@ -40,7 +40,7 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [[GPU Issues|Misc/GPUIssues]]
 
-[[Building GDAL|Ext/GDAL]]
+[[Compiling GDAL|Ext/GDAL]]
 
 [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
 
