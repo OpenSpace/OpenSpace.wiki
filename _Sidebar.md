@@ -23,6 +23,6 @@
  * [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 * Misc
  * [[GPU Issues|Misc/GPUIssues]]
- * [[Building GDAL|Ext/GDAL]]
+ * [[Compiling GDAL|Ext/GDAL]]
  * [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md)
  * [Exception Handing](https://isocpp.org/wiki/faq/exceptions)
