@@ -1,17 +1,17 @@
-This page outlines the steps and resources required to build OpenSpace on all platforms.   You don't need to follow these instructions just to download and use an OpenSpace binary (when packages become avilable) but you currently need to be able to build from source to get the latest version of OpenSpace.
+This page outlines the steps and resources required to compile OpenSpace on all platforms.   You don't need to follow these instructions just to download and use an OpenSpace binary (when packages become available) but you currently need to be able to compile from source to get the latest version of OpenSpace.
 
 There are also separate pages with more particular information for each platform: 
-[[Windows|Guides/Build OpenSpace on Windows]],
-[[MacOS X|Guides/Build OpenSpace on OSX]], 
-and [[Linux|Guides/Build OpenSpace on Linux]].
+[[Windows|Guides/Compile OpenSpace on Windows]],
+[[MacOS X|Guides/Compile OpenSpace on OSX]], 
+and [[Linux|Guides/Compile OpenSpace on Linux]].
 
 
 # 0. Hardware requirements #
   - OpenGL 4.2
-  - 56GB of disk space (if you want to build Qt5 from source)
+  - 56GB of disk space (if you want to compile Qt5 from source)
 
 # 1. Developer Tools #
-To build OpenSpace on any platform you will need a Git client (preferably one that can deal with recursive submodules), the CMake utility, and a C++ compiler (and perhaps a full IDE, such as Xcode or Visual Studio).
+To compile OpenSpace on any platform you will need a Git client (preferably one that can deal with recursive submodules), the CMake utility, and a C++ compiler (and perhaps a full IDE, such as Xcode or Visual Studio).
 ## Git Client ##
 Git is a popular source code management system (SCM) which is especially useful for collaboration and distributed work.  The source code and supporting files for OpenSpace are made available publicly via GitHub at https://github.com/OpenSpace/OpenSpace .    You will therefore need a git client to retrieve the source code.   OpenSpace uses git submodules, so you will find life is easier if your use a git client which supports   `clone --recursive` and `git submodule` commands.  (Not all do.  Xcode on Mac, for example, does not, so beware.)
   - [SourceTree](http://www.sourcetreeapp.com) A free and powerful Git client usable on both Windows and Mac, 
@@ -23,10 +23,10 @@ Git is a popular source code management system (SCM) which is especially useful 
 
 
 ## CMake ##
-[CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily configure and build OpenSpace on Windows, Mac, and Linux.    Here's how to get it:
+[CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily configure and compile OpenSpace on Windows, Mac, and Linux.    Here's how to get it:
   - Windows: download and install the client from  http://www.cmake.org.   
-  - MacOS X: Either install the client from http://www.cmake.org or download and build from source.
-  - Linux: You can install the package using either `yum` or `apt-get`, or download and build from source.
+  - MacOS X: Either install the client from http://www.cmake.org or download and compile from source.
+  - Linux: You can install the package using either `yum` or `apt-get`, or download and compile from source.
 
 If you favor the command line you can use the `cmake` command, but you might also like to know that you can use `ccmake`, which is CMake with an interactive curses interface.
 
@@ -38,12 +38,12 @@ If you favor the command line you can use the `cmake` command, but you might als
 # 2. Required libraries #
   - [NASM](http://www.nasm.us) is required to compile SGCT, and it has to be a version of nasm which supports 64 bits.  On Xcode on MacOS X comes with a preinstalled nasm which does not support 64 bit, which is automatically used; you will therefore need to install a newer version and point CMake to your own installed ```nasm``` instead.
   - [SGCT](https://github.com/opensgct/sgct) is The Simple Graphics Cluster Toolkit, which was developed at C-Research, Linköping Universty.  (requires NASM -- see above)
-  - [Boost](http://www.boost.org) is a C++ library that adds many different features, a sort-of staging ground for C++ standards.  If you decide to build it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html).  Please be sure to build the library in 64 bit mode by invoking ```b2 address-model=64``` to build the library.
-  - [Qt](http://www.qt.io/download) is a multi-platform GUI library. It's needed to build the Launcher, but it is not needed to build the OpenSpace executable.   If you decide to build Qt manually, [[here|Ext/Qt]] are instructions on how to build Qt 5 on Windows.
+  - [Boost](http://www.boost.org) is a C++ library that adds many different features, a sort-of staging ground for C++ standards.  If you decide to compile it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html).  Please be sure to compile the library in 64 bit mode by invoking ```b2 address-model=64``` to compile the library.
+  - [Qt](http://www.qt.io/download) is a multi-platform GUI library. It's needed to create the Launcher, but it is not needed to compile the OpenSpace executable. If you decide to compile Qt manually, [[here|Ext/Qt]] are instructions on how to compile Qt 5 on Windows.
   - [GDAL](http://www.gdal.org/) is the Geospatial Data Abstraction Library.  You'll need this if you want to use the new globe browsing feature of OpenSpace.  If you don't, then you can uncheck 
 
 # 3. Compiling #
-Roughly speaking, here are the steps required to build OpenSpace:
+Roughly speaking, here are the steps required to compile OpenSpace:
 
 1. Clone the Git repository (including all submodules, so use `--recursive` or the equivalent)
 
@@ -55,16 +55,16 @@ Roughly speaking, here are the steps required to build OpenSpace:
 
 1. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically).  ALteratively, set ```BOOST_ROOT``` to the top level directory of where you built Boost.
 
-1. If you want to use the globe browsing feature you will need to build GDAL, and in CMake check the box for `OPENSPACE_MODULE_GLOBEBROWSING`.  If you don't use GDAL you must uncheck this in the CMake configuration.
+1. If you want to use the globe browsing feature you will need to compile GDAL, and in CMake check the box for `OPENSPACE_MODULE_GLOBEBROWSING`.  If you don't use GDAL you must uncheck this in the CMake configuration.
 
 1. Once you have the configuration set with no errors, use CMake to "generate" a project file
 
 1. Compile
 
 ### Platform-specific Instructions ###
-1. [[Build OpenSpace on OSX|Guides/Build OpenSpace on OSX]]
-1. [[Build OpenSpace on Windows|Guides/Build OpenSpace on Windows]]
-1. [[Build OpenSpace on Linux|Guides/Build OpenSpace on Linux]]
+1. [[Compile OpenSpace on OSX|Guides/Compile OpenSpace on OSX]]
+1. [[Compile OpenSpace on Windows|Guides/Compile OpenSpace on Windows]]
+1. [[Compile OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
 
 # 4. After compiling #
 - See the [[OpenSpace Layout|General/OpenSpaceLayout]] page for more information about the structure of OpenSpace
