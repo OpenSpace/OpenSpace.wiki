@@ -1,4 +1,4 @@
-This page outlines the steps and resources required to compile OpenSpace on all platforms.   You don't need to follow these instructions just to download and use an OpenSpace binary (when packages become available) but you currently need to be able to compile from source to get the latest version of OpenSpace.
+This page outlines the steps and resources required to compile OpenSpace on all platforms. You don't need to follow these instructions just to download and use an OpenSpace binary (when packages become available) but you currently need to be able to compile from source to get the latest version of OpenSpace.
 
 There are also separate pages with more particular information for each platform: 
 [[Windows|Guides/Compile OpenSpace on Windows]],
