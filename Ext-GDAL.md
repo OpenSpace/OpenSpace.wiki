@@ -8,12 +8,12 @@ http://download.osgeo.org/gdal/
 
 The folders that are tested and work are gdal2.1.0 and gdal2.1.0beta1
 
-Description on how to build on windows can be found here:
-https://trac.osgeo.org/gdal/wiki/BuildingOnWindows
+Description on how to compile on windows can be found here:
+https://trac.osgeo.org/gdal/wiki/CompilingOnWindows
 
 ### Changing the Script File ###
 
-The lines that need to be changed in the `nmake.opt` file before running the build script are:
+The lines that need to be changed in the `nmake.opt` file before running the compilation script are:
 
 #### Line 45 ####
 `MSVC_VER=1900`
@@ -25,12 +25,12 @@ Can be changed to another directory if desirable.
 
 #### Line 189 ####
 `WIN64=YES`
-We build for 64 bit for the purpose of OpenSpace.
+We compile for 64 bit for the purpose of OpenSpace.
 
 #### Line 534 to 543 ####
 We use GDAL to open WMS datasets which requires it to link cURL.
 Since cURL is dynamically linked in OpenSpace, we can use the same dll and include directory.
-Another option is to download and build cURL separately. Now we will have to physically
+Another option is to download and compile cURL separately. Now we will have to physically
 copy the cURL dll file to the bin folder of GDAL (Might not be the best way to do it?)
 ```
 # Uncomment to use libcurl (DLL by default)
@@ -44,16 +44,16 @@ CURL_LIB = $(CURL_DIR)\libcurl_imp.lib wsock32.lib wldap32.lib winmm.lib
 #CURL_CFLAGS = -DCURL_STATICLIB
 ```
 
-### Running the Build Script ###
+### Running the Compilation Script ###
 
 When the environment is set up, open VS2016 x64 Native Tools Command Prompt and run
 `nmake /f makefile.vc`
 in the GDAL folder.
 
-To build the binaries, run
+To compile the binaries, run
 `nmake /f makefile.vc install`
 
-To build the development libraries, run
+To compile the development libraries, run
 `nmake /f makefile.vc devinstall`
 
 ### Set up the GDAL_DATA variable ###
@@ -61,9 +61,9 @@ For GDAL to be able to read some of the map formats, it needs to know where the 
 Set GDAL_DATA to point at the directory where the csv files can be found. If you downloaded the gdal-2.1.0 folder, it can be found in \gdal-2.1.0\data.
 Visual Studio and any command prompt need to be restarted for the change to have an effect. 
 
-### Possible Issuses When Building ###
-* If built with incorrect settings such as `WIN64=NO` and trying to rebuild after the change might still result in architecture errors. If it does, remove the files and start over.
-* Currently, the only version we have tested and know works is gdal-2.1.0beta1. gdal-2.1.0 Resulted in build errors for some unknown reason. 
+### Possible Issuses When Compiling###
+* If built with incorrect settings such as `WIN64=NO` and trying to recompile after the change might still result in architecture errors. If it does, remove the files and start over.
+* Currently, the only version we have tested and know works is gdal-2.1.0beta1. gdal-2.1.0 Resulted in compile errors for some unknown reason. 
 
 ### Testing if GDAL Supports WMS ###
 Copy libcurl.dll from (Your path to OpenSpace-Development)\ext\curl\lib to GDAL_HOME\bld\bin (C:\warmerda\bld\bin if the path was not changed).
@@ -73,7 +73,7 @@ Go to the directory GDAL_HOME\bld\bin and run `gdalinfo.exe --formats`.
 The WMS format should show up in the list.
 
 ### Copy GDAL to OpenSpace ###
-The current temporary solution is to copy gdal201.dll from the bin folder to the OpenSpace build directory.
+The current temporary solution is to copy gdal201.dll from the bin folder to the OpenSpace compilation directory.
 
 ### Testing in OpenSpace ###
 Running the test GdalWmsTest should not fail if everything works correctly.
