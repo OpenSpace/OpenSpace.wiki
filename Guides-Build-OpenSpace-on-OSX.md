@@ -1,7 +1,7 @@
 #Compiling OpenSpace on MacOS X
 
 This page describes the details of how to compile OpenSpace on MacOS X.   
-For a more general overview for all platforms, see [[Getting Started Guide: Building OpenSpace|General Getting Started Guide: Building OpenSpace]]
+For a more general overview for all platforms, see [[Getting Started Guide: Compiling OpenSpace|General Getting Started Guide: Compiling OpenSpace]]
 
 ##Quick summary:
 
