@@ -43,7 +43,7 @@ Building OpenSpace will be easier if you follow a few guidelines about where you
     - `Control Panel` -> `System and Security` -> `System` OR right click `This PC` ->  `Properties`
     - Choose `Advanced system settings` -> `Environment Variables`
     - Find `Path` and choose `Edit`
-    - Add Qt5 with `New` and set it to `C:\Qt5\<version>\msvc2015_64\bin`
+    - Add Qt5 with `New` and set it to `C:\Qt\<version>\msvc2015_64\bin`  (here `version` is likely either "5.6" or "5.7")
     - Apply your changes and reboot
 
 Problems may occur when starting an exe that depend on Qt if multiple versions of Qt exists on the system and an incorrect DLL is found. If the OpenSpace Launcher gives error messages related to a Qt DLL, a workaround is to copy the correct Qt DLLs (Qt5Core.dll, Qt5Cored.dll, Qt5Gui.dll, Qt5Guid.dll, Qt5Widgets.dll and Qt5Widgetsd.dll) to the build directory, or to the directory where the exe is located.
