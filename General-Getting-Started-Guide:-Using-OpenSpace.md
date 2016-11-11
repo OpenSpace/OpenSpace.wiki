@@ -1,4 +1,4 @@
-Once you get OpenSpace to build, it's time to run it.   Here is a brief overview of what you need to know to get started.
+Once you get OpenSpace to build, or have installed it from a .zip file, it's time to run it.   Here is a brief overview of what you need to know to get started.
 
 There are two executables, `Launcher.exe` and `OpenSpace.exe`.   The first helps manage data, and can be used to launch the second.   The visual display is created by `OpenSpace.exe`, but you should (usually) not run it directly.   (Note:  this is confusing, and the developers are somewhat aware of it and considering ways to change this, but that's how it is now.)  Instead, you run `Launcher.exe` and then it will "launch" `OpenSpace.exe` when you push the "Start" button.
 
@@ -22,18 +22,18 @@ After the initial Sync completes, close the Sync window by pressing `Close`, and
 When you are one, go back to the Launcher window and press the `Cancel` button.
 
 ### Navigation via mouse
-To "fly" using OpenSpace using the mouse, press and hold one of these buttons (or combos) and move the mouse:
-- left mouse button - rotate position around the central object
-- middle mouse button - roll  (never use roll in a theatre, it makes people sick)
-- right mouse button - zoom in or out
-- CTRL+left mouse - pitch and yaw camera direction away from central object
+Navigation in OpenSpace is based on the central object of the Scene, which is called called the "Origin".  You can change your viewpoint around the origin using mouse motion.   You must press and hold a button (or combination of buttons) while you move the mouse.
+- Left mouse button - rotate position around the origin
+- Middle mouse button - roll  (never use roll in a theatre, it makes people sick!)
+- Right mouse button - zoom in or out (by moving the mouse forward or backwards)
+- CTRL+left mouse - pitch and yaw camera direction away from the origin
 
 ### Editing Internal Settings
-Press the `F1` bring up a menu of possible internal OpenSpace settings.  These will be documented on a separate page.  For now, one of the items you may be interested in is setting the `Origin`.
+Press the `F1` brings up a menu of possible internal OpenSpace settings.  These will be documented on a separate page.  For now, two of the items you may be interested in are setting the `Origin` (the central object in the Scene) and the `Delta Time`, which controls how fast time passes in the simulation relative to real-world time.   The menu for the `Origin` is a scroll-down menu.   For `Delta Time` you can either slide the mouse across the field to change the value like a slider, or type a numerical value.
 
-When a submenu is open, you'll find the close button in the upper right corner.  It looks like a circle, but will get an "X" when you move the mouse over it.  Click to close the submenu.
+When a submenu is open, you'll find the close button in the upper right corner.  It looks like a circle, but it will becin an "X" when the mouse pointer moves over it.  Click the "X" to close the submenu.
 
-The main menu is closed by pressing `F1` again. 
+The main menu is closed by pressing `F1` again (there is no "X" in the upper right corner -- should there be?)
 
 ### Keyboard Commands
 To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, which are listed here: [[OpenSpace Keyboard Commands]]
