@@ -12,9 +12,6 @@ The data used by OpenSpace includes a number of very large data files, which can
 
 1. Once you've selected the Scene(s) you want, press `Syncronize Data` to initiate the download.   You'll see a status display of the files or modules being downloaded as it progresses.  This could take a long time, depending on your internet connection.  (Also, it uses the [BitTorrent](http://www.bittorrent.com/) protocol, which may be blocked or throttled by your institution if you are at a school or college.)
 
-A great deal of information about getting started with OpenSpace may be found at
-http://openspaceproject.com/?page_id=596  (this will be migrated to this page over time)
-
 ## Viewing with OpenSpace
 
 After the initial Sync completes, close the Sync window by pressing `Close`, and then push the `Start` button.  This will pop up a window with the OpenSpace display.
@@ -38,8 +35,15 @@ The main menu is closed by pressing `F1` again (there is no "X" in the upper rig
 ### Keyboard Commands
 To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, which are listed here: [[OpenSpace Keyboard Commands]]
 
-
-
 ### Exiting OpenSpace
 
 When you are done, press `Cancel` on the Launcher window.
+
+## Configuration Files
+
+All main configuration starts with the file `openspace.cfg` in the main  OpenSpace folder.  This file is read first upon startup, and it references two other configuration files, identified by the `SGCTConfig` and `Scene` keys.
+
+More configuration file information is at 
+http://openspaceproject.com/?page_id=596  (this will be migrated to this page over time)
+
+
