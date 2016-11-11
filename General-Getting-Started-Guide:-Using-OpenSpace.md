@@ -22,17 +22,25 @@ After the initial Sync completes, close the Sync window by pressing `Close`, and
 
 When you are one, go back to the Launcher window and press the `Cancel` button.
 
-
-## Keyboard Commands
-To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, which are listed here: [[OpenSpace Keyboard Commands]]
-
-## Alex Bock [14:45]  
-1. There is `F1` to get the ImGUI up and running
-2. After the first run, look in the `documentation` folder. It has a `LuaScripting.html` file that contains a short description of all available scripts
-
-## Navigation via mouse
+### Navigation via mouse
 To "fly" using OpenSpace using the mouse, press and hold one of these buttons (or combos) and move the mouse:
 - left mouse button - rotate position around the central object
 - middle mouse button - roll  (never use roll in a theatre, it makes people sick)
 - right mouse button - zoom in or out
 - CTRL+left mouse - pitch and yaw camera direction away from central object
+
+### Editing Internal Settings
+Press the `F1` bring up a menu of possible internal OpenSpace settings.  These will be documented on a separate page.  For now, one of the items you may be interested in is setting the `Origin`.
+
+When a submenu is open, you'll find the close button in the upper right corner.  It looks like a circle, but will get an "X" when you move the mouse over it.  Click to close the submenu.
+
+The main menu is closed by pressing `F1` again. 
+
+### Keyboard Commands
+To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, which are listed here: [[OpenSpace Keyboard Commands]]
+
+
+
+### Exiting OpenSpace
+
+When you are done, press `Cancel` on the Launcher window.
