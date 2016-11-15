@@ -51,8 +51,6 @@ Roughly speaking, here are the steps required to compile OpenSpace:
 
 1. Start CMake and "configure" using the ```CMakeLists.txt``` file in the OpenSpace directory
 
-1. Set the ```SGCT_ROOT_DIR``` variable to point at the base directory of SGCT
-
 1. Set the ```BOOST_DIR``` and ```BOOST_INCLUDE_DIR``` variables to point at boost (if it was not detected automatically).  ALteratively, set ```BOOST_ROOT``` to the top level directory of where you built Boost.
 
 1. If you want to use the globe browsing feature you will need to compile GDAL, and in CMake check the box for `OPENSPACE_MODULE_GLOBEBROWSING`.  If you don't use GDAL you must uncheck this in the CMake configuration.
