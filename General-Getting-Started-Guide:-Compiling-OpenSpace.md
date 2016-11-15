@@ -7,10 +7,11 @@ and [[Linux|Guides/Compile OpenSpace on Linux]].
 
 
 # 0. Hardware requirements #
-  - OpenGL 4.0
+  - OpenGL 4.0  (most new graphics cards have this capability, but sometimes you need to update your drivers)
   - Enough disk space:
+    - 900 MB of disk space to clone the github repository
     - 650 MB of disk space to build OpenSpace
-    - 11 GB of disk space to hold the current OpenSpace data (about half for Scenes and half for SPICE kernels)
+    - 11 GB of disk space to hold the current OpenSpace data (about half for Scenes and half for SPICE kernels).  Expect that to grow as time goes on.
     - 56GB of disk space if you want to compile Qt5 from source instead of installing binary libraries
 
 # 1. Developer Tools #
