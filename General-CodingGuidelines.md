@@ -208,9 +208,10 @@ if (!(fileHandle = open(fileName, "w"))) {
 
 ## 27. The use of magic values in the code should be avoided ##
 Numbers other than `0`, `1`, or `-1` should be declared as named constants instead. The same holds true for string constants, refactoring is made easier if they are defined as a constant.
+ > This rule also enforces the "code as documentation" guide as it avoids magic constants, but makes things more readable
 
 ## 28. `nullptr` must be used instead of `0` or `NULL` for declaring null pointer ##
-`NULL` is part of the standard C library, but is made obsolete in C++ and `0` has a double meaning as an integer and the null pointer. Use the C++11 `nullptr` instead.
+`NULL` is part of the standard C library, but is made obsolete in C++ and `0` has a double meaning as an integer and the null pointer. Use the C++ `nullptr` instead.
 
 ## 29. Use `//` for all comments, including multi-line comments ##
 Using `//` comments ensure that it is always possible to comment out entire sections of a file using /\* \*/ for debugging purposes etc. Please note that his rule does not apply to the Doxygen comments in the header, as we use the variant that starts with `/**`
