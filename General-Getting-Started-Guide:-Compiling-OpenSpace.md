@@ -34,6 +34,8 @@ Git is a popular source code management system (SCM) which is especially useful 
   - MacOS X: Either install the client from http://www.cmake.org or download and compile from source.
   - Linux: You can install the package using either `yum` or `apt-get`, or download and compile from source.
 
+We require CMake version 3 or above, suggested 3.5 or above. 
+
 If you favor the command line you can use the `cmake` command, but you might also like to know that you can use `ccmake`, which is CMake with an interactive curses interface.
 
 ## Compiler / IDE ##
@@ -42,11 +44,11 @@ If you favor the command line you can use the `cmake` command, but you might als
 - On Linux you can install either g++ or clang compilers, using either yum or apt-get, and use either emacs or vi or any other editor of your choice.
 
 # 2. Required libraries #
-  - [SGCT](https://github.com/opensgct/sgct) is The Simple Graphics Cluster Toolkit, which was developed at C-Research, Linköping Universty.
-  - [NASM](http://www.nasm.us) is required to compile SGCT, and it has to be a version of nasm which supports 64 bit.  On Xcode on MacOS X comes with a preinstalled nasm which does not support 64 bit, which is automatically used; you will therefore need to install a newer version and point CMake to your own installed ```nasm``` instead.
-  - [Boost](http://www.boost.org) is a C++ library that adds many different features, a sort-of staging ground for C++ standards.  If you decide to compile it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html).  Please be sure to compile the library in 64 bit mode by invoking ```b2 address-model=64``` to compile the library.
-  - [Qt](http://www.qt.io/download) is a multi-platform GUI library. It's needed to create the Launcher, but it is not needed to compile the OpenSpace executable. If you decide to compile Qt manually, [[here|Ext/Qt]] are instructions on how to compile Qt 5 on Windows.
-  - [GDAL](http://www.gdal.org/) is the Geospatial Data Abstraction Library.  You'll need this if you want to use the new globe browsing feature of OpenSpace.  If you don't, then you can uncheck 
+  - [SGCT](https://github.com/opensgct/sgct) is The Simple Graphics Cluster Toolkit, which was developed at C-Research, Linköping Universty. SGCT is included as a submodule in OpenSpace, so it will automatically be updated and built.
+  - [NASM](http://www.nasm.us) is required to compile SGCT, and it has to be a version of nasm which supports 64 bit.  On Xcode on MacOS X comes with a preinstalled nasm which does not support 64 bit, which is automatically used; you will therefore need to install a newer version and point CMake to your own installed ```nasm``` instead. Suggested version: 2.12 or above.
+  - [Boost](http://www.boost.org) is a C++ library that adds many different features, a sort-of staging ground for C++ standards.  If you decide to compile it manually, please refer to [here](http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html).  Please be sure to compile the library in 64 bit mode by invoking ```b2 address-model=64``` to compile the library. Suggested version: 1.60 or above
+  - [Qt](http://www.qt.io/download) is a multi-platform GUI library. It's needed to create the Launcher, but it is not needed to compile the OpenSpace executable. If you decide to compile Qt manually, [[here|Ext/Qt]] are instructions on how to compile Qt 5 on Windows. Suggested version: 5.7 or above
+  - [GDAL](http://www.gdal.org/) is the Geospatial Data Abstraction Library.  You'll need this if you want to use the new globe browsing feature of OpenSpace.  If you don't, then you can uncheck `OPENSPACE_MODULE_GLOBEBROWSING` inside CMake. Suggested version: 2.1.2 or above
 
 # 3. Compiling #
 Roughly speaking, here are the steps required to compile OpenSpace:
