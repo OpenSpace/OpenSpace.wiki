@@ -16,7 +16,7 @@ The data used by OpenSpace includes a number of very large data files, which can
 
 After the initial Sync completes, close the Sync window by pressing `Close`, and then push the `Start` button.  This will pop up a window with the OpenSpace display.
 
-When you are one, go back to the Launcher window and press the `Cancel` button.
+When you are done, go back to the Launcher window and press the `Cancel` button.
 
 ### Navigation via mouse
 Navigation in OpenSpace is based on the central object of the Scene, which is called called the "Origin".  You can change your viewpoint around the origin using mouse motion.   You must press and hold a button (or combination of buttons) while you move the mouse.
