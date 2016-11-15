@@ -31,14 +31,9 @@ When a submenu is open, you'll find the close button in the upper right corner. 
 The main menu is closed by pressing `F1` again (there is no "X" in the upper right corner -- should there be?)
 
 ### Keyboard Commands
-To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, which are listed here: [[OpenSpace Keyboard Commands]]
-
-### Exiting OpenSpace
-
-When you are done, press `Cancel` on the Launcher window.
+To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, the details of which depend on the scene that was loaded. After starting a scene, the `documentation/KeyboardMapping.html` file will contain a list of all keyboard bindings that are valid for the current scene.
 
 ## Configuration Files
-
 All main configuration starts with the file `openspace.cfg` in the main  OpenSpace folder.  This file is read first upon startup, and it references two other configuration files, identified by the `SGCTConfig` and `Scene` keys.
 
 More configuration file information is at 
