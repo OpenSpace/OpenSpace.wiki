@@ -19,7 +19,7 @@ After the initial Sync completes, close the Launcher and start the `OpenSpace` a
 ### Navigation via mouse
 Navigation in OpenSpace is based on the central object of the Scene, which is called called the "Origin".  You can change your viewpoint around the origin using mouse motion.   You must press and hold a button (or combination of buttons) while you move the mouse.
 - Left mouse button - rotate position around the origin
-- Middle mouse button - roll  (never use roll in a theatre, it makes people sick!)
+- Middle mouse button - roll
 - Right mouse button - zoom in or out (by moving the mouse forward or backwards)
 - CTRL+left mouse - pitch and yaw camera direction away from the origin
 
