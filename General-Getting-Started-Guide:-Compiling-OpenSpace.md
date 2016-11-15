@@ -8,6 +8,7 @@ and [[Linux|Guides/Compile OpenSpace on Linux]].
 
 # 0. Hardware requirements #
   - OpenGL 4.0  (most new graphics cards have this capability, but sometimes you need to update your drivers)
+  - A mouse makes navigation easier than using a trackpad.
   - Enough disk space:
     - 900 MB of disk space to clone the github repository
     - 650 MB of disk space to build OpenSpace
