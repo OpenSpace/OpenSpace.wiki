@@ -7,7 +7,7 @@ and [[Linux|Guides/Compile OpenSpace on Linux]].
 
 
 # 0. Hardware requirements #
-  - OpenGL 4.2
+  - OpenGL 4.0
   - 56GB of disk space (if you want to compile Qt5 from source)
 
 # 1. Developer Tools #
