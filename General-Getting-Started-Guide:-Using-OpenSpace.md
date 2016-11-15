@@ -1,6 +1,6 @@
 Once you get OpenSpace to build, or have installed it from a .zip file, it's time to run it.   Here is a brief overview of what you need to know to get started.
 
-There are two executables, `Launcher.exe` and `OpenSpace.exe`.   The first helps manage data, and can be used to launch the second.   The visual display is created by `OpenSpace.exe`, but you should (usually) not run it directly.   (Note:  this is confusing, and the developers are somewhat aware of it and considering ways to change this, but that's how it is now.)  Instead, you run `Launcher.exe` and then it will "launch" `OpenSpace.exe` when you push the "Start" button.
+There are two executables, `Launcher.exe` and `OpenSpace.exe`. The first helps manage and download data, and the second creates the visual display.
 
 ## Initial Sync
 
