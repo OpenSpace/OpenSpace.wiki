@@ -8,6 +8,8 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [[Coding Guidelines|General/CodingGuidelines]]
 
+[[Pull Requests|General/PullRequests]]
+
 [[OpenSpace Layout|General/OpenSpaceLayout]]
 
 [[FAQ|General/FAQ]]
