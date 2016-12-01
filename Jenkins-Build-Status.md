@@ -7,9 +7,9 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 </style><table> 
 <tr><TH class=mono> Branch </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
 <tr><td class=mono> master </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bmaster%7D/' 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Linux/' 
           target=_blank>
-    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {master})
+    ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Linux)
    </a> </td>
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Win/' 
           target=_blank>
