@@ -9,7 +9,7 @@ http://download.osgeo.org/gdal/
 The folders that are tested and work are gdal2.1.0 and gdal2.1.0beta1
 
 Description on how to compile on windows can be found here:
-https://trac.osgeo.org/gdal/wiki/CompilingOnWindows
+https://trac.osgeo.org/gdal/wiki/BuildingOnWindows
 
 ### Changing the Script File ###
 
