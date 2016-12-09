@@ -52,15 +52,6 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
 </tr>
 
-<tr><td class=mono> presentation </td> 
-  <td> 
-   <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-presentation-Linux/'
-      target=_blank>
-      ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-presentation-Linux)</a>
-   </td>
-  <td> ? </td>
-  <td> ? </td>
-</tr>
 
 <tr><TH class=mono> Deployment </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
 
