@@ -18,16 +18,19 @@ td.mono { font-family: "Courier New, Courier, monospace" }
           target=_blank>
     ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Mac)</a> </td>
 </tr>
+
 <tr><td class=mono> develop </td> 
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bdevelop%7D/'
           target=_blank>
-   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {develop})</a> </td>
-  <td> ? </td>
+       ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {develop})</a> </td>
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-develop-Win/'
+          target=_blank>
+       ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-develop-Win)</a> </td>
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-develop-Mac/'
           target=_blank>
-   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-develop-Mac)</a>  </td>
+       ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-develop-Mac)</a>  </td>
 </tr>
-<tr><td class=mono> feature/dynamicRootGraph </td> 
+<tr><td class=mono> feature/dynamicRootGraph </td>
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7BdynamicRootGraph%7D/' 
           target=_blank>
     ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {dynamicRootGraph})</a> </td>
