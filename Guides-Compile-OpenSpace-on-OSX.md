@@ -59,10 +59,10 @@ Xcode is the Interactive Development Environment (IDE) tool for Mac.  It's how y
 
     ` ccmake -G Xcode .. `
  
-- Within CMake, set `NASM` to  `/usr/local/bin/nasm`  (that's where Homebrew puts it (or at least a link to it), or where you should put it if you build nasm from source).   There is a default version of NASM installed on all Mac's, but it's not equiped to do 64bit code.
+- Within CMake, set `NASM` to  `/usr/local/bin/nasm`  (that's where Homebrew puts it (or at least a link to it), or where you should put it if you build nasm from source).   There is a default version of NASM installed on all Mac's, but it's not equipped to do 64bit code.
 - Within CMake, confirm that `OPENSPACE_MODULE_NEWHORIZONS` is `ON` 
-- If you built Boost from source then you need to tell CMake where it is.   Within CMake, create a new  
-
+- Specify the type of build by setting `CMAKE_BUILD_TYPE` to either `Release` (recommended) or `Debug`
+- If you built Boost from source then you need to tell CMake where it is.
 - Do the "configure" step in CMake.  For the GUI version simply press the "Configure" button.  For the curses CLI version press "c". 
 - Fix any other configuration errors.  You may have to tweak and adjust and re-run the configure step several times.  For example, it has been reported that if CMake cannot find the Qt5 libraries you might help it do so by setting the following:
   <blockquote>
@@ -82,8 +82,9 @@ Using the GUI version simply press the "Generate" button.   For the curses CLI v
     `open OpenSpace.xcodeproj`
 
 - Select the target/scheme `ALL_BUILD` (if it isn't already) and build it (pull down Product -> Build)
+- Verify build type (`Release` | `Debug`) by browsing to Product -> Scheme -> Edit Scheme -> Info tab -> Build Configuration.
 - Your source code and bin directory will be in the top-level OpenSpace directory (just above the build subdirectory)
-- Run `open -n Launcher.app` or `OpenSpace <args>` from `OpenSpace/bin/openspace/Debug/`
+- Run `open -n Launcher.app` or `OpenSpace <args>` from `OpenSpace/bin/openspace/Release/`
  
 
 ## Notes
