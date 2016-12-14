@@ -66,6 +66,7 @@ You probably want the `develop` branch (for the newest features or for developme
 1. Set "Where to build the binaries:" to the build subdirectory, eg. `develop\OpenSpace\build`
 1. Press the `Configure` button in CMake.  Expect errors, which you will then correct:
  - The first time you press `Configure` you are asked to select a "generator" for the project.  Select "Visual Studio 14 2015 Win64"  (the Win64 is the important part)
+ - Specify the type of build by setting `CMAKE_BUILD_TYPE` to either `Release` (_strongly recommended, see notes below_) or `Debug`.
  - In CMake, set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or wherever it was installed.   It has to be set to the executable, but the browse button will only let you select the folder.   After you do so, add "NASM.exe" to the filepath.
  - In CMake, add an entry for BOOST_ROOT, which is a PATH, and set the value to the top-level directory of where you build Boost (above).  For example, `develop\boost_1_61_0`.
  - Configure again, as needed, until you resolve all the errors (except anything that says "this warning is for project developers")
@@ -73,12 +74,13 @@ You probably want the `develop` branch (for the newest features or for developme
  - Press the `Generate` button.   This creates the Visual Studio Solution (.sln) file and supporting Project (.vcxproj) files.  
 1. Navigate to the build directory and open the main Solution file, called `OpenSpace.sln` 
 1. Right-click on the ALL_BUILD target and select "Build" 
-1. Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `OpenSpace/bin/openspace/Debug/`
+1. Run `Launcher.exe` and sync, or `OpenSpace.exe <args>` from `OpenSpace/bin/openspace/Release/`
 
 ## Notes
 ##### CMake
 - You can create variables ahead of configuration by using the "Add Entry" button, just make sure you set the variable to PATH vs. FILEPATH as appropriate.
 - Create your build directory to store the configuration files anywhere outside the source files.   It's not required to be named `build` but that's common. You can keep it in the top level of your repository.
+- Unlike the Mac & Linux platforms, the Windows Debug version will run _much_ slower than its Release counterpart.
 - When in doubt File -> Delete Cache and start again.
 
 ##### git
