@@ -96,7 +96,7 @@ The American English `initialize` should be preferred over the British English `
 nPoints, nLines
 ```
 
-## 14. The suffix `i` should be used for variables representing an entity number ##
+## 14. The prefix `i` should be used for variables representing an entity number ##
 `iTable`, `iEmployee`
 This effectively makes these variables named iterators
 
