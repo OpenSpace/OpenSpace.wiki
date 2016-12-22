@@ -1,7 +1,7 @@
 #Developer Tools
 Install the following tools:
 * git
-* GCC 5+
+* GCC 5.4+
 * CMake 3.4+
 * OpenGL 4.1+
 
