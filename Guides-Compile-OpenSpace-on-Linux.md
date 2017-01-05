@@ -10,10 +10,17 @@ Install the following libraries:
 * GLEW
 * FreeImage or SOIL
 * NASM   `sudo apt-get install nasm`
-* Other libraries
-  * `sudo apt-get install libxrandr-dev libxinerama-dev xorg-dev  `
-  * `sudo apt-get install qt5-default libcurl4-ssl-dev libboost-dev libboost-chrono-dev libboost-system-dev libboost-date-time-dev libboost-thread-dev libgdal-dev`  
-  * (for Ubuntu, instead of `libcurl4-ssl-dev`, use `libcurlr-openssl-dev`.)
+* Install other libraries using `sudo apt-get install <libname>`:
+  * `libxrandr-dev`
+  * `libxinerama-dev`
+  * `xorg-dev`
+  * `qt5-default`
+  * `libcurl4-ssl-dev` (use `libcurlr4-openssl-dev` if Ubuntu)
+  * `libboost-dev`
+  * `libboost-chrono-dev`
+  * `libboost-system-dev`
+  * `libboost-date-time-dev`
+  * `libboost-thread-dev libgdal-dev`
 
 # OpenSpace
 Obtain the source code (develop branch in this case)
@@ -29,11 +36,12 @@ Obtain the source code (develop branch in this case)
 * Set the variable to CMAKE_BUILD_TYPE to `Release` (recommended) or `Debug`
 * Run (g)enerate Makefile
 * Check the path in CMAKE_CXX_COMPILER, then exit CMake and type `/usr/bin/c++ --version` (or whatever path is) and verify the version is high enough.
+* `make`
 
 # Troubleshooting
 
 Make sure that you are using the correct version of gcc/g++  
-* Double check `CMAKE_CXX_COMPILER` and `/usr/bin/c++ --version` for sure.   
+* Double check `CMAKE_CXX_COMPILER` and `/usr/bin/c++ --version` to be sure.   
 
 Error: libstdc++.so.6: could not read symbols: Missing DSO from command line  
 * try using g++ instead of gcc.
