@@ -46,13 +46,17 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td> ? </td>
 </tr>
 
-<tr><td class=mono> feature/NewAtmosphere </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7BNewAtmosphere%7D/' 
+<tr><td class=mono> feature/scenegraph-refactor </td> 
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-scenegraph-refactor/' 
           target=_blank>
-   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {NewAtmosphere})</a>
+   ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-scenegraph-refactor)</a>
          </td>
   <td> ? </td>
-  <td> ? </td>
+  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-scenegraph-refactor-Mac/'
+          target=_blank>
+     ![](<http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-scenegraph-refactor-Mac)
+         </td>
+
 </tr>
 
 
