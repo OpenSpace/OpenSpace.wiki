@@ -41,8 +41,13 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 <tr><td class=mono> feature/globebrowsing </td> 
   <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bglobebrowsing%7D/' 
           target=_blank>
-  ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {globebrowsing})</a> </td>
-  <td> ? </td>
+      ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {globebrowsing})</a>
+      </td>
+  <td> 
+       <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-globebrowsing-Win/'
+          target=_blank>
+       ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-globebrowsing-Win)</a>
+         </td>
   <td> ? </td>
 </tr>
 
