@@ -20,7 +20,8 @@ Install the following libraries:
   * `libboost-chrono-dev`
   * `libboost-system-dev`
   * `libboost-date-time-dev`
-  * `libboost-thread-dev libgdal-dev`
+  * `libboost-thread-dev`
+  * `libgdal-dev`
 
 # OpenSpace
 Obtain the source code (develop branch in this case)
