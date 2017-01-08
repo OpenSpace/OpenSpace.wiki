@@ -15,7 +15,7 @@ Install the following libraries:
   * `libxinerama-dev`
   * `xorg-dev`
   * `qt5-default`
-  * `libcurl4-ssl-dev` (use `libcurlr4-openssl-dev` if Ubuntu)
+  * `libcurl4-ssl-dev` (use `libcurl4-openssl-dev` if Ubuntu)
   * `libboost-dev`
   * `libboost-chrono-dev`
   * `libboost-system-dev`
