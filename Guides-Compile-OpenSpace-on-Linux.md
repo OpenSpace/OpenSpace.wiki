@@ -8,7 +8,7 @@ Install the following tools:
 # Libraries
 Install the following libraries:
 * GLEW
-* FreeImage or SOIL
+* SOIL is the recommended image library for Linux (`sudo apt-get install libsoil`). While FreeImage seems to work well with OpenSpace on other platforms, problems have been encountered while using this on Linux
 * NASM   `sudo apt-get install nasm`
 * Install other libraries using `sudo apt-get install <libname>`:
   * `libxrandr-dev`
