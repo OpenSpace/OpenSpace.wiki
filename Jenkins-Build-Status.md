@@ -41,7 +41,11 @@ td.mono { font-family: "Courier New, Courier, monospace" }
          target=_blank>
       ![](http://jenkins.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-dynamicRootGraph-Win)</a>
       </td>
-  <td> ? </td>
+  <td> 
+     <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace-dynamicRootGraph-Mac/'
+        target=_blank>
+     ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-dynamicRootGraph-Mac)</a>
+     </td>
 </tr>
 
 <tr><td class=mono> feature/globebrowsing </td> 
