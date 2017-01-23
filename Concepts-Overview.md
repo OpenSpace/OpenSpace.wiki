@@ -159,26 +159,30 @@ Potential objects in the scene are grouped into directories in the `data/scene` 
 Each directory must either recursively contain other directories or have a `.mod` file with the same name as the directory itself (for example, the `earth` directory contains an `earth.mod` file). This file describes (in Lua) the objects in the scene that are added if this module is loaded. An annotated example from the `earth.mod`:
 ```lua
 return {
+    -- Earth barycenter module
     {
         Name = "EarthBarycenter",  -- This is the name of the object and has to be unique
         Parent = "SolarSystemBarycenter", -- The parent of this newly defined object. The parent has to exist
-        Ephemeris = { -- This defines the ephemeris of the object
-            Type = "Spice", -- The type of the ephemeris, right now only "Spice", and "Static" are supported
-            Body = "EARTH BARYCENTER", -- In this case, Spice requires a Body, a Reference (frame), and an Observer to determine the location
-            Reference = "ECLIPJ2000",
-            Observer = "SUN",
-            Kernels = { -- A list of kernels that are to be loaded
-                "${OPENSPACE_DATA}/spice/de430_1850-2150.bsp"
+        Transform = { -- This defines a transformation step for the object
+            Translation = { -- The type of transformation (Translation | Rotation | Scale)
+                            -- (see OpenSpace/documentation/Documentation.html#12-transform)
+                Type = "SpiceTranslation", -- The type of translation (SpiceTranslation is currently the only option)
+                                           -- (see OpenSpace/documentation/Documentation.html#space_translation_spicetranslation)
+                Body = "EARTH", -- In this case, Spice requires a Body, a Reference (frame), and an Observer to determine the location
+                Observer = "SUN",
+                Kernels = "${OPENSPACE_DATA}/spice/de430_1850-2150.bsp" -- A list of kernel(s) to be loaded
             }
-        },
+        }
     },
+    -- Earth module
     {   
         Name = "Earth",
         Parent = "EarthBarycenter",
         Renderable = { -- A Renderable is something that will be rendered and shows up on the screen
             Type = "RenderablePlanet", -- In this case, it is of the type RenderablePlanet, which renders a planetary body
+                                       -- (see OpenSpace/documentation/Documentation.html#newhorizons_renderable_planetprojection)
             Frame = "IAU_EARTH", -- The Spice frame and body used by RenderablePlanet to determine the incident light direction
-			Body = "EARTH",
+            Body = "EARTH",
             Geometry = { -- This object defines the type of geometry that this RenderablePlanet is based on
                 Type = "SimpleSphere", -- In this case a triaxial ellipsoid with all axes being the same 
                 Radius = { 6.371, 6 }, -- The radius of the three axes
@@ -188,38 +192,48 @@ return {
                 Type = "simple",
                 Color = "textures/earth_bluemarble.jpg", -- The basic daytime texture
                 Night = "textures/earth_night.jpg", -- The night side texture
-                Height = "textures/earth_bluemarble_height.jpg", -- A height map that can show topological features
+                Height = "textures/earth_bluemarble_height.jpg" -- A height map that can show topological features
+            },
+            Atmosphere = { -- Parameters for atmosphere rendering
+                Type = "Nishita", -- for example, values missing etc etc
+                MieFactor = 1.0,
+                MieColor = {1.0, 1.0, 1.0}
             }
         },
+        Transform = {
+            Rotation = { -- Rotation transformation on Earth which is independent of Earth's parent "EarthBarycenter"
+                Type = "SpiceRotation", -- Currently only SpiceRotation supported (other options available in "Renderable" Rotation)
+                                        -- (see OpenSpace/documentation/Documentation.html#space_transform_rotation_spice)
+                SourceFrame = "IAU_EARTH", -- SPICE name for the rotation (SPICE has built-in rotations for planets and other celestial bodies)
+                DestinationFrame = "GALACTIC", -- SPICE inertial reference frame for the rotation
+            },
+            Scale = { -- (see OpenSpace/documentation/Documentation.html#base_scale_static)
+                Type = "StaticScale",
+                Scale = 1, -- A simple static scaling transformation with a factor of 1
+            },
+        },
+        GuiName = "/Solar/Planets/Earth" -- The identifier used to modify these values in the GUI
     },
+    -- EarthTrail module
     {   
-        Name = "EarthTrail", -- The trail of the Earth around the Sun
-        Parent = "SolarSystemBarycenter", -- Relative to the solar system's barycenter
+        Name = "EarthTrail",
+        Parent = "SolarSystemBarycenter",
         Renderable = {
-            Type = "RenderableTrail", -- It is a renderable of type "RenderableTrail"
-            Body = "EARTH", -- Spice Body, Frame, and Observer similar to the Spice ephemeris above
-            Frame = "GALACTIC",
-            Observer = "SUN",
-            RGB = { 0.5, 0.8, 1.0}, -- The color of the trail
-            TropicalOrbitPeriod = 365.242, -- These temporary values define the level of tessellation of the orbit. The TropicalOrbitPeroid is exactly what it says in days
-            EarthOrbitRatio = 1, -- The EarthOrbitRatio is the ratio between this objects year and an Earth year
-            DayLength = 24 -- The length of the day in hours
+            Type = "RenderableTrailOrbit", -- Used to render a curve representing the orbital trail.
+                                           -- (see OpenSpace/documentation/Documentation.html#base_renderable_renderabletrailorbit)
+            Translation = {
+                Type = "SpiceTranslation", -- SPICE is used to perform the translation, with built-in EARTH and SUN keywords
+                Body = "EARTH",
+                Observer = "SUN" -- The center of the orbit
+            },
+            Color = { 0.5, 0.8, 1.0 }, --Color of the trail in RGB normalized values
+            -- StartTime = "2016 JUN 01 12:00:00.000", -- Optional timing parameters for start/stop/interval
+            -- EndTime = "2017 JAN 01 12:00:00.000",
+            -- SampleInterval = 3600
+            Period = 365.242, -- Period of the orbiting body in earth days (used to fade the orbital path as it ages)
+            Resolution = 1000 -- Number of line segments to use in the curve rendering
         },
+        GuiName = "/Solar/EarthTrail"
     },
-    {
-        Name = "EarthMarker",
-        Parent = "Earth",
-        Renderable = {
-            Type = "RenderablePlane", -- This renderable shows a (potentially screen aligned) plane containing a custom texture
-            Size = {3.0, 11.0}, -- The size in real units (in this case 3 * 10^11 meters)
-            Origin = "Center",
-            Billboard = true, -- If Billboard is "true", the plane will always be facing the camera, otherwise it can be oriented arbitrarily 
-            Texture = "textures/marker.png" -- The texture that should be on the billboard
-        },
-	Ephemeris = {
-            Type = "Static", -- A Static ephemeris placing it at (0,0,0) m away from the parents origin
-            Position = {0, 0, 0, 0}
-        }
-    }
 }
 ```
