@@ -156,7 +156,7 @@ The file `scripts/bind_keys.lua` can be executed in the `preInitialization` or `
 Potential objects in the scene are grouped into directories in the `data/scene` folder. Each folder contains a single object or a group of objects that can be included into a scene by adding it to the `Modules` list of the loaded `.scene` file. For example the `earth` module contains only the information to render Earth, whereas the `newhorizons` module contains all the projectable planets and moons, as well as the trail of the spacecraft, and the spacecraft itself.
 
 ## Structure ##
-Each directory must either recursively contain other directories or have a `.mod` file with the same name as the directory itself (for example, the `earth` directory contains an `earth.mod` file). This file describes (in Lua) the objects in the scene that are added if this module is loaded. An annotated example from the `earth.mod`:
+Each directory must either recursively contain other directories or have a `.mod` file with the same name as the directory itself (for example, the `earth` directory contains an `earth.mod` file). This file describes (in Lua) the objects in the scene that are added if this module is loaded. An annotated example from the `earth.mod` (NOTE: references to auto-generated html documentation are given relative to the path where the repo was cloned):
 ```lua
 return {
     -- Earth barycenter module
