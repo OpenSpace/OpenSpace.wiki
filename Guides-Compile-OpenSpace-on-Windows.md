@@ -67,7 +67,7 @@ You probably want the `develop` branch (for the newest features or for developme
 1. Press the `Configure` button in CMake.  Expect errors, which you will then correct:
  - The first time you press `Configure` you are asked to select a "generator" for the project.  Select "Visual Studio 14 2015 Win64"  (the Win64 is the important part)
  - Specify the type of build by setting `CMAKE_BUILD_TYPE` to either `Release` (_strongly recommended, see notes below_) or `Debug`.
- - In CMake, set`NASM` path `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or wherever it was installed.   It has to be set to the executable, but the browse button will only let you select the folder.   After you do so, add "NASM.exe" to the filepath.
+ - In CMake, change the existing `NASM` variable to `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or wherever it was installed.   It has to be set to the executable, but the browse button will only let you select the folder.   After you do so, add "NASM.exe" to the filepath.
  - In CMake, add an entry for BOOST_ROOT, which is a PATH, and set the value to the top-level directory of where you build Boost (above).  For example, `develop\boost_1_61_0`.
  - Configure again, as needed, until you resolve all the errors (except anything that says "this warning is for project developers")
  - You can start over by pulling down "File->Delete Cache".
