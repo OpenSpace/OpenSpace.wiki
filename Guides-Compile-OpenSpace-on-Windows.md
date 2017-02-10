@@ -21,7 +21,7 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
    1. Git GUI (a part of the basic git [download](http://git-scm.com/download) or Visual Studio)
  
 #### Visual Studio 2015
-[Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.   You can also select a git client here ("Git GUI").   Installation could take a while (like an hour or so, depending on the machine).
+[Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.   You can also select a git client here ("Git GUI").   Installation could take a while (like an hour or so, depending on the machine). 
 
 #### CMake
 - Download and run the [CMake installer](https://cmake.org/download/#latest) (July 28, 2016 [direct download](https://cmake.org/files/v3.6/cmake-3.6.1-win32-x86.msi))
@@ -51,6 +51,7 @@ Problems may occur when starting an exe that depend on Qt if multiple versions o
 #### Build Boost
 As of this writing it's necessary on Windows to build Boost from source.  Don't use a pre-compiled binary. 
 - Download and extract the [Boost source](http://www.boost.org/users/download/#live) to `develop\Boost`. 
+- You may need to run the VS2015 x64 Ntive Tools Command Prompt for bootstrap to work properly.
 - Navigate to `develop\boost_<version>` in a Windows command prompt and give the command `.\bootstrap.bat`
 - When bootstrapping is done, give the command  `.\b2 address-model=64`
 
