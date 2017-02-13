@@ -4,6 +4,7 @@
  * [[Coding Guidelines|General/CodingGuidelines]]
  * [[Pull Requests|General/PullRequests]]
  * [[OpenSpace Layout|General/OpenSpaceLayout]]
+ * [[FAQ|General/FAQ]]
 * Concepts
  * [[Glossary|Concepts/Glossary]]
  * [[Lua Scripting|Concepts/LuaScripting]]
