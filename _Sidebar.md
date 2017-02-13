@@ -18,6 +18,7 @@
       * [[Build Local DEM Patches to Load With OpenSpace|Concepts/Modules/GlobeBrowsing/BuildLocalDEMPatchestoLoadWithOpenSpace]]
  * [[Configuration File|Concepts/ConfigurationFile]]
  * [[Launcher|Concepts/Launcher]]
+ * [[OpenSpace with OpenVR support|Concepts/OpenSpace-with-OpenVR-support]]
 * Guides
  * [[Compiling OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
  * [[Compiling OpenSpace on Windows|Guides/Compile OpenSpace on Windows]]
