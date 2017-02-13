@@ -2,6 +2,7 @@
  * [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide: Compiling OpenSpace]]
  * [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide: Using OpenSpace]]
  * [[Coding Guidelines|General/CodingGuidelines]]
+ * [[Pull Requests|General/PullRequests]]
  * [[OpenSpace Layout|General/OpenSpaceLayout]]
 * Concepts
  * [[Glossary|Concepts/Glossary]]
