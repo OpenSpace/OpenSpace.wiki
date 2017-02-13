@@ -38,6 +38,8 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [[Launcher|Concepts/Launcher]]
 
+[[OpenSpace with OpenVR support|Concepts/OpenSpace-with-OpenVR-support]]
+
 ## Misc ##
 
 [[GPU Issues|Misc/GPUIssues]]
