@@ -83,6 +83,14 @@ You probably want the `develop` branch (for the newest features or for developme
 - Create your build directory to store the configuration files anywhere outside the source files.   It's not required to be named `build` but that's common. You can keep it in the top level of your repository.
 - Unlike the Mac & Linux platforms, the Windows Debug version will run _much_ slower than its Release counterpart.
 - When in doubt File -> Delete Cache and start again.
+- To execute cmake from visual studio command line, cmake args must be passed with -D<cmake flag>:
+
+        set PATH=%PATH%;C:/Qt/<version>/msvc2015_64/bin/
+        cd develop/OpenSpace 
+        mkdir build & pushd build
+        cmake -DNASM=C:\Users\<user>\AppData\Local\NASM/nasm.exe -DBOOST_ROOT=C:\Users\<user>\Documents\boost_1_63_0 -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 14 2015 Win64" ..
+        popd
+        cmake --build build --config Release
 
 ##### git
 - You might find it easier to [use SSH](https://help.github.com/articles/generating-an-ssh-key/) instead of HTTPS, especially if you're using Two-Factor Authentication with GitHub.
