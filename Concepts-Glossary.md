@@ -3,6 +3,8 @@ This is the OpenSpace Glossary, a catalogue of terms used in the OpenSpace softw
 - **Ghoul**:
 
 - **Kameleon**:
+  1. A suite of space weather simulation readers provided by the Community Coordinated Modeling Center. [Kameleon web site](https://ccmc.gsfc.nasa.gov/Kameleon/Overview.html). 
+  2. The high-level model-agnostic object for opening and interpolating CCMC-provided simulation results. 
 
 - **Module**:  
   Right now "module' can mean two different things in OpenSpace (we are debating name changes to make this clearer). 
