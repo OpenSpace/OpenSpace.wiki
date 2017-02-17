@@ -51,19 +51,17 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 </tr>
 
 
-<tr><td class=mono> feature/globebrowsing </td> 
-  <td> <a href='http://130.236.132.168:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bglobebrowsing%7D/' 
-          target=_blank>
-      ![](http://130.236.132.168:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {globebrowsing})</a>
+<tr><td class=mono> feature/openvr</td> 
+  <td> <a href='http://dev.openspaceproject.com/job/OpenSpace/job/Branches/job/OpenSpace-openvr-Linux/'>
+       ![](http://dev.openspaceproject.com/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-openvr-Linux)</a>
       </td>
   <td> 
-       <a href='http://jenkins.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-globebrowsing-Win/'
-          target=_blank>
-       ![](http://jenkins.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-globebrowsing-Win)</a>
+       <a href='http://jenkins.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-openvr-Win/'>
+       ![](http://jenkins.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-openvr-Win)</a>
          </td>
-  <td> <a href='http://dev.openspaceproject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-globebrowsing-Mac/'
+  <td> <a href='http://dev.openspaceproject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-openvr-Mac/'
            target=_blank>
-       ![](http://dev.openspaceproject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-globebrowsing-Mac)</a> 
+       ![](http://dev.openspaceproject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-openvr-Mac)</a> 
         </td>
 </tr>
 
