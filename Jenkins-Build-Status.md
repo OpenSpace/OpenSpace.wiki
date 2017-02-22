@@ -94,9 +94,8 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 
 <tr><td class=mono> Windows x64 develop </td> 
   <td >  </td>
-  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Windows%20x64%20develop/'
-          target=_blank>
-    ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=Deployment/Windows x64 develop)</a> </td>
+  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Deploy-develop-Win/'>
+    ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=Deployment/Deploy-develop-Win)</a> </td>
   <td>  </td>
 </tr>
 
