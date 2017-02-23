@@ -84,7 +84,7 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 
 <tr><TH class=mono> Deployment </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
 
-<tr><td class=mono> Windows x64 master </td> 
+<tr><td class=mono> Deploy master </td> 
   <td>  </td>
   <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Windows%20x64%20master/'
           target=_blank>
@@ -92,7 +92,7 @@ td.mono { font-family: "Courier New, Courier, monospace" }
   <td>  </td>
 </tr>
 
-<tr><td class=mono> Windows x64 develop </td> 
+<tr><td class=mono> Deploy develop </td> 
   <td >  </td>
   <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Deploy-develop-Win/'>
     ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=Deployment/Deploy-develop-Win)</a> </td>
