@@ -25,7 +25,7 @@ Can be changed to another directory if desirable.
 
 #### Line 189 ####
 `WIN64=YES`
-We compile for 64 bit for the purpose of OpenSpace.
+Uncomment if commented. We compile for 64 bit for the purpose of OpenSpace.
 
 #### Line 534 to 543 ####
 We use GDAL to open WMS datasets which requires it to link cURL.
