@@ -28,7 +28,19 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
 - If you are upgrading from version 3.4 or earlier, uninstall first.   We require CMake 3.5 or newer.
 
 #### NASM
-- NASM is needed to build SGCT.   Download and run the [nasm installer](http://www.nasm.us/) (July 28, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
+- NASM (the Netwide Assembler) is needed to build SGCT.   Download and run the [nasm installer](http://www.nasm.us/) (July 28, 2016 [direct download](http://www.nasm.us/pub/nasm/releasebuilds/2.12.02/win64/nasm-2.12.02-installer-x64.exe))
+
+- By default, NASM is installed in the local user's AppData folder, not in the main Program Files directory.  As a result, most developer tools cannot find it without some help.   There are two ways to solve this issue:
+
+1. Add NASM to your 'Path' environment variable.  This is the easiest and longest lasting solution.   
+    1. From the Start Menu open the Control Panel, then System & Security -> System -> Advanced Settings.   
+    1. Under the "Advanced" tab find and press the "Environment Variables" button.  
+    1. Highlight the "Path" variable, and press the "Edit" button.
+    1. Press the "New" button to open a new line, and enter the following:  %USERPROFILE%\AppData\Local\NASM
+2. Add the path to NASM in your CMake configuration. 
+    1. After launching CMake, enter "NASM" in the Search field.   There should be an entry for NASM  under Ungrouped Entries.
+    1. Change the value to the path to nasm.exe, specifically C:\Users\\\<username>\AppData\Local\NASM
+
 
 ## Build/Install Libraries
 
