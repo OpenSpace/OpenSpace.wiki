@@ -50,11 +50,3 @@ Welcome to the OpenSpace wiki pages! In here, you will find all the various info
 
 [Exception Handing](https://isocpp.org/wiki/faq/exceptions)
 
-## Theses ##
-| Year | Person | Location | Title | Thesis |
-| --- | --- | --- | --- | --- |
-| 2013 | Martin Törnros | CCMC | Interactive Visualization of Space Weather Data | [link](http://liu.diva-portal.org/smash/get/diva2:667227/FULLTEXT01.pdf) |
-| 2014 | Victor Sand    | CCMC | Dynamic Visualization of Space Weather Data     | [link](http://liu.diva-portal.org/smash/get/diva2:763094/FULLTEXT01.pdf) |
-| 2014 | Hans-Christian Helltegen | CCMC | Visualizing Space Weather: Acquiring and Rendering Data of Earth's Magnetosphere |
-| 2015 | Anton Arbring | AMNH | Public Dissemination of Deep Space Missions through Immersive Visualization |
-| 2015 | Tomas Forsyth Rosin & Emil Axelsson | CCMC | Spatial­temporal Multi­modal Visualization of Volumetric Simulation and In Situ Satellite Data | [link](https://liu.diva-portal.org/smash/get/diva2:968704/FULLTEXT01.pdf) |
