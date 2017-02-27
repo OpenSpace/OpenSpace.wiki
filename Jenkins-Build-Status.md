@@ -1,4 +1,4 @@
-This page shows the status of builds on the [OpenSpace Jenkins server](http://dev.openspace.com:8080):
+This page shows the status of builds on the [OpenSpace Jenkins server](http://dev.openspace.com):
 <style>
   td { text-align: center; }
 table { border-collapse: collapse; }
