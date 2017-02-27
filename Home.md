@@ -3,16 +3,16 @@ OpenSpace is open source interactive data visualization software designed to vis
 <TABLE width=100%>
 <TR><TH> <h2>Developers</h2> </TH><TH>  <h2>Builders</h2></TH> <TH> <h2>Users</h2> </TH><TR>
 <TR>
-<TD><font size=50%>
+<TD width=33%><font size=50%>
 "Developers" are those who are working on the OpenSpace code
 to add new functionality, improve the interface, 
 build and package binaries, and fix bugs.</font>
 </TD>
-<TD><font size=50%>
+<TD width=33%><font size=50%>
 "Builders" use OpenSpace to create new Scenes, new Missions, and new
 content, but they don't have to work on the underlying code. </font>
 </TD>
-<TD><font size=50%>
+<TD width=33%><font size=50%>
 "Users" use OpenSpace to explore, to view, to navigate and display.
 They don't have to write code or create content, they can just "fly"
 OpenSpace. </font>
@@ -21,17 +21,17 @@ OpenSpace. </font>
 <TR>
 <TD><!-- Developers links-->
 <UL>
-<LI> OpenSpace on GitHub
-<LI> Getting Started Guide: Compiling OpenSpace
-<LI> Compiling OpenSpace on Linux
-<LI> Compiling OpenSpace on Windows
-<LI> Compiling OpenSpace on OSX
-<LI> Installer Notes
-<LI> Deploy to a Windows Machine
-<LI> GPU Issues
-<LI> Compiling GDAL
-<LI> C++ Core Guidelines
-<LI> Exception Handling
+<LI> <a href=https://github.com/OpenSpace/OpenSpace>OpenSpace on GitHub</a>
+<LI> [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide: Compiling OpenSpace]]
+<LI> [[Compiling OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
+<LI> [[Compiling OpenSpace on Windows|Guides/Compile OpenSpace on Windows]]
+<LI> [[Compiling OpenSpace on OSX|Guides/Compile OpenSpace on OSX]]
+<LI> [[Installer Notes|Guides/Installer Notes]]
+<LI> [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
+<LI> [[GPU Issues|Misc/GPUIssues]]
+<LI> [[Compiling GDAL|Ext/GDAL]]
+<LI> <a href=https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md>C++ Core Guidelines</a>
+<LI> <a href=https://isocpp.org/wiki/faq/exceptions>Exception Handing</a>
 </UL>
 more....
 </TD>
