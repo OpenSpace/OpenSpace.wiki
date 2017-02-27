@@ -28,6 +28,7 @@ OpenSpace. </font>
 <LI> [[Compiling OpenSpace on OSX|Guides/Compile OpenSpace on OSX]]
 <LI> [[Installer Notes|Guides/Installer Notes]]
 <LI> [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
+<LI> [[OpenSpace Release Versions]]
 <LI> [[GPU Issues|Misc/GPUIssues]]
 <LI> [[Compiling GDAL|Ext/GDAL]]
 <LI> <a href=https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md>C++ Core Guidelines</a>
@@ -37,7 +38,7 @@ more....
 </TD>
 <TD><!-- Builders links -->
 <UL>
-<LI> Glossary
+<LI> [[Glossary|Concepts/Glossary]]
 <LI> Lua Scripting
 <LI> Scene Files
 <LI> Properties
@@ -51,7 +52,7 @@ more...
 <UL>
 <LI> Navigation with the Mouse
 <LI> Using the Menu System
-<LI> Keyboard Commands
+<LI> [[Keyboard Commands]]
 <LI> Using the Command Line
 <LI> Missions:
   <UL>
