@@ -29,15 +29,20 @@ Xcode includes git, but the Xcode IDE cannot deal with recursive submodules.  On
 Homebrew is billed as "the missing package manager" for OS X.  Homewbrew installs the stuff you need that apple didn't.   It's easy to install and uninstall packages with Homebrew.   See [http://brew.sh](http://brew.sh/) for instructions and to download and install Homebrew.
 
 Once you have installed homebrew you can use it to install other useful utilities and libraries.  Specifically, to build OpenSpace you will need to do the following: 
-- `brew install nasm`
-- `brew install glew`
-- `brew install boost`
-- `brew install freeimage`[<sup>3</sup>](#freeimage)
-- `brew install qt5 && brew link qt5 --force`[<sup>4</sup>](#qt5)
-- Some brew installations miss these two links with newer Qt versions, so if they don't exist, you should create them:
-- `ln -s /usr/local/opt/qt5/mkspecs /usr/local/mkspecs`  
-- `ln -s /usr/local/opt/qt5/plugins /usr/local/plugins` 
-
+```
+    brew install nasm
+    brew install glew
+    brew install boost
+    brew install freeimage
+    brew install qt5 && brew link qt5 --force
+```
+See below for more information about freeimage[<sup>3</sup>](#freeimage) and Qt5[<sup>4</sup>](#qt5).  
+Some brew installations miss those two links with newer Qt versions, 
+so if they don't exist, you should create them:
+```
+    ln -s /usr/local/opt/qt5/mkspecs /usr/local/mkspecs 
+    ln -s /usr/local/opt/qt5/plugins /usr/local/plugins 
+````
 Alternatively, you can go to the home pages for each of these open source software projects and download the source code and install the results.   Homebrew just makes it easier to get these libraries and tools installed so you can move forward to building OpenSpace.   (Also, as of this writing you can't build freeimage from the source code they distribute, so you'll have to install it via homebrew.)
 
 ##Xcode
@@ -45,10 +50,33 @@ Xcode is the Interactive Development Environment (IDE) tool for Mac.  It's how y
 
 ## OpenSpace
 ### Get the source with Git
-- Checkout OpenSpace/OpenSpace recursively using git.[<sup>1</sup>](#git)  You probably want either the `develop` branch (for the newest features) or the `master` branch (if you value stability).   If you are using git via the command line the command is:
- 
-  `git clone --recursive --branch develop  https://github.com/OpenSpace/OpenSpace.git `
- 
+Checkout OpenSpace/OpenSpace recursively using git.[<sup>1</sup>](#git)  You probably want either the `develop` branch (for the newest features) or the `master` branch (if you value stability).   If you are using git via the command line the command is:
+
+ ```
+  git clone --recursive --branch develop  https://github.com/OpenSpace/OpenSpace.git
+```
+
+The first time you clone OpenSpace you also have to set up submodules, which are themselves in other git repositories.   You only need do this once when you clone the OpenSpace repo.   
+The commands (starting from the top level directory) are:
+
+```
+    git submodule init
+    cd ext/ghoul
+    git submodule init
+    git submodule update --recursive
+    cd ../../ext/sgct
+    git submodule init
+    git submodule update --recursive
+    cd ../..
+    git submodule update --recursive
+``` 
+
+If you are working with code on a different branch from the git repository, then after you checkout a different branch you should also say
+
+```
+    git submodule update --recursive
+```
+
 ### Configure with CMake
 - Change to the OpenSpace  directory just created by cloning the git repo, and create a `build` directory.  (Your Xcode project file will live there.)
 - Run the CMake utility, which will eventually generate the Xcode project file.  There are actually two ways you can do this:
