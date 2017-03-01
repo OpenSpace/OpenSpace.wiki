@@ -23,9 +23,13 @@ OpenSpace. </font>
 <UL>
 <LI> <a href=https://github.com/OpenSpace/OpenSpace>OpenSpace on GitHub</a>
 <LI> [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide: Compiling OpenSpace]]
-<LI> [[Compiling OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
-<LI> [[Compiling OpenSpace on Windows|Guides/Compile OpenSpace on Windows]]
-<LI> [[Compiling OpenSpace on OSX|Guides/Compile OpenSpace on OSX]]
+<LI> Compiling OpenSpace on...
+  <UL>
+     <LI>[[Linux|Guides/Compile OpenSpace on Linux]]
+     <LI>[[Windows|Guides/Compile OpenSpace on Windows]]
+     <LI>[[MacOSX|Guides/Compile OpenSpace on OSX]]
+     <LI>[[FreeBSD|Compiling OpenSpace on FreeBSD]]
+  </UL>
 <LI> [[Installer Notes|Guides/Installer Notes]]
 <LI> [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 <LI> [[OpenSpace Release Versions]]
