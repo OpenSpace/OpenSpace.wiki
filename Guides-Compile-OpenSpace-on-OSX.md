@@ -60,23 +60,10 @@ If you forget to clone with `--recursive` you can recover with a set of git comm
 
 ```
     git submodule init
-    cd ext/ghoul
-    git submodule init
-    git submodule update --recursive
-    cd ../../ext/sgct
-    git submodule init
-    git submodule update --recursive
-    cd ../..
     git submodule update --recursive
 ``` 
 
-If you are working with code on a different branch from the git repository, then whenever you checkout a different branch you should also say
-
-```
-    git submodule update --recursive
-```
-
-But you do not need to do `git submodule init` more than once.
+You only need to `git submodule init` once, but you should do the recursive update anytime you checkout a different branch from the repository.   (You also should do the `git submodule init` if/when the submodules on which OpenSpace relies change (eg. a new one is added).)
 
 ### Configure with CMake
 - Change to the OpenSpace  directory just created by cloning the git repo, and create a `build` directory.  (Your Xcode project file will live there.)
