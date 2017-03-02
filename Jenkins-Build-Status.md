@@ -51,17 +51,17 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 </tr>
 
 
-<tr><td class=mono> feature/openvr</td> 
-  <td> <a href='http://dev.openspaceproject.com/job/OpenSpace/job/Branches/job/OpenSpace-openvr-Linux/'>
-       ![](http://dev.openspaceproject.com/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-openvr-Linux)</a>
+<tr><td class=mono> feature/satellites</td> 
+  <td> <a href='http://dev.openspaceproject.com/job/OpenSpace/job/Branches/job/OpenSpace-satellites-Linux/'>
+       ![](http://dev.openspaceproject.com/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-satellites-Linux)</a>
       </td>
   <td> 
-       <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-openvr-Win/'>
-       ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-openvr-Win)</a>
+       <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-satellites-Win/'>
+       ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-satellites-Win)</a>
          </td>
-  <td> <a href='http://dev.openspaceproject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-openvr-Mac/'
+  <td> <a href='http://dev.openspaceproject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-satellites-Mac/'
            target=_blank>
-       ![](http://dev.openspaceproject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-openvr-Mac)</a> 
+       ![](http://dev.openspaceproject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-satellites-Mac)</a> 
         </td>
 </tr>
 
