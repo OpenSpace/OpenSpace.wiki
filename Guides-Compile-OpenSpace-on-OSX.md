@@ -56,8 +56,7 @@ Checkout OpenSpace/OpenSpace recursively using git.[<sup>1</sup>](#git)  You pro
   git clone --recursive --branch develop  https://github.com/OpenSpace/OpenSpace.git
 ```
 
-The first time you clone OpenSpace you also have to set up submodules, which are themselves in other git repositories.   You only need do this once when you clone the OpenSpace repo.   
-The commands (starting from the top level directory) are:
+If you forget to clone with `--recursive` you can recover with a set of git commands (once only) to initialize and update (clone, the first time) the appropriate submodules.   The commands (starting from the top level directory) are:
 
 ```
     git submodule init
@@ -71,11 +70,13 @@ The commands (starting from the top level directory) are:
     git submodule update --recursive
 ``` 
 
-If you are working with code on a different branch from the git repository, then after you checkout a different branch you should also say
+If you are working with code on a different branch from the git repository, then whenever you checkout a different branch you should also say
 
 ```
     git submodule update --recursive
 ```
+
+But you do not need to do `git submodule init` more than once.
 
 ### Configure with CMake
 - Change to the OpenSpace  directory just created by cloning the git repo, and create a `build` directory.  (Your Xcode project file will live there.)
