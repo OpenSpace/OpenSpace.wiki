@@ -16,6 +16,7 @@ Install the following libraries:
 * Freeimage (`sudo pkg install freeimage`)
 * NASM (`sudo pkg install nasm`)
 * libsysinfo (`sudo pkg install libsysinfo`)
+* libinotify (`sudo pkg install libinotify`)
 
 Some other libraries will be needed....
 
