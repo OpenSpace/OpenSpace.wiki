@@ -22,9 +22,9 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 </tr>
 
 <tr><td class=mono> develop </td> 
-  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7Bdevelop%7D/'
+  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-develop-Linux/'
           target=_blank>
-       ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace {develop})</a> </td>
+       ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-develop-Linux)</a> </td>
   <td> <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-develop-Win/'
           target=_blank>
        ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-develop-Win)</a> </td>
