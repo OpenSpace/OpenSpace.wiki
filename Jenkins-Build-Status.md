@@ -86,10 +86,13 @@ td.mono { font-family: "Courier New, Courier, monospace" }
 
 <tr><td class=mono> Deploy master </td> 
   <td>  </td>
-  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Windows%20x64%20master/'
+  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Deploy-master-Win/'
           target=_blank>
-    ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=Deployment/Windows x64 master)</a>  </td>
-  <td>  </td>
+    ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=Deployment/Deploy-master-Win)</a>  </td>
+  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/Deployment/job/Deploy-master-Mac/'
+          target=_blank>
+    ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=Deployment/Deploy-master-Mac)</a>  </td>
+ </td>
 </tr>
 
 <tr><td class=mono> Deploy develop </td> 
