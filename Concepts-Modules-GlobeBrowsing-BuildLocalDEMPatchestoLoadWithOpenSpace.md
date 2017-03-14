@@ -157,7 +157,7 @@ and
 ### Changing Configurations for Alpha Channel
 The **-addalpha** argument we used for the texture only made sure that alpha is set to 0 where there are no data. The patch however is often slightly tilted and also not necessarily rectangular so there might be some parts of the image file that have data even though it is not used in the patch, see image below:
 
-![](https://raw.githubusercontent.com/OpenSpace/OpenSpace-Wiki/master/images/globebrowsing/patch1.png?token=AD7-ODWG8P93cJ-9TJ41Ijw-hwPUBGamks5YE2JtwA%3D%3D)
+![](https://raw.githubusercontent.com/OpenSpace/OpenSpace-Wiki/master/images/globebrowsing/patch1.png?token=AD7-OPJHYH2zHrt7B1gRxFaYIE9_gQybks5Y0OgQwA%3D%3D)
 
 To get rid of the black border we need to fiddle with some constants defined in the vrt file for the texture dataset. The tag **<ScaleRatio>** defines a value that is used as a scale factor when creating an alpha channel from the grayscale raster. We want the alpha to be either 0 or 255. If we set the **ScaleRatio** to 255 we will make sure that every pixel that has a value of 1 will get an alpha value of 255. Every pixel with a higher value will get an even higher alpha value but since the data type used in the dataset is byte these values will just get clamped down to 255. We just remove the **<ScaleOffset>** tag since we still want the pixel values of 0 to generate alpha values of 0.
 
@@ -191,7 +191,7 @@ The result is the following VRT for the texture dataset:
 
 The result is a patch without the borders we saw earlier:
 
-![](https://raw.githubusercontent.com/OpenSpace/OpenSpace-Wiki/master/images/globebrowsing/patch2.png?token=AD7-OA6sYm-Cw16p6q_BtQScLUw9bmrgks5YE2JxwA%3D%3D)
+![](https://raw.githubusercontent.com/OpenSpace/OpenSpace-Wiki/master/images/globebrowsing/patch2.png?token=AD7-OBoP9PQg38BJ_TaG5jTk4rus1Yrfks5Y0OgzwA%3D%3D)
 
 ## Wrapping Up
 Now we are finally done creating the virtual datasets we need to be able to make OpenSpace read the local datasets correctly! The files we still need are the two longlat geotiffs and the virtual dataset definition files. Since the VRTs uses relative paths to find the image files they use, they should be kept in the same folder if they were built in the same directory.
