@@ -1,24 +1,19 @@
-This page shows the status of builds on the [OpenSpace Jenkins server](http://dev.openspaceproject.com):
-<style>
-  td { text-align: center; }
-table { border-collapse: collapse; }
-table, th, td { border: 1px solid grey; }
-td.mono { font-family: "Courier New, Courier, monospace" }
-</style><table> 
-<tr><TH class=mono> Branch </td> <td> Linux </td>  <td> Windows </td> <td> MacOS X </td> </tr>
-<tr><td class=mono> master </td> 
+This page shows the status of builds on the [OpenSpace Jenkins server](http://dev.openspaceproject.com).
+
+You can also view the status of various [GitHub feature branches](http://dev.openspaceproject.com/job/GitHub/job/OpenSpace/)
+
+
+<table> 
+<tr><TH> Branch </TH> <TH> Linux </TH>  <TH> Windows </TH> <TH> MacOS X </TH> </tr>
+<tr><td> master </td> 
   <td> 
-      <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Linux/' 
-          target=_blank>
-      ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Linux)</a> 
+      <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Linux/'>
+<img src='http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Linux'></a> 
       </td>
   <td> 
-      <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Win/' 
-         target=_blank>
-      ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Win)</a> </td>
-  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/Branches/OpenSpace-master-Mac'
-          target=_blank>
-    ![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Mac)</a> </td>
+      <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-master-Win/'>![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Win) </a> 
+  </td>
+  <td> <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/Branches/OpenSpace-master-Mac'>![](http://dev.OpenSpaceProject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-master-Mac) </a> </td>
 </tr>
 
 <tr><td class=mono> develop </td> 
