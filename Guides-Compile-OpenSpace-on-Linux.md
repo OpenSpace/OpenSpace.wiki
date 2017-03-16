@@ -25,7 +25,7 @@ Install the following libraries:
 
 # OpenSpace
 Obtain the source code (develop branch in this case)
-* `git clone --recursive https://github.com/OpenSpace/OpenSpace.git`
+* `git clone --branch develop --recursive https://github.com/OpenSpace/OpenSpace.git`
 * `cd OpenSpace`
 * `git checkout develop`
 
