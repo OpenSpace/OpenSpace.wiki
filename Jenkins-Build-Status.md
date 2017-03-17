@@ -40,7 +40,7 @@ You can also view the status of various [GitHub feature branches](http://dev.ope
 
 <tr><td> feature/dynamicRootGraph </td>
   <td>
-    <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace%20%7BdynamicRootGraph%7D/' >
+    <a href='http://dev.OpenSpaceProject.com:8080/job/OpenSpace/job/Branches/job/OpenSpace-dynamicRootGraph-Linux/' >
       <img src='http://dev.openspaceproject.com:8080/buildStatus/icon?job=OpenSpace/Branches/OpenSpace-dynamicRootGraph-Linux'>
     </a> </td>
   <td>
