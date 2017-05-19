@@ -27,7 +27,7 @@ OpenSpace. </font>
   <UL>
      <LI>[[Linux|Guides/Compile OpenSpace on Linux]]
      <LI>[[Windows|Guides/Compile OpenSpace on Windows]]
-     <LI>[[MacOSX|Guides/Compile OpenSpace on OSX]]
+     <LI>[[macOS|Guides/Compile OpenSpace on macOS]]
      <LI>[[FreeBSD|Compiling OpenSpace on FreeBSD]]
   </UL>
 <LI> [[Installer Notes|Guides/Installer Notes]]
