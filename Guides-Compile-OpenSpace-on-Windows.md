@@ -34,12 +34,12 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
 
 1. Add NASM to your 'Path' environment variable.  This is the easiest and longest lasting solution.   
     1. From the Start Menu open the Control Panel, then System & Security -> System -> Advanced Settings.   
-    1. Under the "Advanced" tab find and press the "Environment Variables" button.  
-    1. Highlight the "Path" variable, and press the "Edit" button.
-    1. Press the "New" button to open a new line, and enter the following:  %USERPROFILE%\AppData\Local\NASM
+    1. Under the `Advanced` tab find and press the `Environment Variables` button.  
+    1. Highlight the `Path` variable, and press the `Edit` button.
+    1. Press the `New` button to open a new line, and enter the following:  `%USERPROFILE%\AppData\Local\NASM`
 2. Add the path to NASM in your CMake configuration. 
-    1. After launching CMake, enter "NASM" in the Search field.   There should be an entry for NASM  under Ungrouped Entries.
-    1. Change the value to the path to nasm.exe, specifically C:\Users\\\<username>\AppData\Local\NASM
+    1. After launching CMake, enter `NASM` in the Search field.   There should be an entry for `NASM`  under `Ungrouped Entries`.
+    1. Change the value to the path to `nasm.exe`, specifically `C:\Users\\\<username>\AppData\Local\NASM`
 
 
 ## Build/Install Libraries
