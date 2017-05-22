@@ -5,7 +5,7 @@ Quick summary:
 1. [Development Tools](#tools)
    1. Git client (one of SourceTree, SmartGit, or Git for Windows)
    1. [CMake](#cmake)
-   1. [Visual Studio](#Visual Studio 2015)
+   1. [Visual Studio](#Visual Studio 2017)
    1. [NASM](#nasm)
 1. [Build/Install Libraries](#Build/Install Libraries)
    1. [Qt5](#qt5)
@@ -20,8 +20,8 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
    1. SmartGit
    1. Git GUI (a part of the basic git [download](http://git-scm.com/download) or Visual Studio)
  
-#### Visual Studio 2015
-[Visual Studio 2015](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.   You can also select a git client here ("Git GUI").   Installation could take a while (like an hour or so, depending on the machine). 
+#### Visual Studio 2017
+[Visual Studio 2017](http://www.visualstudio.com) is the standard Interactive Development Environment (IDE) for Windows.  The "community" version is a free download.   When you install it, be sure to select "Custom" configuration and select the C++ compiler -- it is not included by default.   You can also select a git client here ("Git GUI").   Installation could take a while (like an hour or so, depending on the machine). 
 
 #### CMake
 - Download and run the [CMake installer](https://cmake.org/download/#latest) (July 28, 2016 [direct download](https://cmake.org/files/v3.6/cmake-3.6.1-win32-x86.msi))
