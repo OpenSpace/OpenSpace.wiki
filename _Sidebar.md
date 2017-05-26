@@ -22,7 +22,7 @@
 * Guides
  * [[Compiling OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
  * [[Compiling OpenSpace on Windows|Guides/Compile OpenSpace on Windows]]
- * [[Compiling OpenSpace on OSX|Guides/Compile OpenSpace on OSX]]
+ * [[Compiling OpenSpace on OSX|Guides/Compile OpenSpace on macOS]]
  * [[Installer Notes|Guides/Installer Notes]]
  * [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
 * Misc
