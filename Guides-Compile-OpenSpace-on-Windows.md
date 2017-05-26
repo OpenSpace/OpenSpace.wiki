@@ -79,7 +79,7 @@ You probably want the `develop` branch (for the newest features or for developme
 1. Set "Where to build the binaries:" to the build subdirectory, eg. `develop\OpenSpace\build`
 1. Press the `Configure` button in CMake.  Expect errors, which you will then correct:
  - The first time you press `Configure` you are asked to select a "generator" for the project.  Select "Visual Studio 14 2015 Win64"  (the Win64 is the important part)
- - Specify the type of build by setting `CMAKE_BUILD_TYPE` to either `Release` (_strongly recommended, see notes below_) or `Debug`.
+ - Specify the type of build by setting `CMAKE_BUILD_TYPE` to either `Release` (_strongly recommended, see notes below_) or `Debug`. Also, see note for switching between `Release` and `Debug` in Visual Studio.
  - In CMake, change the existing `NASM` variable to `C:\Users\<username>\AppData\Local\bin\NASM\nasm.exe` or wherever it was installed.   It has to be set to the executable, but the browse button will only let you select the folder.   After you do so, add "NASM.exe" to the filepath.
  - In CMake, add an entry for BOOST_ROOT, which is a PATH, and set the value to the top-level directory of where you build Boost (above).  For example, `develop\boost_1_61_0`. If Cmake can not find and use the BOOST_ROOT directory, try setting BOOST_INCLUDEDIR to the directory where you built boost.
  - Configure again, as needed, until you resolve all the errors (except anything that says "this warning is for project developers")
@@ -95,6 +95,7 @@ You probably want the `develop` branch (for the newest features or for developme
 - Create your build directory to store the configuration files anywhere outside the source files.   It's not required to be named `build` but that's common. You can keep it in the top level of your repository.
 - Unlike the Mac & Linux platforms, the Windows Debug version will run _much_ slower than its Release counterpart.
 - When in doubt File -> Delete Cache and start again.
+- When switching between `Release` and `Debug` configuration in Visual Studio, there has been cases where some targets aren't getting rebuilt properly. Therefore, highlight `tinythreaddp`, `tinyxml2static` and `VRPN` in the solution, right click and select `Rebuild Selection` _after_ changing build configuration.
 - To execute cmake from visual studio command line, cmake args must be passed with -D<cmake flag>:
 
         set PATH=%PATH%;C:/Qt/<version>/msvc2015_64/bin/
