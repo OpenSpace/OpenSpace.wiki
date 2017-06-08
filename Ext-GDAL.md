@@ -15,19 +15,19 @@ https://trac.osgeo.org/gdal/wiki/BuildingOnWindows
 
 The lines that need to be changed in the `nmake.opt` file before running the compilation script are:
 
-#### Line 45 ####
+#### Line 48 ####
 `MSVC_VER=1900`
 Or whatever version of Visual Studio is used.
 
-#### Line 60 ####
+#### Line 64 ####
 `GDAL_HOME = "C:\warmerda\bld"`
 Can be changed to another directory if desirable.
 
-#### Line 189 ####
+#### Line 203 ####
 `WIN64=YES`
 Uncomment if commented. We compile for 64 bit for the purpose of OpenSpace.
 
-#### Line 534 to 543 ####
+#### Line 579 onwards ####
 We use GDAL to open WMS datasets which requires it to link cURL.
 Since cURL is dynamically linked in OpenSpace, we can use the same dll and include directory.
 Another option is to download and compile cURL separately. Now we will have to physically
