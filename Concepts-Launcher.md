@@ -13,7 +13,7 @@ The default server for managing these requests is: http://openspace.itn.liu.se/d
 
 The application version is hardcoded and will change when a breaking change is introduced into OpenSpace.
 
-**TorrentFiles**: This specifies a list of torrent files that are used to download bigger files. The rule-of-thumb is that files larger than 100 MB should be specified by creating a torrent file. The OpenSpace server services a torrent so that all torrents are always available. The available keys are:
+**TorrentFiles**: a list of torrents that are used to download bigger files. The rule-of-thumb is that files larger than 100 MB should be specified by creating a torrent file. The OpenSpace server services a torrent so that all torrents are always available. The available keys are:
 
 - File: The torrent file that is used to download
 - Destination: The destination to download the files
