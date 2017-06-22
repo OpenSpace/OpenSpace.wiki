@@ -3,16 +3,16 @@ OpenSpace is open source interactive data visualization software designed to vis
 
 ***
 <TABLE width=100%>
-<TR><TH> <h2>Developers</h2> </TH><TH>  <h2>Builders</h2> </TH><TH> <h2>Users</h2> </TH><TR>
+<TR><TH> <h2>Developers</h2> </TH><TH> <h2>Builders</h2> </TH><TH> <h2>Users</h2> </TH><TR>
 <TR>
-<TD width=33%><font size=50%>
+<TD width=33%><font size=50%><br>
 "Developers" are those working on the OpenSpace code
 to add new functionality, improve the interface, 
 build and package binaries, and fix bugs.</font>
+<br>
 </TD>
-<TD width=33%><font size=50%>
-"Builders" use OpenSpace to create new Scenes, new Missions, and new
-content, but they don't have to work on the underlying code.</font>
+<TD width=33%><font size=50%>"Builders" use OpenSpace to create new Scenes, new Missions, and new
+content, but they don't have to work on the underlying code.</font><br>
 </TD>
 <TD width=33%><font size=50%>
 "Users" use OpenSpace to explore, view, navigate, and display.
