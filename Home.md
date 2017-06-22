@@ -23,6 +23,7 @@ OpenSpace. </font>
 <TR>
 <TD><!-- Developers links-->
 <UL>
+<br>
 <LI> <a href=https://github.com/OpenSpace/OpenSpace>OpenSpace on GitHub</a>
 <LI> [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide: Compiling OpenSpace]]
 <LI> Compiling OpenSpace on...
