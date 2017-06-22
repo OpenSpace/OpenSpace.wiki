@@ -2,7 +2,7 @@ The Launcher automatically detects all .scene files in the data/scene folder and
 
 Each module can specify required files in three different ways. The files are specified in a file named <module>.data (for example, earth.data for the earth module. The .data file must be a Lua script that returns a map. The available keys are: FileDownload, FileRequest, TorrentFiles. and the value for each key must be a list that specifies a single download instance.
 
-FileDownload: This is a single download file that specifies a URL and a destination to download. The available keys are: URL: The URL from which to download the file Destination: The destination for the file
+FileDownload: This is a single download file that specifies a URL and a destination to download. The available keys are: URL: The URL from which to download the file; Destination: The destination for the file
 
 FileRequest: This specifies multiple files that are interactively specified on a server. This is the main version to download files with the flexibility of having different application versions in place. A download request is automatically generated and sent to a server to retrieve the list of files to download. The available keys are:
 
