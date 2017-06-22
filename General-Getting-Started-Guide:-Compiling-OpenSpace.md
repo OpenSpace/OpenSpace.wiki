@@ -2,7 +2,7 @@ This page outlines the steps and resources required to compile OpenSpace on all 
 
 There are also separate pages with more particular information for each platform: 
 [[Windows|Guides/Compile OpenSpace on Windows]],
-[[MacOS|Guides/Compile OpenSpace on OSX]], 
+[[MacOS|Guides/Compile OpenSpace on macOS]], 
 and [[Linux|Guides/Compile OpenSpace on Linux]].
 
 
