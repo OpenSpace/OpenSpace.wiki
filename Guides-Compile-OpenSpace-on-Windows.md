@@ -71,7 +71,7 @@ As of this writing it's necessary on Windows to build Boost from source.  Don't 
 #### Get via Git
 Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command line. 
 You probably want the `develop` branch (for the newest features or for development) or the `master` branch (for a working, stable version).   The command line git command is:
-    `git clone --recursive --branch develop https://github.com/OpenSpace/OpenSpace.git` 
+    `git clone --recursive https://github.com/OpenSpace/OpenSpace.git` 
 
 #### Build OpenSpace
 1. Create a `build` sub-directory under the OpenSpace source directory created above by cloning the git repository.   For example, `develop\OpenSpace`.   Your Visual Studio Solution file will live in the build subdirectory. 
