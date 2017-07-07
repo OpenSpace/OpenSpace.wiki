@@ -5,12 +5,12 @@ Quick summary:
 1. [Development Tools](#tools)
    1. Git client (one of SourceTree, SmartGit, or Git for Windows)
    1. [CMake](#cmake)
-   1. [Visual Studio](#Visual Studio 2017)
+   1. [Visual Studio](#visual-studio-2017)
    1. [NASM](#nasm)
-1. [Build/Install Libraries](#Build/Install Libraries)
+1. [Build/Install Libraries](#buildinstall-libraries)
    1. [Qt5](#qt5)
    1. [Boost](#boost)
-1. [Build OpenSpace](#Build OpenSpace)
+1. [Build OpenSpace](#build-openspace)
 1. [Notes](#notes)
 
 ## Development Tools
@@ -95,7 +95,7 @@ You probably want the `develop` branch (for the newest features or for developme
 - Create your build directory to store the configuration files anywhere outside the source files.   It's not required to be named `build` but that's common. You can keep it in the top level of your repository.
 - Unlike the Mac & Linux platforms, the Windows Debug version will run _much_ slower than its Release counterpart.
 - When in doubt File -> Delete Cache and start again.
-- When switching between `Release` and `Debug` configuration in Visual Studio, there has been cases where some targets aren't getting rebuilt properly. Therefore, highlight `tinythreaddp`, `tinyxml2static` and `VRPN` in the solution, right click and select `Rebuild Selection` _after_ changing build configuration.
+- When switching between `Release` and `Debug` configuration in Visual Studio, there has been cases where some targets aren't getting rebuilt properly. Therefore, highlight `tinyxml2static` and `VRPN` in the solution, right click and select `Rebuild Selection` _after_ changing build configuration.
 - To execute cmake from visual studio command line, cmake args must be passed with -D<cmake flag>:
 
         set PATH=%PATH%;C:/Qt/<version>/msvc2015_64/bin/
