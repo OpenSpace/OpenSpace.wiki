@@ -1,7 +1,7 @@
 OpenSpace is open source interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos.
 Documentation is available for [Developers](#developer), [Builders](#builders), and [Users](#users).
 
-Regarding any issues, you are very welcome on our official [Slack support channel](https://openspacesupport.slack.com) to which you can freely [sign-up](https://join.slack.com/openspacesupport/shared_invite/MjA4ODY1MDQzNTUzLTE0OTk0MzUyODEtOGZkYTMwNmI5ZA)
+Regarding any issues, you are very welcome on our official [Slack support channel](https://openspacesupport.slack.com) to which you can freely [sign-up](https://join.slack.com/openspacesupport/shared_invite/MjA4ODY1MDQzNTUzLTE0OTk0MzUyODEtOGZkYTMwNmI5ZA).
 
 # Developers
 "Developers" are those working on the OpenSpace code to add new functionality, improve the interface, build and package binaries, and fix bugs.
