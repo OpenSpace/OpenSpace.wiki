@@ -32,7 +32,7 @@ Documentation is available for [Developers](#developer), [Builders](#builders), 
 
   - Navigation with the Mouse
   - Using the Menu System
-  - [[Keyboard Commands]]
+  - Keyboard Commands
   - Using the Command Line
   - Missions
     - New Horizons
