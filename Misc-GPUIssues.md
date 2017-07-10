@@ -3,11 +3,14 @@ On this page, we can track the GPUs on which see different issues or which work.
 ## Working  ##
 | Manufacturer | Model              | Driver Version | Operating System |
 |--------------|--------------------|----------------|------------------|
+| Nvidia       | GeForce GTX 1080   | 382.05         | Windows 10       |
+| Nvidia       | GeForce GTX 1070   | 382.05         | Windows 7        |
 | Nvidia       | GeForce GTX 980 Ti | 358.91         |                  |
 | Nvidia       | GeForce GTX 980    | 368.22         | Windows 7        |
 | Nvidia       | GeForce GTX 670    | 364.72         | Windows 7        |
-| Nvidia       | Quadro K5000       | 331.82         | Windows 7        |
+| Nvidia       | Quadro P5000       |                | Windows 8.1      |
 | Nvidia       | Quadro M5000       | 362.56         | Windows 8.1      |
+| Nvidia       | Quadro K5000       | 331.82         | Windows 7        |
 
 ## Faulty #
 | Manufacturer | Model       | Driver Version | Operating System | Issue |
