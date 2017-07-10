@@ -1,9 +1,9 @@
-#Compiling OpenSpace on macOS
+Compiling OpenSpace on macOS
 
 This page describes the details of how to compile OpenSpace on macOS.   
 For a more general overview for all platforms, see [[Getting Started Guide: Compiling OpenSpace|General Getting Started Guide: Compiling OpenSpace]]
 
-##Quick summary:
+Quick summary:
 
 1. Install the [Development Tools](#tools)
    1. Git client (one of SourceTree, SmartGit, or Git for Windows)
