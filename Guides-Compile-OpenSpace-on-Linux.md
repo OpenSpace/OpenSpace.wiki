@@ -4,6 +4,23 @@ Install the following tools:
  - GCC 7.1+
  - CMake 3.8+
 
+## GCC
+You can install the newest GCC/G++ version via: 
+```
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get install gcc-7 g++-7
+```
+
+If you don't want to install GCC 7.1 globally, you can overwrite the CMake options instead:
+```
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-7
+CMAKE_CXX_FLAGS:STRING=-std=gnu++17
+CMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-7
+```
+
+If you do want to change the defaults: [here](https://stackoverflow.com/questions/7832892/how-to-change-the-default-gcc-compiler-in-ubuntu)
+
 # Libraries
 Install the following libraries:
 * GLEW
