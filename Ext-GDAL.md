@@ -81,11 +81,3 @@ Running the test GdalWmsTest should not fail if everything works correctly.
 
 ## OSX ##
 ## Linux ##
-
-
-### About ''this'' ###
-### Explicit id ###
-\#using-explicit-id-in-heading
-
-## Subheading ##
-\#sub2
