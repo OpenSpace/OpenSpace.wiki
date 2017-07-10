@@ -10,7 +10,6 @@ Documentation is available for [Developers](#developer), [Builders](#builders), 
     - [[macOS|Guides/Compile OpenSpace on macOS]]
     - [[Linux|Guides/Compile OpenSpace on Linux]]
     - [[FreeBSD|Compiling OpenSpace on FreeBSD]]
-  - [[Installer Notes|Guides/Installer Notes]]
   - [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]]
   - [[OpenSpace Release Versions]]
   - [[GPU Issues|Misc/GPUIssues]]
