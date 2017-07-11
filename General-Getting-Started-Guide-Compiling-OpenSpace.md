@@ -68,10 +68,9 @@ More complete details specific to a given platform are given here:
 
 # 4. After compiling
 - See the [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]] page for how to get started with running and using OpenSpace.  The first time you run OpenSpace you should run the Launcher and sync at least one Scene to be able to view something.
+- The [[Coding Guidelines|General/CodingGuidelines]] describe the general coding guidelines that are applicable to the Ghoul and OpenSpace repository
 - See the [[OpenSpace Layout|General/OpenSpaceLayout]] page for more information about the structure of OpenSpace directories
 - See the [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]] page for additional information about what goes where on Windows (and how to copy from one machine to another).
-
 - The source code is written in C++17 with the feature set supported by Visual Studio 2017.2.  The available features are detailed [here](https://msdn.microsoft.com/en-us/library/hh567368.aspx)
-
 - Developers, before committing to the repository, read the post about [Structuring commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).   In general you can push to the feature branch you have been working on, but do not push directly to the `master` branche.  Instead, send a Pull request.
- 
+- Some useful information about C++ can be found in the form of [[C++ Core Guidelines|https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md]] and [[Exception Handling|https://isocpp.org/wiki/faq/exceptions]]
