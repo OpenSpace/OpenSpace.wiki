@@ -67,7 +67,7 @@ More complete details specific to a given platform are given here:
 1. [[Compile OpenSpace on Linux|Guides/Compile OpenSpace on Linux]]
 
 # 4. After compiling
-- See the [[Getting Started Guide: Using OpenSpace| General/Getting Started Guide: Using OpenSpace]] page for how to get started with running and using OpenSpace.  The first time you run OpenSpace you should run the Launcher and sync at least one Scene to be able to view something.
+- See the [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]] page for how to get started with running and using OpenSpace.  The first time you run OpenSpace you should run the Launcher and sync at least one Scene to be able to view something.
 - See the [[OpenSpace Layout|General/OpenSpaceLayout]] page for more information about the structure of OpenSpace directories
 - See the [[Deploy to a Windows Machine|Guides/Deploy to a Windows Machine]] page for additional information about what goes where on Windows (and how to copy from one machine to another).
 
