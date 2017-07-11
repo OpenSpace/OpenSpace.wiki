@@ -1,6 +1,6 @@
 * [General](https://github.com/OpenSpace/OpenSpace/wiki)
- * [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide: Compiling OpenSpace]]
- * [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide: Using OpenSpace]]
+ * [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide Compiling OpenSpace]]
+ * [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]]
  * [[Coding Guidelines|General/CodingGuidelines]]
  * [[Pull Requests|General/PullRequests]]
  * [[OpenSpace Layout|General/OpenSpaceLayout]]
