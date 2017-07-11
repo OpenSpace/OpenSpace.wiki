@@ -6,7 +6,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
 # Developers
 "Developers" are those working on the OpenSpace code to add new functionality, improve the interface, build and package binaries, and fix bugs.
 
-  - [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide: Compiling OpenSpace]]
+  - [[Getting Started Guide: Compiling OpenSpace|General/Getting Started Guide Compiling OpenSpace]]
   - Compiling OpenSpace on...
     - [[Windows|Guides/Compile OpenSpace on Windows]]
     - [[macOS|Guides/Compile OpenSpace on macOS]]
@@ -32,6 +32,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
 # Users
 "Users" use OpenSpace to explore, view, navigate, and display. They don't have to write code or create content, and can just "fly" OpenSpace.
 
+  - [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]]
   - Navigation with the Mouse
   - Using the Menu System
   - Keyboard Commands
