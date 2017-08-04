@@ -48,7 +48,7 @@ OpenSpace is written in C++17 and thus requires modern compiler versions that su
 # 3. Compiling
 Roughly speaking, here are the steps required to compile OpenSpace:
 
-1. Clone the Git repository (including all submodules, so use `--recursive` or the equivalent)
+1. Clone the Git repository including all submodules.  If you use the commandline for this, a standard command would be: `git clone --recursive -j4 https://github.com/OpenSpace/OpenSpace.git`
 
 1. Check-out the `master` branch (read [Branching Model](http://nvie.com/posts/a-successful-git-branching-model) for more information about git branches).
 
