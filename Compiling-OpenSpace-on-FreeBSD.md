@@ -5,13 +5,14 @@ Install the following tools:
  - GCC 7.1+
  - CMake 3.8+
 
-To install the above tools, type `sudo pkg install git cmake libGL`.
+To install the above tools, type `sudo pkg install git cmake git gcc7-devel`.
 
 
 # Libraries
 
 Install the following libraries:
  - cspice (compile, install by yourself, and rename cspice.a and csupport.a to libcspice.a and libcsupport.a for convenience.)
+ - libGL (`sudo pkg install libGL`)
  - GLEW (`sudo pkg install glew`)
  - Freeimage (`sudo pkg install freeimage`)
  - libsysinfo (`sudo pkg install libsysinfo`)
