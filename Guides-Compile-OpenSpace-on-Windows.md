@@ -69,7 +69,6 @@ Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command li
 - Create your build directory to store the configuration files anywhere outside the source files.   It's not required to be named `build` but that's common. You can keep it in the top level of your repository.
 - Unlike the Mac & Linux platforms, the Windows Debug version will run _much_ slower than its Release counterpart due to additional tests by the standard library.  The "RelWithDebInfo" build option will enable optimizations but also makes debugging inside of Visual Studio possible.
 - When in doubt File -> Delete Cache and start again.
-- When switching between `Release` and `Debug` configuration in Visual Studio, there has been cases where some targets aren't getting rebuilt properly. Therefore, highlight `tinyxml2static` and `VRPN` in the solution, right click and select `Rebuild Selection` _after_ changing build configuration.
 - To execute cmake from visual studio command line, cmake args must be passed with -D<cmake flag>:
 
         set PATH=%PATH%;C:/Qt/<version>/msvc2015_64/bin/
@@ -82,3 +81,7 @@ Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command li
 ##### Git
 - You might find it easier to [use SSH](https://help.github.com/articles/generating-an-ssh-key/) instead of HTTPS, especially if you're using Two-Factor Authentication with GitHub.
 - If you use the command line interface for `git`, remember that OpenSpace has many submodules. You'll want to `git clone --recursive` and/or use the `git submodule` commands. The `submodule` commands will need to be run in both the main repository and `ext/ghoul`.
+
+##### Visual Studio
+
+- When switching between `Release` and `Debug` configuration in Visual Studio, there has been cases where some targets aren't getting rebuilt properly. Therefore, highlight `tinyxml2static` and `VRPN` in the solution, right click and select `Rebuild Selection` _after_ changing build configuration.
