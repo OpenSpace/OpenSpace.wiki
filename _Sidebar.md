@@ -28,7 +28,7 @@
   - [[Scene Files|Concepts/SceneFiles]]
   - [[Properties|Concepts/Properties]]
   - [[Configuration File|Concepts/ConfigurationFile]]
-- [[Modules|Concepts/Modules]]
+- Modules
   - [[Globe Browsing|Concepts/Modules/GlobeBrowsing]]
     - [[Navigation|Concepts/Modules/GlobeBrowsing/Navigation]]
     - [[Working With Layers|Concepts/Modules/GlobeBrowsing/WorkingWithLayers]]
