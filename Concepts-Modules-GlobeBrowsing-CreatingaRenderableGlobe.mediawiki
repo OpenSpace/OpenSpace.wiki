@@ -1,0 +1,45 @@
+# Creating a Renderable Globe
+The renderable globe is a type of OpenSpace renderable which can be used for all types of elliptically shaped celestial bodies such as planets, moons, and stars.
+
+The lua table below shows a definition of a simple RenderableGlobe as a Renderable which can be set for a given scene graph node.
+
+```lua
+Renderable = {
+    Type = "RenderableGlobe",
+    Radii = {6378137.0, 6378137.0, 6378137.0}, -- Earth triaxial ellipsoid
+    SegmentsPerPatch = 128, -- Number of segments in both s, and t directions of each patch
+    Layers = {
+        ColorLayers = {
+            {
+                Name = "SimpleTexture", -- Unique name
+                Type = "DefaultTileLayer", -- Defaults to DefaultTileLayer if not set
+                FilePath = "path/to/texture.jpg",
+                Enabled = true, -- Defaults to false if not set
+            },
+        },
+        NightLayers = { },
+        WaterMasks = { },
+        Overlays = { },
+        HeightLayers = { },
+    },
+}
+```
+
+## Defining Layers
+Let's look closer in to what properties can be set for each layer. In the above example we created a simple layer and put it in the **ColorLayers** layer group. A layer is defined by a lua table such as the mentioned example:
+```lua
+{
+    Name = "SimpleTexture", -- Unique name
+    Type = "DefaultTileLayer", -- Defaults to DefaultTileLayer if not set
+    FilePath = "path/to/texture.jpg",
+    Enabled = true, -- Defaults to false if not set
+},
+```
+These layers can be put in to any of the layer groups, they will be interpreted differently for the rendering. Depending on the **Type** of the layer, some properties are different. First, lets look at the properties that are used for all layer types.
+
+### None Type Dependent Properties
+* **Name** -- A string defining the name of the layer. For each layer group and each layer, this must be unique.
+* **Type** -- A string defining the layer type, must be any of the following: **DefaultTileLayer**, **SingleImageTileLayer**, **SizeReferenceTileLayer**, **TemporalTileLayer**, **TileIndexTileLayer**, **ByIndexTileLayer**, **ByLevelTileLayer**, **SolidColor**.
+* **Enabled** -- Boolean value, **true** or **false**, determining if the layer is enabled or not.
+* **TilePixelSize** -- Integer value specifying the size in pixels for each tile of the layer. Defaults to 64 for **HeightLayers** and 512 for all other layers.
+* **Settings** -- A lua table specifying the render settings for the layer using settings for Opacity, Gamma, Multiplier, and Offset.
