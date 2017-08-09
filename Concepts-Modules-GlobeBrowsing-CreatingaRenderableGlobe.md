@@ -52,11 +52,11 @@ Settings = {
 },
 ```
 * **Fallback** (optional) -- A fallback layer which will be used in case the reading of the actual layer definition failed for some reason. In case OpenSpace was not compiled with GDAL for example, all georeferenced map types will fail to read, then a simple non georeferenced image can be used as fallback.
-* **Adjustment** (optional) -- A **lua table** defining a layer adjustment. Defaults to **None**
-    * **Type** -- A **string** defining the type of the layer adjustment. Can be any of **None**, **ChromaKey**, and **TransferFunction (to be implemented)**.
+* **Adjustment** (optional) -- A **lua table** defining a layer adjustment.
+    * **Type** -- A **string** defining the type of the layer adjustment. Can be any of **None**, **ChromaKey**, and **TransferFunction (to be implemented)**. Defaults to **None**.
     * **ChromaKeyColor** -- If the type is set to **ChromaKey**, this **lua table** of three components defines the color of the chroma key.
     * **ChromaKeyTolerance** -- If the type is set to **ChromaKey**, this **float** value determines the tolerance of the chroma keying.
-* **BlendMode** -- A **string** defining the blend mode of this layer. Can be any of **Normal**, **Multiply**, **Add**, **Subtract**, and **Color**.
+* **BlendMode** (optional) -- A **string** defining the blend mode of this layer. Can be any of **Normal**, **Multiply**, **Add**, **Subtract**, and **Color**. Defaults to **Normal**.
 
 ### Type Dependent Properties
 * **DefaultTileLayer**
