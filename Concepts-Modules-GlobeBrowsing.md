@@ -14,5 +14,5 @@ This page goes through everything that should be known about the globe browsing 
   > A tutorial describing how to preprocess local patches so that they can be read as layer datasets.
 
 ## For Developers
-* [[Basic Structure|Concepts/Modules/GlobeBrowsing/BasicStructure]]
+* [[RenderableGlobe|Concepts/Modules/GlobeBrowsing/RenderableGlobe]]
 * [[Future Work|Concepts/Modules/GlobeBrowsing/FutureWork]]
