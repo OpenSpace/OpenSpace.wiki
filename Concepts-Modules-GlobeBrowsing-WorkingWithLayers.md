@@ -1,5 +1,5 @@
 # Working With Layers
-This page goes through how to work with layers on a high level. For more detail in how to create layers to be loaded or to add layers to globes see [[Creating a Renderable Globe|Concepts/Modules/GlobeBrowsing/CreatingaRenderableGlobe]] and [[GDAL Datasets|Concepts/Modules/GlobeBrowsing/GdalDatasets]].
+This page goes through how to work with layers on a high level. For more detail in how to create layers to be loaded or to add layers to globes see [[Creating a Renderable Globe|Concepts/Modules/GlobeBrowsing/CreatingaRenderableGlobe]] and [[Readable Datasets|Concepts/Modules/GlobeBrowsing/ReadableDatasets]].
 
 ## Layer Groups
 There are five layer groups which are used for different purposes:
