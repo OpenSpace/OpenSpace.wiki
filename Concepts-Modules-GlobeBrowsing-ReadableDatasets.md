@@ -25,7 +25,7 @@ GDAL also allows for reading a vast number image files including geo-referenced 
 
 
 ## Temporal Datasets
-A temporal dataset is an extension of GDAL’s WMS dataset definition used by OpenSpace. The layer type needs to be **TemporalTileLayer** to load these datasets. Currently this is only supported by GDAL. The dataset features are defined in an XML file just as the WMS files that GDAL reads. An example of an OpenSpaceTemporalGDALDataset is defined below:
+A temporal dataset is an extension of GDAL’s WMS dataset definition used by OpenSpace. The layer type needs to be **TemporalTileLayer** to load these datasets. Currently this is only supported if OpenSpace was compiled with GDAL. The dataset features are defined in an XML file just as the WMS files that GDAL reads. An example of an OpenSpaceTemporalGDALDataset is defined below:
 
 Important tags are:
 * `<OpenSpaceTemporalGDALDataset>` - Encloses the dataset XML definition
