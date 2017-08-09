@@ -7,7 +7,7 @@
 * OpenSpace prerelease/ips-2016 or later
 
 ## Introduction
-Please begin by reading [[General Use|Concepts/Modules/GlobeBrowsing/GeneralUse]] to get a hold of how to configure globe rendering in OpenSpace.
+Please begin by reading [[Working With Layers|Concepts/Modules/GlobeBrowsing/WorkingWithLayers]], [[Creating a Renderable Globe|Concepts/Modules/GlobeBrowsing/CreatingaRenderableGlobe]], and [[Readable Datasets|Concepts/Modules/GlobeBrowsing/ReadableDatasets]] to get a hold of how to configure globe rendering in OpenSpace.
 
 The current requirements OpenSpace has on the datasets that can be loaded are that the geo-referenced coordinates are given in equirectangular longlat space (degrees), as opposed to meters or kilometers, and that the dataset has global coverage of the globe, ie covers the longlat space longitude[-180,180] and latitude[-90,90]. There is a solution to loading local patches that we will get in to soon. GDAL is also able to load JPEG2000 (by linking one of the suggested JPEG2000 libraries when building GDAL) but that functionality is not currently handled within OpenSpace, hence we unfortunately have to convert JPEG2000 files to geotiffs before loading them. This will lead to an increase in the file size of local patches.
 
@@ -159,14 +159,15 @@ The **-addalpha** argument we used for the texture only made sure that alpha is 
 
 ![](https://raw.githubusercontent.com/OpenSpace/OpenSpace-Wiki/master/images/globebrowsing/patch1.png?token=AD7-OPJHYH2zHrt7B1gRxFaYIE9_gQybks5Y0OgQwA%3D%3D)
 
-To get rid of the black border we need to fiddle with some constants defined in the vrt file for the texture dataset. The tag **<ScaleRatio>** defines a value that is used as a scale factor when creating an alpha channel from the grayscale raster. We want the alpha to be either 0 or 255. If we set the **ScaleRatio** to 255 we will make sure that every pixel that has a value of 1 will get an alpha value of 255. Every pixel with a higher value will get an even higher alpha value but since the data type used in the dataset is byte these values will just get clamped down to 255. We just remove the **<ScaleOffset>** tag since we still want the pixel values of 0 to generate alpha values of 0.
+To get rid of the black border we need to fiddle with some constants defined in the vrt file for the texture dataset. The tag **<ScaleRatio>** defines a value that is used as a scale factor when creating an alpha channel from the grayscale raster. We want the alpha to be either 0 or 255. If we set the **ScaleRatio** to 255 we will make sure that every pixel that has a value of 1 will get an alpha value of 255. Every pixel with a higher value will get an even higher alpha value but since the data type used in the dataset is byte these values will just get clamped down to 255. We just remove the **<ScaleOffset>** tag since we still want the pixel values of 0 to generate alpha values of 0. Also, no data values need to be set to get correct transparency. We need both a no data value for the source and for the target. For the source, the tag is `<NODATA>` and for the target it is `<NoDataValue>`. In this case, both the source and the target no data values should be 0.
 
 The result is the following VRT for the texture dataset:
-
-    <VRTDataset rasterXSize="84293269" rasterYSize="42146634">
+```xml
+<VRTDataset rasterXSize="84293269" rasterYSize="42146634">
         <SRS>GEOGCS["unnamed ellipse",DATUM["unknown",SPHEROID["unnamed",6378137,298.257223563]],PRIMEM["Greenwich",0],UNIT["degree",0.0174532925199433]]</SRS>
         <GeoTransform> -1.8000000000000000e+02,  4.2708036548961860e-06,  0.0000000000000000e+00,  9.0000000000000000e+01,  0.0000000000000000e+00, -4.2708036548961860e-06</GeoTransform>
     <VRTRasterBand dataType="Byte" band="1">
+        <NoDataValue>0</NoDataValue>
         <ColorInterp>Gray</ColorInterp>
         <SimpleSource>
             <SourceFilename relativeToVRT="1">PSP_001918_1735_RED_A_01_ORTHO_longlat.TIFF</SourceFilename>
@@ -174,6 +175,7 @@ The result is the following VRT for the texture dataset:
             <SourceProperties RasterXSize="25544" RasterYSize="43023" DataType="Byte" BlockXSize="25544" BlockYSize="1" />
             <SrcRect xOff="0" yOff="0" xSize="25544" ySize="43023" />
             <DstRect xOff="24121366.0622929" yOff="22566614.2605087" xSize="25544" ySize="43023" />
+            <NODATA>0</NODATA>
         </SimpleSource>
     </VRTRasterBand>
     <VRTRasterBand dataType="Byte" band="2">
@@ -185,9 +187,11 @@ The result is the following VRT for the texture dataset:
             <SrcRect xOff="0" yOff="0" xSize="25544" ySize="43023" />
             <DstRect xOff="24121366.0622929" yOff="22566614.2605087" xSize="25544" ySize="43023" />
             <ScaleRatio>255</ScaleRatio>
+            <NODATA>0</NODATA>
         </ComplexSource>
     </VRTRasterBand>
 </VRTDataset>
+```
 
 The result is a patch without the borders we saw earlier:
 
@@ -196,26 +200,26 @@ The result is a patch without the borders we saw earlier:
 ## Wrapping Up
 Now we are finally done creating the virtual datasets we need to be able to make OpenSpace read the local datasets correctly! The files we still need are the two longlat geotiffs and the virtual dataset definition files. Since the VRTs uses relative paths to find the image files they use, they should be kept in the same folder if they were built in the same directory.
 
-Now these files can be read by OpenSpace as part of a RenderableGlobe. The texture dataset contains one gray channel and one alpha channel and should thus be set as a GrayscaleOverlay while the height map is simply set as a HeightMap.
-
+Now these files can be read by OpenSpace as part of a RenderableGlobe. The texture dataset can be added as a color layer while the height map is simply set as a height layer. To use underlying color information, we can set the blend mode to **Color** for the texture layer.
+```lua
     ...
-        GrayScaleOverlays = {
+        ColorLayers = {
             ...
             {
                 Name = "Layered Rock Outcrops in Southwest Candor Chasma",
                 FilePath = "hirise_tutorial/Layered_Rock_Outcrops_in_Southwest_Candor_Chasma_Texture.vrt",
+                BlendMode = "Color"
             },
             ...
         },
         ...
-        HeightMaps = {
+        HeightLayers = {
             ...
             {
                 Name = "Layered Rock Outcrops in Southwest Candor Chasma",
-                FilePath = "hirise_tutorial/Layered_Rock_Outcrops_in_Southwest_Candor_Chasma_HeightMap.vrt",
-                MinimumPixelSize = 90,
-                DoPreProcessing = true,
+                FilePath = "hirise_tutorial/Layered_Rock_Outcrops_in_Southwest_Candor_Chasma_HeightMap.vrt"
             },
             ...
         },
     ...
+```
