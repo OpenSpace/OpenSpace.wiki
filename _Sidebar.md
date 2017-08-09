@@ -34,7 +34,7 @@
     - [[Working With Layers|Concepts/Modules/GlobeBrowsing/WorkingWithLayers]]
     - [[Creating a Renderable Globe|Concepts/Modules/GlobeBrowsing/CreatingaRenderableGlobe]]
     - [[General Use|Concepts/Modules/GlobeBrowsing/GeneralUse]]
-    - [[GDAL Datasets|Concepts/Modules/GlobeBrowsing/GdalDatasets]]
+    - [[Readable Datasets|Concepts/Modules/GlobeBrowsing/ReadableDatasets]]
     - [[Build Local DEM Patches to Load With OpenSpace|Concepts/Modules/GlobeBrowsing/BuildLocalDEMPatchestoLoadWithOpenSpace]]
 - [[Launcher|Concepts/Launcher]]
 - [[OpenSpace with OpenVR support|Concepts/OpenSpace-with-OpenVR-support]]
