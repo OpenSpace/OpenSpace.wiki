@@ -1,7 +1,7 @@
 # Readable Datasets
 OpenSpace uses GDAL as the main tool for loading dynamic map datasets for globe rendering. However, OpenSpace can also be compiled without GDAL, in which case the readable image files will be limited to simple local files such as jpeg and png. 
 
-As described in [[Creating a Renderable Globe|Concepts/Modules/GlobeBrowsing/CreatingaRenderableGlobe]], a layer is defined by a lua table. What we want a dataset definition to be used for the **FilePath** of the lua table and there are many alternatives.
+As described in [[Creating a Renderable Globe|Concepts/Modules/GlobeBrowsing/CreatingaRenderableGlobe]], a layer is defined by a lua table. What we want is a dataset definition to be used for the **FilePath** of the lua table and there are many alternatives.
 
 ## Web Map Services
 The main source of map datasets we can use within OpenSpace are provided through web map services which lets the user download parts of the datasets from remote servers. There are different variations of web map services used by different providers. The main types are:
