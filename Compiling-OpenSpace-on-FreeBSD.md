@@ -2,11 +2,47 @@
 
 Install the following tools:
  - Git 2.7+
- - GCC 7.1+
+ - GCC 7.1+ or Clang
  - CMake 3.8+
 
-To install the above tools, type `sudo pkg install git cmake git gcc7-devel`.
+## Git
 
+You can install git as follows:
+```
+sudo pkg install git
+```
+
+## cmake
+
+You can install cmake as follows:
+```
+sudo pkg install cmake
+```
+Before version 3.10.0, you will need to modify `/usr/local/share/cmake/Modules/FindPkgConfig.cmake` as follows
+```
+         endif()
+       endif()
++      if(CMAKE_SYSTEM_NAME STREQUAL "FreeBSD" AND NOT CMAKE_CROSSCOMPILING)
++        list(APPEND _lib_dirs "libdata/pkgconfig")
++      endif()
+       list(APPEND _lib_dirs "lib/pkgconfig")
+       list(APPEND _lib_dirs "share/pkgconfig")
+```
+
+## gcc
+
+You can install gcc7 as follows
+```
+sudo pkg install gcc7-devel
+```
+
+You will need to set environment variables as follows (for sh, bash, zsh):
+```
+CC=gcc7; export CC
+CXX=g++7; export CXX
+CPP=c++7; export CPP
+CXXFLAGS=-std=gnu++17; export CXXFLAGS
+```
 
 # Libraries
 
