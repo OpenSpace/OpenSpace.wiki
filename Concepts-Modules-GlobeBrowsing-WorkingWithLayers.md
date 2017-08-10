@@ -19,7 +19,7 @@ Each layer has a fixed type:
 * **SizeReferenceTileLayer** -- Size reference which shows the latitudinal length of every tile in kilometers and meters.
 * **TemporalTileLayer** -- Time varying dataset which opens a new image dataset for each time interval defined for the layer. For example, a temporal version of the VIIRS corrected reflectance dataset of Earth can be used to show the reflectance for each day. The dataset is updated when scrubbing through the global OpenSpace time.
 * **TileIndexTileLayer** -- Displays the tile index (chunk index) of every chunk. Mainly used for debugging.
-* **ByIndexTileLayer** -- Shows an image only at a specific tile index.
+* **ByIndexTileLayer** -- Shows specific tile layers only at specific tile indices.
 * **ByLevelTileLayer** -- One or more image datasets bound by given maximum levels. Having different datasets for different levels makes it possible to, for example, have a cloud covered layer for Earth at low levels and replacing it with a clear image layer for higher levels.
 * **SolidColor** -- This layer type does not make use of tiles. A solid color defines the resulting color.
 
