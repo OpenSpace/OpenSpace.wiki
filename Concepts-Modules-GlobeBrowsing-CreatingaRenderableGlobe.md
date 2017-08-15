@@ -57,6 +57,7 @@ Settings = {
     * **ChromaKeyColor** -- If the type is set to **ChromaKey**, this **lua table** of three components defines the color of the chroma key.
     * **ChromaKeyTolerance** -- If the type is set to **ChromaKey**, this **float** value determines the tolerance of the chroma keying.
 * **BlendMode** (optional) -- A **string** defining the blend mode of this layer. Can be any of **Normal**, **Multiply**, **Add**, **Subtract**, and **Color**. Defaults to **Normal**.
+* **PadTiles** (optional) -- A **boolean** value used to determine if tiles should be padded or not. If false, tile edges may be more visible but tiles will generally load faster. If padding is enabled, extra pixels will be read along the edges of each tile which might lead to cache misses and extra read requests. Should be set to false if high spatial accuracy is not required but temporal resolution is more desirable, for example for temporal datasets. Defaults to true.
 
 ### Type Dependent Properties
 * **DefaultTileLayer**
@@ -72,10 +73,12 @@ Settings = {
   * **IndexTileProviders** -- A **lua table** specifying a list of all layers to be used for specific tile indices.
     * **TileIndex** -- A **lua table** defining a tile index by an x-index, y-index and level, such as `TileIndex = {X=0, Y=0, Level=2}`.
     * **TileProvider** -- The layer definition in the form of a **lua table** to be used for this tile index (currently only works for tile layers).
+  * **PadTiles** -- If PadTiles is set to false for this layer type, it needs to be set to false for all **IndexTileProviders** as well, otherwise padding will be assumed for rendering but not for reading. This causes inaccurate mapping which is visible as edge tearing between tiles.
 * **ByLevelTileLayer**
   * **LevelTileProviders** -- A **lua table** specifying a list of all layers to be used for specific tile levels.
     * **MaxLevel** -- An **integer** value defining a maximum level where this layer should be used.
     * **TileProvider** -- The layer definition in the form of a **lua table** to be used for these tile levels (currently only works for tile layers).
+  * **PadTiles** -- If PadTiles is set to false for this layer type, it needs to be set to false for all **LevelTileProviders** as well, otherwise padding will be assumed for rendering but not for reading. This causes inaccurate mapping which is visible as edge tearing between tiles.
 * **SolidColor**
   * **Color** -- To be added.
 
