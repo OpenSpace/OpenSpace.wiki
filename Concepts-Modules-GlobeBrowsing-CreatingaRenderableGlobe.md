@@ -80,7 +80,7 @@ Settings = {
     * **TileProvider** -- The layer definition in the form of a **lua table** to be used for these tile levels (currently only works for tile layers).
   * **PadTiles** -- If PadTiles is set to false for this layer type, it needs to be set to false for all **LevelTileProviders** as well, otherwise padding will be assumed for rendering but not for reading. This causes inaccurate mapping which is visible as edge tearing between tiles.
 * **SolidColor**
-  * **Color** -- To be added.
+  * **Color** -- A **vec3** defining a rgb color. For example `{1, 0, 0} -- Red`.
 
 ## Layer Support Scripting
 The functions `openspace.globebrowsing.createGibsGdalXml()` and `openspace.globebrowsing.createTemporalGibsGdalXml()` can be used to create a GDAL wms configuration for GIBS datasets: [https://wiki.earthdata.nasa.gov/display/GIBS/GIBS+API+for+Developers#GIBSAPIforDevelopers-Script-levelAccessviaGDAL](https://wiki.earthdata.nasa.gov/display/GIBS/GIBS+API+for+Developers#GIBSAPIforDevelopers-Script-levelAccessviaGDAL). This can then be used to create GIBS layers without the use of wms files. An example of one such layer is:
