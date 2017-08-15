@@ -144,6 +144,7 @@ Here is an example showing the use of many of the features mentioned above to cr
         Opacity = 1.0,
         Gamma = 1.0,
         Multiplier = 1.0,
+        Offset = 0.0,
     },
 }
 ```
