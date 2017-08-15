@@ -98,3 +98,52 @@ The functions `openspace.globebrowsing.createGibsGdalXml()` and `openspace.globe
 }
 ```
 See script documentation for more info.
+
+## A Complex Example
+
+Here is an example showing the use of many of the features mentioned above to create a layer used for a renderable globe:
+
+```lua
+{
+    Name = "ESRI VIIRS Combo",
+    Type = "ByLevelTileLayer",
+    LevelTileProviders = {
+        {
+            MaxLevel = 3, 
+            TileProvider = {
+                Name = "Temporal VIIRS SNPP",
+                Type = "TemporalTileLayer",
+                FilePath = openspace.globebrowsing.createTemporalGibsGdalXml(
+                    "VIIRS_SNPP_CorrectedReflectance_TrueColor",
+                    "2015-11-24",
+                    "Yesterday",
+                    "1d",
+                    "250m",
+                    "jpg"
+                ),
+                PadTiles = false,
+            }
+        },
+        {
+            MaxLevel = 22,
+            TileProvider = {
+                Name = "ESRI Imagery World 2D",
+                FilePath = "map_service_configs/ESRI/ESRI_Imagery_World_2D.wms",
+                PadTiles = false,
+            }
+        },
+    },
+    Enabled = true,
+    PadTiles = false, -- Faster reading but visible tile edges
+    Fallback = { -- Simple texture in case the default fails
+        Name = "Blue Marble",
+        FilePath = "textures/earth_bluemarble.jpg",
+        Enabled = true,
+    },
+    Settings = { -- Just to show how settings can be set. These are default values
+        Opacity = 1.0,
+        Gamma = 1.0,
+        Multiplier = 1.0,
+    },
+}
+```
