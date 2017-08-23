@@ -56,7 +56,7 @@ Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command li
 1. Open CMake and set "Where is the source code:" to the directory you just cloned from github, for example `develop/OpenSpace`. 
 1. Set "Where to build the binaries:" to the build subdirectory, eg. `develop\OpenSpace\build`
 1. Press the `Configure` button in CMake.  Expect errors, which you will then correct:
-    - The first time you press `Configure` you are asked to select a "generator" for the project.  Select "Visual Studio 14 2017 Win64" (the Win64 is the important part)
+    - The first time you press `Configure` you are asked to select a "generator" for the project.  Select "Visual Studio 15 2017 Win64" (the Win64 is the important part)
     - Configure again, as needed, until you resolve all the errors (except anything that says "this warning is for project developers")
     - You can start over by pulling down "File->Delete Cache".
 1. Press the `Generate` button.  This creates the Visual Studio Solution (`.sln`) file and supporting Project (`.vcxproj`) files.  
