@@ -34,6 +34,11 @@ Once you have installed homebrew you can use it to install other useful utilitie
     brew tap osgeo/osgeo4mac && brew install gdal2
     brew install qt5 && brew link qt5 --force
 ```
+
+For MacPorts:
+```
+    port install glew boost freeimage gdal +curl
+```
 See below for more information about freeimage[<sup>3</sup>](#freeimage) and Qt5[<sup>4</sup>](#qt5).  
 Some brew installations miss those two links with newer Qt versions, 
 so if they don't exist, you should create them:
