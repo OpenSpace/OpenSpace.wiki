@@ -30,6 +30,7 @@
   - [[Configuration File|Concepts/ConfigurationFile]]
 - Modules
   - [[Globe Browsing|Concepts/Modules/GlobeBrowsing]]
+  - [[Satellites|Concepts/Modules/Satellites]]
 - [[Launcher|Concepts/Launcher]]
 - [[OpenSpace with OpenVR support|Concepts/OpenSpace-with-OpenVR-support]]
 - [[GPU Issues|Misc/GPUIssues]]
