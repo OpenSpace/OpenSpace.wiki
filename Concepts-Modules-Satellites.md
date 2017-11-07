@@ -1,0 +1,22 @@
+This scene was created to visualize satellites in earth orbit. The position of each satellite above the Earth is rendered precisely according to the date & time.
+The Two-Line Element set (TLE) file format is a standard for defining satellite orbital mechanics. It contains all of the necessary Keplerian elements to define an orbital path. When running the satellites scene, OpenSpace reads all of the provided TLE files and generates a renderable for each entry (more detail on this below).
+
+# How to Run the Satellites Scene
+OpenSpace uses the `openspace.cfg` file for general configuration. Among this file's variables is `Scene`, which defines which scene file to use for rendering. The satellites module uses the default scene file: `Scene = "${SCENE}/default.scene"`. Open `data/scene/default.scene` in an editor and enable the `satellites` module in the Modules list near the end of the file. Remove the `--` prefix if it is commented-out.
+
+Double-click `bin/Release/OpenSpace.exe` to run it using the openspace.cfg configuration (or from a terminal). There will be a number of messages for the individual satellites that appear in the terminal while the scene is loading. Once the scene is loaded, Earth will be the camera's focus and the satellites will be visible, along with orbital trails rendered for each.
+A comprehensive list for all satellites can be viewed by pressing F1 and clicking `Scene Graph Properties`. A separate dialog box will appear, with a list for each renderable. All satellite renderables have a name that begins with the file containing its TLE file entry. For example, if the satellite's TLE information is contained in the file `stations.txt`, then each satellite's renderable name in that file will have a `stations_` prefix. Each satellite will also have a trail renderable, which has the same renderable name with a `_trail` suffix. Rendering controls for each satellite are available in the dialog box, including enabling/disabling visibility, color control, etc.
+From the OpenSpace GUI dialog box (press _F1_) it is possible to change the camera's Origin from focusing on earth to any of the satellites in the list.
+
+# Automation
+OpenSpace features like regular expressions in commands and keyboard bindings can be used to automate control of satellite layers. Keyboard bindings can be added to an individual scene (and only that scene). For example, in the preInitialization function of the file default.scene, the following bindkey command can be added:
+```
+    openspace.bindKey("p", "openspace.setPropertyValue(
+                    'stations_*.renderable.Enabled', false)",
+                    "Disable stations visibility")
+```
+The _*_ wildcard will apply the command to all renderables that meet the `stations_*` criteria in this case. Regular expression syntax can also be used. When running OpenSpace, press _p_ to make all station satellites invisible. Specific commands can also be entered in the terminal at runtime, without pre-configuring a scene file. Press \` to get a terminal at the top of the window, and type: `openspace.setPropertyValue('stations_*.renderable.Enabled', true)`, and then all satellites from the `stations.txt` TLE file will become visible again.
+
+# Customizing the Satellites Module
+When OpenSpace starts the satellites scene, it looks for any .tle files in: `data/scene/satellites/tle/`. OpenSpace will open every file found here and read all of the satellite entries that it contains. For each TLE entry, OpenSpace computes the current orbital position and generates a renderable object. If a large number of satellites are specified in the `tle/` directory, then the initialization time as well as the rendering performance may be negatively impacted. OpenSpace downloads the latest versions of the included tle files from celestrak.com (additional files can be found here). This is an optional feature that can be disabled by setting the `DOWNLOAD` variable to false at the top of satellites.mod. Leaving the download option enabled is recommended for best orbital accuracy, since some satellite positions are updated often.
+The default renderable image for each satellite is a simple white circle (`satB.png`). Any image file can be used as a substitute by specifying it in the `Renderable.Texture` property in the `getSat` function of `satellites.mod`.
