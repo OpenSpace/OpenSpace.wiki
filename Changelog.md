@@ -1,6 +1,7 @@
 ## Next release
   - Tentative name:  Prerelease 16 (Beta)
   - Tentative date:  2018-01-01
+  -
   - On-screen information about friction
   - Spherical mirror projection
   - Added Spout output configuration file
@@ -28,6 +29,7 @@
   - Added ability to query the current binding of keys
   - Added ability to change the range of the delta time slider
   - Added ability to specify exponents for all numeric sliders
+  - Added WMS server for Mars color map
 
 
 ## Prerelease 15 (ASTC) 
