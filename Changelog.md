@@ -30,6 +30,7 @@
   - Added ability to change the range of the delta time slider
   - Added ability to specify exponents for all numeric sliders
   - Added WMS server for Mars color map
+  - Prevent crash from happening when too many Texture Units are requested
 
 
 ## Prerelease 15 (ASTC) 
