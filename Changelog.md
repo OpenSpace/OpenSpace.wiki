@@ -1,5 +1,6 @@
 ## Next release
   - Tentative name:  Prerelease 16 (Beta)
+  - Tentative date:  2018-01-01
   - On-screen information about friction
   - Spherical mirror projection
   - Added Spout output configuration file
