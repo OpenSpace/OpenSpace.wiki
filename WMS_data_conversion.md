@@ -1,0 +1,62 @@
+This wiki covers the steps required to convert raw raster data to MRF (Multi-Raster Format) so that it can be served-up by a AHTSE (An Httpd Tile-Serving Engine) web server.
+
+See [[this wiki|WMS_server_install_config]] for how to install & configure a AHTSE server, and [[this wiki|WMS_server_import]] for importing an MRF data set into the server.
+
+[[GDAL|http://www.gdal.org/usergroup0.html]] (version 2.1.3 or greater) software tools are required to perform these conversion steps. 
+
+## 1.0 Basic Description of the MRF Data Format ##
+A single tiled WMS data set in MRF format consists of a set of 3 files, each with the same filename but with the following file extensions:
+* **.mrf** : contains the raster metadata.
+* **.idx** : contains the indeces for where the tiles are located in the raster data file.
+* **.p\*g** : the raster data compressed in either JPEG (.pjg) or PNG (.ppg).
+
+Once these files are created, the data set is ready to be imported into the AHTSE server, which is described [[here|WMS_server_import]].
+
+## 2.0 How to Convert a Geospatically-Located GeoTIFF File to MRF Format ##
+This section assumes that the input is a raster image file in GeoTIFF (GTiff) format. [[This page|http://www.gdal.org/frmt_gtiff.html]] provides a detailed description of this format. Perform the following steps in order to create the MRF files (as described in the above section) from this source file.
+
+Before proceeding, verify that the input file has geospatial information by typing:
+```
+gdalinfo dataset.tif
+```
+If the "**Coordinate System is:**" entry is blank, then skip the rest of this section and proceed to section 3.0 for converting to GeoTIFF format, before continuing. 
+
+## 2.1 _gdalbuildvrt_ step ##
+This step builds a .vrt (ViRTual dataset) file from the GeoTIFF file. [[This page|http://www.gdal.org/gdalbuildvrt.html]] provides a usage description for this software tool.
+This is the usage for a GeoTIFF file that is to be mapped onto a full globe:
+```
+gdalbuildvrt dataset.vrt -te -180 -90 180 90 dataset.tif
+```
+where **dataset.tif** is the GeoTIFF input file, and **dataset.vrt** is the output file. The **-te** flag is used to specify the xmin, ymin, xmax, and ymax georeferenced extents. Here, **x** is the longitude angle and **y** the latitude angle in degrees. A +/-180° and +/-90° range, respectively, covers the entire globe.
+
+## 2.2 _gdal\_translate_ step ##
+This step creates a raster image using either PNG or JPEG compression, and a .mrf file for the data set. This is the usage for PNG:
+```
+gdal_translate -of MRF -co COMPRESS=PNG -co BLOCKSIZE=512 -r bilinear dataset.vrt dataset.mrf
+```
+Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies the blocksize in pixels, where values of 256 or 512 are common. The flag **-r** specifies resampling algorithm to be used. The input .vrt file from the previous step is provided, followed by the output filename.
+If JPEG compression is desired, this can be specified instead by **-co COMPRESS=JPG -co QUALITY=xx**, where the quality can be an integer from 1 to 100 to specify jpeg compression quality.
+
+## 2.3 _gdaladdo_ step ##
+This step creates overviews/tiles at different lower-resolution levels from the MRF data set base image. Add overview levels to be created by providing subsampling factors that increase by the power of 2. These factors will be used to divide the base image for each overview/tile level. This count increases up to the point where any further sub-sampling would produce an image smaller than the block size (e.g. tile size) specified in the **gdal\_translate** step.
+
+For example, if the total raster size is 131072, and block size is 256, then 512 is the largest subsampling factor since 131072 / 256 = 512. So 9 overviews are possible in this example, which would then use the following command:
+```
+gdaladdo -r avg dataset.mrf 2 4 8 16 32 64 128 256 512
+```
+Here, **-r avg** specifies a sub-sampling algorithm to average the colors, and the 9 integers specify the subsampling factors for the 9 overview/tile levels.
+
+## 3.0 How to Convert Raw Raster Data to Geospatially-Located GeoTIFF Format ##
+This section covers the case where an input data file does not contain any geospatial information (no coordinate system).
+The **gdal_translate** software tool is used to convert the source raster file.  [[This page|http://www.gdal.org/gdal_translate.html]] provides a usage description for this software tool. Here is an example usage:
+```
+gdal_translate -of GTiff -a_ullr -180 90 180 -90 -a_srs <SRS_Coordinates> main_COL_v007.png main_COL_v007.tif
+```
+First, note that the text **\<SRS\_Coordinates\>** is a substitute for the following string:
+```
+ GEOGCS["Mars 2000",DATUM["D_Mars_2000",SPHEROID["Mars_2000_IAU_IAG",3396190.0,169.89444722361179]],PRIMEM["Greenwich",0],UNIT["Decimal_Degree",0.0174532925199433]]
+```
+which can be given directly in the **gdal\_translate** command, or can be put into a text file in which case the **-a\_srs** argument is that filename.
+The **-of** specifies the GeoTIFF output format, and **-a\_ullr** lists the longitude & latitude of the upper-left corner and lower-right corner of the raster mapping on the globe in degrees. The final arguments are the input raster file and output GeoTIFF file.
+
+[[This google doc|https://docs.google.com/document/d/1In1OlcfIvDw5fZFDxmyR8OgQoc4ckmOLLQolTSFaZH8/edit?ts=590b97cd#heading=h.lys59mv78h3m]] has more conversion examples in its Appendix.
