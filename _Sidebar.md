@@ -13,6 +13,7 @@
   - [[Configuring WMS Server|WMS_server]]
     - [[Install & Configure a WMS Server|WMS_server_install_config]]
     - [[Import Data into WMS Server|WMS_server_import]]
+    - [[Convert Data for WMS Server|WMS_data_conversion]]
   - [[Coding Guidelines|General/CodingGuidelines]]
   - [[OpenSpace Layout|General/OpenSpaceLayout]]
   - [[Pull Requests|General/PullRequests]]
