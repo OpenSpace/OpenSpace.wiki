@@ -1,6 +1,6 @@
 This wiki covers the steps required to import a single WMS dataset into a web server configured to be a AHTSE (An Httpd Tile-Serving Engine) server. Such a server can of course handle multiple WMS datasets in the MRF (Meta-Raster Format), but these instructions can be used to import each set into the server.
 
-A separate wiki covers the steps involved in getting a AHTSE server installed and configured. Yet another wiki covers the steps involved in converting a raw raster image into the MRF format. *This wiki assumes that the dataset has already been converted using GDAL software tools.*
+[[This wiki|WMS_server_install_config]] covers the steps involved in getting a AHTSE server installed and configured. [[This wiki|WMS_server_import]] covers the steps involved in converting a raw raster image into the MRF format. *This wiki assumes that the dataset has already been converted using GDAL software tools.*
 
 These instructions are specific to a linux server.
 
@@ -22,7 +22,7 @@ and is followed by a 5-line block for every WMS dataset to be served, which has 
 </Directory>
 ```
 There are really only two entries to change in this block, assuming that the tile service will use the default options from the second line, and the regular expression format for the URL in the third line. The path in the first line points to the directory tree that contains a .wms file for each data set. This directory tree has directories arranged in the same manner and same names as the directory tree of the source data (for example the base of this tree may have Earth/, Mars/, Mercury/ directories, each with subdirectories for the tiled data sets for each of those planets. Usually, only a single .wms file exists in those locations to represent the data set.
-This directory exists in Apache's **DocumentRoot** location, where it stores web content to be served-up. On the Utah server, Apache has a virtual host set up for web requests with the **openspace.sci.utah.edu** address. This virtual host is configured with a **DocumentRoot** path of `/srv/www/vhosts/openspace`. This location contains a directory tree that matches that of the WMS datasets in the data directory (discussed later).
+This directory exists in Apache's **DocumentRoot** location, where it stores web content to be served-up. On the Utah server, Apache has a virtual host set up for web requests with the **openspace.sci.utah.edu** address. This virtual host is configured with a **DocumentRoot** path of `/srv/www/vhosts/openspace` (discussed in detail [[here|WMS_server_install_config#configure-apache-virtual-host-to-serve-mrf-data]]). This location contains a directory tree that matches that of the WMS datasets in the data directory (discussed below in "Add .wms file" section).
 
 The other directory that needs to be modified from the above example is the **MRF_ConfigurationFile** path. Like the wms file & directory structure described above, this path contains a directory tree that matches that of the WMS datasets in the data directory. Also like the wms directories, there is usually only a single .webconf file exists for each dataset. This file contains information about the MRF file, which is needed by the **mod_mrf** module.
 Both the .wms and .webconf files are discussed in more detail below. Here is an example entry in the Utah server:
@@ -39,8 +39,7 @@ As a final step, edit the file `/etc/sysconfig/apache2/` and add the line:
 `APACHE_CONF_INCLUDE_FILES="/etc/apache2/AHTSE.conf"`
 
 ## Add a _.webconf_ File for the Data Set ##
-Webconf files provide a basic summary of the MRF information for a specific data set. The file contains 6 lines that provide the total raster size, overview size, path to data & index files, and regular expression syntax.
-The file: https://github.com/lucianpls/mod_mrf/blob/master/README.md provides more detailed information about this format, which follows the outline below:
+A webconf file is required for, and provides a basic summary of, each MRF data set. The file contains 6 lines that provide the total raster size, overview size, path to data & index files, and regular expression syntax. The necessary information can be found by using the **gdalinfo** software tool (usage : `gdalinfo <path to your mrf file>`). [[This readme|https://github.com/lucianpls/mod_mrf/blob/master/README.md]] provides more detailed information about this format, which follows the outline below:
 ```
 RegExp .*/tile/.*
 Size <total size of raster>
@@ -53,9 +52,9 @@ Description of each line:
 
 Line 1: A Regular Expression to match with the URL. You can specify multiple RegExp and the provided URL will be processed by mod_mrf module if at least one match is found. 
 
-Line 2: Size of the total raster. This information can be found by using the command gdalinfo (usage : gdalinfo <path to your mrf file>)
+Line 2: Size of the total raster.
 
-Line 3: Tile(Block) Size. This information can be found by using the command gdalinfo (usage : gdalinfo <path to your mrf file>)
+Line 3: Tile(Block) Size.
 
 Line 4: Path to raster file. This is the GDAL-converted form of the JPEG-compressed (.pjg) or PNG-compressed (.ppg) source file.
 
@@ -90,27 +89,27 @@ A single .wms file contains detailed information about the MRF data set. The fol
 ```
 This wiki assumes that the data set to be imported has already been converted to MRF format. However, a .wms file for the set is not necessarily provided. The example above can be copy/pasted with the filename matching that of the 3 MRF files (except their extensions).
 
-Values for some of these items may be obtained by using the **gdalinfo** tool (discussed in the wiki for converting data to MRF format) on an MRF file. For example, typing `gdalinfo filename.mrf` will display the information needed for this section.
+Values for some of these items may be obtained by using the **gdalinfo** tool (discussed in the wiki for converting data to MRF format) on an MRF file. For example, typing `gdalinfo MolaElevation.mrf` will display the information needed for this section.
 
 The following paragraphs discuss the important parts of this file and how they need to be modified for a new imported data set.
 
-The **<ServerUrl>** needs to have the proper server hostname (in this case **openspace.sci.utah.edu**) followed by the relative path to the data set, which is given by the **AHTSE.conf** entry for the set minus the Apache `DocumentRoot` path (in this case sub-directories located in `/srv/www/vhosts/openspace/`). Here, the path to the data is **Mars/MolaElevation**, followed by **/tile/** which is specified as the regular expression string in both the .wms and .webconf file examples shown above. The z,y,x values following are for specifying overviews/tiles. Here is a specific URL example for this data set:
+The **\<ServerUrl\>** tag needs to have the proper server hostname (in this case **openspace.sci.utah.edu**) followed by the relative path to the data set, which is given by the **AHTSE.conf** entry for the set minus the Apache **DocumentRoot** path (in this case sub-directories located in `/srv/www/vhosts/openspace/`). Here, the path to the data is **Mars/MolaElevation**, followed by **/tile/** which is specified as the regular expression string in both the .wms and .webconf file examples shown above. The z,y,x values following are for specifying overviews/tiles. A specific URL example for this data set is:
 `http://openspace.sci.utah.edu/Mars/MolaElevation/tile/0/0/0`
+
 Next are tags for geo-locating the raster data to a globe. An upper-left and lower-right corner are required. The **X** (longitude) and **Y** (latitude) in degrees are supplied to specify where the image is to be overlaid. Here, the full globe is covered by the range of these values.
 
-**<Size*>** are based on the full raster size of the data.
+**\<Size\*\>** are based on the full raster size of the data.
 
-**<TileLevel>** is the number of tiles or overviews in the MRF data.
+**\<TileLevel\>** is the number of tiles or overviews in the MRF data.
 
-The **<Projection>** is a coordinate system projection used to geo-locate the raster data onto the globe. This is obtainable using `gdalinfo` as described above. Many coordinate system projections can be found at spatialreference.org. The OGC WKT or ESRI WKT formats seem to work well.
+The **\<Projection\>** is a coordinate system projection used to geo-locate the raster data onto the globe. This is obtainable using `gdalinfo` as described above. Many coordinate system projections can be found at www.spatialreference.org. The OGC WKT or ESRI WKT formats have been verified to work here.
 
-**<BlockSize*>** are based on the block size for tiles/overviews.
+**\<BlockSize\*\>** are based on the block size for tiles/overviews.
 
-**<BandsCount>** is the number of bands in the MRF data.
+**\<BandsCount\>** is the number of bands in the MRF data.
 
-**<MaxConnections>** specifies the maximum number of clients for this data.
+**\<MaxConnections\>** specifies the maximum number of clients for this data.
 
-Essentially, use the output of `gdalinfo filename.mrf` and create a .wms file that has the same values for these fields.
 
 ## Add Set of MRF Data Files ##
 A single tiled WMS data set is provided in a set of 3 files, each with the same filename and the following file extensions:
@@ -125,4 +124,4 @@ The Utah server uses `/data/AHTSE/` as its data path. To continue with the Mars 
 ## Summary of Overall File Layout ##
 Since the AHTSE server as described here has a very distributed layout, a summary is included here for clarification.
 
-The Apache web server runs in a virtual host configuration where a specific URL request maps to the .wms file in the URL's relative path (according to Apache's configuration file in vhosts.d/. On startup, Apache includes the AHTSE.conf file which maps specific locations in the Apache virtualhost location (matches URL) to the path of the .webconf file for that data set. This file lists links to the data path that contains the 3 MRF files for this particular data set. The MRF Apache module uses the x,y,z coordinates supplied in the URL (the format of which is defined in the .wms file), and accesses the raster file (.ppg or .pjg) based on the matching .idx file which provides pointers for specific tiles in the raster file.
+The Apache web server runs in a standard or virtual host configuration with a specific URL request mapped to the .wms file in the URL's relative path (according to Apache's configuration file). On startup, Apache includes the AHTSE.conf file which maps specific locations in the web content location (matches URL) to the path of the .webconf file for that data set. This file lists links to the data path that contains the 3 MRF files for this particular data set. The MRF Apache module uses the x,y,z coordinates supplied in the URL (the format of which is defined in the .wms file), and accesses the raster file (.ppg or .pjg) based on the matching .idx file which provides pointers for specific tiles in the raster file.
