@@ -116,6 +116,7 @@ A single tiled WMS data set is provided in a set of 3 files, each with the same 
   * **.mrf** : containing the raster metadata
   * **.idx** : containing the indeces for where tiles are located in the raster data
   * **.p*g** : the raster data compressed in either JPEG (.pjg) or PNG (.ppg)
+
 If a data location does not already exist on the server, create one here. This directory path should have a sub-directory tree that matches that of the Apache vhosts and webconf directory trees.
 Create a sub-directory for each data set (with the same name) in the data location, and place the 3 MRF files here.
 
