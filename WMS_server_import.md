@@ -1,6 +1,6 @@
 This wiki covers the steps required to import a single WMS dataset into a web server configured to be a AHTSE (An Httpd Tile-Serving Engine) server. Such a server can of course handle multiple WMS datasets in the MRF (Meta-Raster Format), but these instructions can be used to import each set into the server.
 
-[[This wiki|WMS_server_install_config]] covers the steps involved in getting a AHTSE server installed and configured. [[This wiki|WMS_server_import]] covers the steps involved in converting a raw raster image into the MRF format. *This wiki assumes that the dataset has already been converted using GDAL software tools.*
+[[This wiki|WMS_server_install_config]] covers the steps involved in getting a AHTSE server installed and configured. [[This wiki|WMS_data_conversion]] covers the steps involved in converting a raw raster image into the MRF format. *This wiki assumes that the dataset has already been converted using GDAL software tools.*
 
 These instructions are specific to a linux server.
 
