@@ -16,6 +16,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
   - [[OpenSpace Release Versions]]
   - [[GPU Issues|Misc/GPUIssues]]
   - [[Compiling GDAL|Ext/GDAL]]
+  - [[Configuring WMS Server|WMS_server]]
   - [[Changelog|Changelog]]
   - [[C++ Core Guidelines|https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md]]
   - [[Exception Handling|https://isocpp.org/wiki/faq/exceptions]]
