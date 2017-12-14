@@ -19,6 +19,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
   - [[Configuring WMS Server|WMS_server]]
     - [[Install & Configure a WMS Server|WMS_server_install_config]]
     - [[Import Data into WMS Server|WMS_server_import]]
+    - [[Convert Data for WMS Server|WMS_data_conversion]]
   - [[Changelog|Changelog]]
   - [[C++ Core Guidelines|https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md]]
   - [[Exception Handling|https://isocpp.org/wiki/faq/exceptions]]
