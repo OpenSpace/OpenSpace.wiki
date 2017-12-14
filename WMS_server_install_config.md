@@ -1,5 +1,5 @@
 This wiki covers the steps required to get an OpenSpace WMS (Web Map Server) configured & running. This serves MRF (Meta Raster Format) files. Another name for this service is AHTSE (An Httpd/apache Tile-Serving Engine).
-A separate wiki page covers the steps involved in importing WMS dataset(s) so that the AHTSE can serve tiles from the set.
+ [[This wiki|WMS_server_import]] covers the steps involved in importing WMS dataset(s) so that the AHTSE can serve tiles from the set. [[This wiki|WMS_data_conversion]] covers the steps involved in converting a raw raster image into the MRF format.
 
 These instructions are specific to a linux server install.
 
@@ -41,7 +41,7 @@ Note the `-prefork` in the path, and make sure that this path matches the apache
 There should be a **mrf_module** line in the listing. If not, troubleshoot the above steps.
 Another way to list running modules is to use a browser to view the Apache server info page `http://localhost/server-info`. Some Apache installs do not provide the server module required to view this page by default. If the page does not load, it is probably because the info module isn't loaded in Apache. To add this module, add the following line to `/etc/apache2/loadmodule.conf`:
 `LoadModule mod_info_module      /usr/lib64/apache2-prefork/mod_info.so`
-and also add **info** to the **APACHE_MODULES** line in `/etc/sysconfig/apache2`. Finally restart apache2 using the command in the previous step.
+and also add **info** to the **APACHE_MODULES** line in `/etc/sysconfig/apache2`. Finally, restart apache2 using the command in the previous step.
 
 ## Add the _mod_receivef_ module ##
 1. Clone the source code repository using the following command:
@@ -106,11 +106,11 @@ Configuring Apache with a Virtual Host is optional for AHTSE. However, it provid
 
 1. Add a configuration file in Apache's virtual hosts directory (e.g. `/etc/apache2/vhosts.d/`) by copying & renaming a template file provided in the install (e.g. **vhost.template**).
 
-2. Modify the **<VirtualHost>** tag to match the hostname or URL that you want to be directed to AHTSE requests.
+2. Modify the **\<VirtualHost\>** tag to match the hostname or URL that you want to be directed to AHTSE requests.
 
-3. Set **<DocumentRoot>** to the Apache web content directory structure containing the **.wms** files. See the wiki on importing MRF data sets, ".wms file" section for more information.
+3. Set **\<DocumentRoot\>** to the Apache web content directory structure containing the **.wms** files. See the wiki on importing MRF data sets, ".wms file" section for more information.
 
-4. Add specific detail to **<Directory>** tag, including where **.wms** files are located in the Apache web content directory, server options, permissions.
+4. Add specific detail to **\<Directory\>** tag, including where **.wms** files are located in the Apache web content directory, server options, permissions.
 
 5. Set log file locations for logging accesses and errors.
 
