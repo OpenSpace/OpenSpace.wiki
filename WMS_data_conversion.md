@@ -48,7 +48,7 @@ Here, **-r avg** specifies a sub-sampling algorithm to average the colors, and t
 This section covers the case where a raw raster data file (e.g. image) does not contain any geo-spatial information (e.g. no coordinate system, no location).
 The **gdal\_translate** software tool is used to convert the source raster file. Here is a usage example:
 ```
-gdal_translate -of GTiff -a_ullr -180 90 180 -90 -a_srs **<SRS_Coordinates>** main_COL_v007.png main_COL_v007.tif
+gdal_translate -of GTiff -a_ullr -180 90 180 -90 -a_srs <SRS_Coordinates> main_COL_v007.png main_COL_v007.tif
 ```
 First, note that the text <SRS_Coordinates> is a substitute for the following string:
 ```
