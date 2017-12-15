@@ -10,7 +10,7 @@
   - [[OpenSpace Release Versions]]
   - [[GPU Issues|Misc/GPUIssues]]
   - [[Compiling GDAL|Ext/GDAL]]
-  - [[Configuring WMS Server|WMS_server]]
+  - Working with WMS Server
     - [[Install & Configure a WMS Server|WMS_server_install_config]]
     - [[Import Data into WMS Server|WMS_server_import]]
     - [[Convert Data for WMS Server|WMS_data_conversion]]
