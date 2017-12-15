@@ -16,7 +16,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
   - [[OpenSpace Release Versions]]
   - [[GPU Issues|Misc/GPUIssues]]
   - [[Compiling GDAL|Ext/GDAL]]
-  - Working with WMS Server Data for OpenSpace
+  - Working with WMS Server/Data for OpenSpace
     - [[Install & Configure a WMS Server|WMS_server_install_config]]
     - [[Import Data into WMS Server|WMS_server_import]]
     - [[Convert Data for WMS Server|WMS_data_conversion]]
