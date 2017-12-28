@@ -32,6 +32,7 @@
   - Added WMS server for Mars color map
   - Prevent crash from happening when too many texture units are requested
   - Added Dashboard mechanism to customize on-screen text display
+  - Enabled atmospheric scattering around planets
 
 
 ## Prerelease 15 (ASTC) 
