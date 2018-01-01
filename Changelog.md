@@ -1,5 +1,6 @@
 ## Next release
-  - Tentative name:  Prerelease 16 (Beta)
+  - Tentative name:  Beta-1
+  - Tentative version: 0.11.0
   - Tentative date:  2018-01-01
   -
   - On-screen information about friction
@@ -33,7 +34,34 @@
   - Prevent crash from happening when too many texture units are requested
   - Added Dashboard mechanism to customize on-screen text display
   - Enabled atmospheric scattering around planets
-
+  - Changed data layout by splitting old data/scene folder into data/asset and sync folders, thus separating the scene specification and the downloaded data
+  - Add function to unload Mission file
+  - First steps towards making OpenSpaceEngine resilient against missing SGCT configuration errors
+  - Fix the map configurations for Mars  
+  - Enable multiple directories for image sequence
+  - Set correct maximum text size values for Exoplanets and Starlabels
+  - Fix Rosetta scene and rendering on MacOS
+  - Exchange old jup260 kernel for updated jup310 and 341
+  - Add Jupiter's minor moons
+  - Add Saturn minor moons
+  - Add moons to Neptune and Uranus
+  - Add Phobos and Deimos
+  - Cleanup of Earth, Moon, and Mars WMS configuration files
+  - Renaming path tokens
+    - ${BASE_PATH} -> ${BASE}
+    - ${OPENSPACE_DATA} -> ${DATA}
+    - New token ${WEB}
+  - Make OpenSpace an AppBundle on MacOS
+  - Add simplified GUI button to the Touchbar on MacOS
+  - Update default values for some DU assets
+  - Set default number of antialiasing samples to 4
+  - Cleanup of logging behavior
+  - Move VRT specification into separate customization asset
+  - Reenable caching for RenderableBillboardscloud
+  - Add GIT commit hash output in log
+  - Render On-Screne Dashboard also for non-linear projections
+  - Change Spout_output cube resolution to 1536 (1.5k)
 
 ## Prerelease 15 (ASTC) 
+  - Date: 2017-10-24
   - Finished: [50fd93](https://github.com/OpenSpace/OpenSpace/commit/50fd9309ba9dc9e5d73bf4bde3b0d6014bb75287)
