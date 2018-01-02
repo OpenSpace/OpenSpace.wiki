@@ -70,9 +70,9 @@
   - Added ability to specify exponents for all numeric sliders
   - Added function to unload Mission file
   - Renaming path tokens
-    - ${BASE_PATH} -> ${BASE}
-    - ${OPENSPACE_DATA} -> ${DATA}
-    - New token ${WEB}
+    - `${BASE_PATH}` -> `${BASE}`
+    - `${OPENSPACE_DATA}` -> `${DATA}`
+    - New token `${WEB}`
   - Redesigned on-screen text information to be more flexible
 
 ## Prerelease 15 (ASTC) 
