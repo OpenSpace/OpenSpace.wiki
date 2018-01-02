@@ -1,7 +1,13 @@
 ## Next release
-  - Tentative name:  Beta-1
-  - Tentative version: 0.11.0
-  - Tentative date:  2018-01-01
+  - Tentative name:  Beta-2
+  - Tentative version: 0.12.0
+  - Tentative date:  ?
+
+
+## Beta-1
+  - Version: 0.11.0
+  - Date: 2018-01-01
+  - Finished: [6e969794638d7e4761180dc97ca01fb35f356e46](https://github.com/OpenSpace/OpenSpace/commit/6e969794638d7e4761180dc97ca01fb35f356e46) 
 
 ### Changelog
 #### Content
@@ -70,5 +76,6 @@
   - Redesigned on-screen text information to be more flexible
 
 ## Prerelease 15 (ASTC) 
+  - Version: 0.10.0
   - Date: 2017-10-24
   - Finished: [50fd93](https://github.com/OpenSpace/OpenSpace/commit/50fd9309ba9dc9e5d73bf4bde3b0d6014bb75287)
