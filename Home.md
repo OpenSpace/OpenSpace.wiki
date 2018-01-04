@@ -41,7 +41,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
   - Navigation with the Mouse
   - Using the Menu System
   - Keyboard Commands
-  - Using the Command Line
+  - [[Using the Command Line|Using-the-Command-Line]]
   - Missions
     - New Horizons
     - Rosetta
