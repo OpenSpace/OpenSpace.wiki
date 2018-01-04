@@ -25,6 +25,7 @@
   - [[Glossary|Concepts/Glossary]]
 - Users
   - [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]]
+    - [[Using the Command Line|Using-the-command-line]]
 - Concepts
   - [[Glossary|Concepts/Glossary]]
   - [[Lua Scripting|Concepts/LuaScripting]]
