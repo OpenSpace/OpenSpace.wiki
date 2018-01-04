@@ -33,6 +33,7 @@ The following examples work with the default solar system scene.
 `openspace.setPropertyValueSingle("MarsTrail.renderable.Enabled", false)`
 
 This command will disable the visibility of the Mars orbit trail. To re-enable it, use `true` as the 2nd argument.
+
 `openspace.setPropertyValue("*Trail.renderable.Enabled", false)`
 
 will disable all planet trails by matching any property with any characters before the `Trail` in its name.
