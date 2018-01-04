@@ -26,12 +26,12 @@ Navigation in OpenSpace is based on the central object of the Scene, which is ca
 ### Editing Internal Settings
 Press the `F1` brings up a menu of possible internal OpenSpace settings.  These will be documented on a separate page.  For now, two of the items you may be interested in are setting the `Origin` (the central object in the Scene) and the `Delta Time`, which controls how fast time passes in the simulation relative to real-world time.   The menu for the `Origin` is a scroll-down menu.   For `Delta Time` you can either slide the mouse across the field to change the value like a slider, or type a numerical value.
 
-When a submenu is open, you'll find the close button in the upper right corner.  It looks like a circle, but it will becin an "X" when the mouse pointer moves over it.  Click the "X" to close the submenu.
+When a submenu is open, you'll find the close button in the upper right corner.  It looks like a circle, but it will become an "X" when the mouse pointer moves over it.  Click the "X" to close the submenu.
 
 The main menu is closed by pressing `F1` again (there is no "X" in the upper right corner -- should there be?)
 
 ### Keyboard Commands
-To give keyboard commands to OpenSpace, press the `backtick` key (under the tilde at the upper left on a US keyboard). OpenSpace will respond to keyboard commands, the details of which depend on the scene that was loaded. After starting a scene, the `documentation/KeyboardMapping.html` file will contain a list of all keyboard bindings that are valid for the current scene.
+The first section of [this wiki](#Using-the-Command-Line) explains how to use the console for entering commands. After starting a scene, the `documentation/KeyboardMapping.html` file will contain a list of all keyboard bindings that are valid for the current scene.
 
 ## Configuration Files
 All main configuration starts with the file `openspace.cfg` in the main  OpenSpace folder.  This file is read first upon startup, and it references two other configuration files, identified by the `SGCTConfig` and `Scene` keys.
