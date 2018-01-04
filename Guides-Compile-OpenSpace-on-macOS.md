@@ -8,11 +8,10 @@ Quick summary:
    1. [CMake](#cmake) to build Xcode configuration file
    1. [Homebrew](#Homebrew) to install libraries and other tools
    1. [Xcode](#Xcode) is the compiler and IDE on Mac
-1. Install or build the [Libraries](#Build/Install Libraries)
-   1. [Qt5](#qt5)
+1. Install or build the Libraries
    1. [Boost](#boost)
-1. [Build OpenSpace](#Build OpenSpace)
-1. [Notes](#notes)
+1. [Build OpenSpace](#Build)
+
 
 ## Development Tools
 #### Git Client 
@@ -91,13 +90,13 @@ You only need to `git submodule init` once, but you should do the recursive upda
 ### Generate with CMake
 - Do the "generate" step in CMake.  This will create the Xcode project file, in the build subdirectory.  Using the GUI version simply press the "Generate" button.  For the curses CLI version press "g". 
   
-### Build and Run
+### Build
 - Open the Xcode OpenSpace project `build/OpenSpace.xcodeproj`.  Since you are already doing so much with the CLI you can do this with `open OpenSpace.xcodeproj`
 
 - Select the target/scheme `ALL_BUILD` (if it isn't already) and build it (pull down Product -> Build)
 - Verify build type (`Release` | `Debug`) by browsing to Product -> Scheme -> Edit Scheme -> Info tab -> Build Configuration.
 - Your source code and bin directory will be in the top-level OpenSpace directory (just above the build subdirectory)
-- Run `open -n Launcher.app` or `OpenSpace <args>` from `OpenSpace/bin/openspace/Release/`
+- Run `open -n OpenSpace.app <args>` from `OpenSpace/bin/openspace/Release/`
  
 
 ## Notes
@@ -124,8 +123,5 @@ You only need to `git submodule init` once, but you should do the recursive upda
 ### FreeImage
 You could also `brew` [DevIL](http://openil.sourceforge.net/) or install [SOIL](http://www.lonesock.net/soil.html), but [FreeImage](http://freeimage.sourceforge.net/) is most actively maintained
 
-### Qt5
-If you'd like to install Qt5 from source, note that it can take a very long time (~3 hours on a relatively new laptop) and take up a very large amount of storage (around 55GB!)
-   
 ### Curses
 Curses is the Unix "cursor functions" library, which can be used to create a sort of Graphical User Interface (GUI) in a terminal environment.  Thus the `ccmake` version of CMake acts like the full GUI App, but runs in a terminal window.
