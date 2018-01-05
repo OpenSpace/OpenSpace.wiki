@@ -31,7 +31,7 @@ When a submenu is open, you'll find the close button in the upper right corner. 
 The main menu is closed by pressing `F1` again (there is no "X" in the upper right corner -- should there be?)
 
 ### Keyboard Commands
-The first section of [this wiki](#Using-the-Command-Line) explains how to use the console for entering commands. After starting a scene, the `documentation/KeyboardMapping.html` file will contain a list of all keyboard bindings that are valid for the current scene.
+The first section of [[this wiki page|Using-the-command-line]] explains how to use the console for entering commands. After starting a scene, the `documentation/KeyboardMapping.html` file will contain a list of all keyboard bindings that are valid for the current scene.
 
 ## Configuration Files
 All main configuration starts with the file `openspace.cfg` in the main  OpenSpace folder.  This file is read first upon startup, and it references two other configuration files, identified by the `SGCTConfig` and `Scene` keys.
