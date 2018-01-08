@@ -26,6 +26,7 @@ The `getPropertyValue` method works in the opposite way that `setPropertyValueSi
 ```openspace.getPropertyValue("EarthTrail.renderable.Enabled")```
 will return a 1 or 0 (for true or false), but that value isn't visible at the console. In order to see the return value, enclose the command inside the `printInfo` command, like so:
 ```openspace.printInfo(openspace.getPropertyValue("EarthTrail.renderable.Enabled"))```
+
 At the bottom of the screen the 0 or 1 value will be visible in an Info message.
 
 ### Examples ###
