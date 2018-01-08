@@ -15,6 +15,7 @@ OpenSpace's console supports command expansion, or globbing, which refers to a s
 Each command for setting properties has 2 arguments:
 1. Identity of property or properties to be set
 2. Value that the property(s) will be assigned
+
 Three different methods exist mainly to distinguish how the property or properties are identified: 
 * `setPropertyValueSingle` is used only if a specific property is to be identified exactly by name
 * `setPropertyValue` can use the `*` wildcard represent any character(s) in the property name
