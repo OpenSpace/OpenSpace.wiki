@@ -34,6 +34,8 @@ Once you have installed homebrew you can use it to install other useful utilitie
     brew install qt5 && brew link qt5 --force
 ```
 
+Please make use that the correct GDAL version is installed, as OpenSpace uses some recent features.  We recommend a version that is newer than `2.2`.
+
 For MacPorts:
 ```
     port install glew boost freeimage gdal +curl
