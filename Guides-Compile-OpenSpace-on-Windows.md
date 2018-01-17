@@ -7,7 +7,6 @@ Quick summary:
    1. [CMake](#cmake)
    1. [Visual Studio](#visual-studio-2017)
 1. [Build/Install Libraries](#buildinstall-libraries)
-   1. [Qt5](#qt5)
    1. [Boost](#boost)
 1. [Build OpenSpace](#build-openspace)
 1. [Notes](#notes)
@@ -31,18 +30,7 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
 ##### Advice on directory structure
 Building OpenSpace will be easier if you follow a few guidelines about where you put the source code and where you build OpenSpace the the libraries it needs.
 - OpenSpace depends on several other software components, which are loaded as git submodules when you do a recursive clone.  These are all in the `ext/` subdirectory.   One of these is a library called Ghoul, and Ghoul has it's own submodules, in `ext/Ghoul/ext/`.
-- OpenSpace also depends on some libraries that are separate, like Qt and Boost.  These should be built in a "nearby" directory.  So one strategy that could make things easier is to create a common directory (we'll called it `develop` and then clone the various components in that directory.  Then OpenSpace would be in `develop/OpenSpace`, and Boost would be in `develop\Boost`.
-
-#### Qt5
-- Download and run the [Qt5 installer](https://info.qt.io/download-qt-for-application-development) for Open-Source. Make sure you select the appropriate MSVC components in the list.
-- Add Qt5 to your Path
-    - `Control Panel` -> `System and Security` -> `System` OR right click `This PC` ->  `Properties`
-    - Choose `Advanced system settings` -> `Environment Variables`
-    - Find `Path` and choose `Edit`
-    - Add Qt5 with `New` and set it to `C:\Qt\<version>\msvc2015_64\bin`  (here `version` is likely `5.8`)
-    - Apply your changes and reboot
-
-Problems may occur when starting an `exe` that depend on Qt if multiple versions of Qt exists on the system and an incorrect DLL is found.  If the OpenSpace Launcher gives error messages related to a Qt DLL, a workaround is to copy the correct Qt DLLs (`Qt5Core.dll`, `Qt5Cored.dll`, `Qt5Gui.dll`, `Qt5Guid.dll`, `Qt5Widgets.dll` and `Qt5Widgetsd.dll`) to the build directory, or to the directory where the `exe` is located.
+- OpenSpace also depends on some libraries that are separate, like Boost. These should be built in a "nearby" directory.  So one strategy that could make things easier is to create a common directory (we'll called it `develop` and then clone the various components in that directory.  Then OpenSpace would be in `develop/OpenSpace`, and Boost would be in `develop\Boost`.
 
 #### Build Boost
 You can download the newest Boost version [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.64.0/boost_1_64_0-msvc-14.1-64.exe/download), which will install all necessary Boost components.  For later ease of use, it is recommended to add `BOOST_PATH` to the list of environment variables (see above) and point it to the install directory (likely `C:\local\boost_1_64_0`)
@@ -71,10 +59,9 @@ Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command li
 - When in doubt File -> Delete Cache and start again.
 - To execute cmake from visual studio command line, cmake args must be passed with -D<cmake flag>:
 
-        set PATH=%PATH%;C:/Qt/<version>/msvc2015_64/bin/
         cd develop/OpenSpace 
         mkdir build & pushd build
-        cmake -DBOOST_ROOT=C:\Users\<user>\Documents\boost_1_63_0 -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 14 2015 Win64" ..
+        cmake -DBOOST_ROOT=C:\Users\<user>\Documents\boost_1_63_0 -DCMAKE_BUILD_TYPE=Release -G "Visual Studio 15 2017 Win64" ..
         popd
         cmake --build build --config Release
 
