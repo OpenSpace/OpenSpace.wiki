@@ -31,7 +31,6 @@ Once you have installed homebrew you can use it to install other useful utilitie
     brew install boost
     brew install freeimage
     brew tap osgeo/osgeo4mac && brew install gdal2
-    brew install qt5 && brew link qt5 --force
 ```
 
 Please make use that the correct GDAL version is installed, as OpenSpace uses some recent features.  We recommend a version that is newer than `2.2`.
@@ -40,14 +39,7 @@ For MacPorts:
 ```
     port install glew boost freeimage gdal +curl
 ```
-See below for more information about freeimage[<sup>3</sup>](#freeimage) and Qt5[<sup>4</sup>](#qt5).  
-Some brew installations miss those two links with newer Qt versions, 
-so if they don't exist, you should create them:
-```
-    ln -s /usr/local/opt/qt5/mkspecs /usr/local/mkspecs 
-    ln -s /usr/local/opt/qt5/plugins /usr/local/plugins 
-````
-Alternatively, you can go to the home pages for each of these open source software projects and download the source code and install the results.  Homebrew just makes it easier to get these libraries and tools installed so you can move forward to building OpenSpace. (Also, as of this writing you can't build freeimage from the source code they distribute, so you'll have to install it via homebrew.)
+See below for more information about freeimage[<sup>3</sup>](#freeimage).
 
 ## Xcode
 Xcode is the Interactive Development Environment (IDE) tool for Mac.  It's how you compile code on a Mac.  It's a free install from the Mac App Store.
@@ -60,14 +52,13 @@ Checkout OpenSpace/OpenSpace recursively using git.[<sup>1</sup>](#git)  You pro
   git clone --recursive  https://github.com/OpenSpace/OpenSpace.git
 ```
 
-If you forget to clone with `--recursive` you can recover with a set of git commands (once only) to initialize and update (clone, the first time) the appropriate submodules.  The commands (starting from the top level directory) are:
+If you forget to clone with `--recursive` you can recover with a set of git commands (once only) to initialize and update (clone, the first time) the appropriate submodules.  The command (starting from the top level directory) is:
 
 ```
-    git submodule init
-    git submodule update --recursive
+    git submodule update --init --recursive
 ``` 
 
-You only need to `git submodule init` once, but you should do the recursive update anytime you checkout a different branch from the repository.  (You also should do the `git submodule init` if/when the submodules on which OpenSpace relies change (eg. a new one is added).)
+You only need to `--init` once, but you should do the recursive update anytime you checkout a different branch from the repository.  (You also should do the `git submodule --init` if/when the submodules on which OpenSpace relies change (eg. a new one is added).)
 
 ### Configure with CMake
 - Change to the OpenSpace directory just created by cloning the git repo, and create a `build` directory. (Your Xcode project file will live there.)
@@ -81,13 +72,7 @@ You only need to `git submodule init` once, but you should do the recursive upda
  
 - If you built Boost from source then you need to tell CMake where it is.
 - Do the "configure" step in CMake.  For the GUI version simply press the "Configure" button.  For the curses CLI version press "c". 
-- Fix any other configuration errors.  You may have to tweak and adjust and re-run the configure step several times.  For example, it has been reported that if CMake cannot find the Qt5 libraries you might help it do so by setting the following:
-  <blockquote>
- `Qt5Core_DIR=/usr/local/opt/qt5/lib/cmake/Qt5Core` <br/>
- `Qt5Gui_DIR=/usr/local/opt/qt5/lib/cmake/Qt5Gui`        <br/>
- `Qt5Network_DIR=/usr/local/opt/qt5/lib/cmake/Qt5Network`     <br/>
- `Qt5Widgets_DIR=/usr/local/opt/qt5/lib/cmake/Qt5Widgets`     <br/>
-  </blockquote>
+- Fix any other configuration errors.  You may have to tweak and adjust and re-run the configure step several times.
 
 ### Generate with CMake
 - Do the "generate" step in CMake.  This will create the Xcode project file, in the build subdirectory.  Using the GUI version simply press the "Generate" button.  For the curses CLI version press "g". 
