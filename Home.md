@@ -40,7 +40,7 @@ Regarding any issues, you are very welcome on our official [Slack support channe
   - [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]]
   - Navigation with the Mouse
   - Using the Menu System
-  - Keyboard Commands
+  - [[Keyboard Commands / Keybindings|Keybindings]]
   - [[Using the Command Line|Using-the-Command-Line]]
   - Missions
     - New Horizons
