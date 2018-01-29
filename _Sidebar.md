@@ -26,6 +26,7 @@
 - Users
   - [[Getting Started Guide: Using OpenSpace|General/Getting Started Guide Using OpenSpace]]
     - [[Using the Command Line|Using-the-command-line]]
+    - [[Keybindings|Keybindings]]
 - Concepts
   - [[Glossary|Concepts/Glossary]]
   - [[Lua Scripting|Concepts/LuaScripting]]
