@@ -5,8 +5,18 @@
 
 ## Beta-1
   - Version: 0.11.1
-  - Date: 2018-02-06
+  - Date: ???
   - Finished: [1bd1b183012336a690ba433c79fd04818bc3dfcc](https://github.com/OpenSpace/OpenSpace/commit/1bd1b183012336a690ba433c79fd04818bc3dfcc)
+
+### Changelog
+ - Stability fixes with regard to caching
+ - Bugfixes and performance improvement for atmosphere rendering
+ - Updated H2 regions to a new dataset
+ - Changed default timeout to WMS servers from 5 minutes to 3 seconds, fixing a timeout wait on startup
+ - Added spherical grids to Digital Universe dataset
+ - Improve the texture quality by using Linear Mipmapping on default
+ - Automatically compute a reasonable aspect ratio for custom window sizes
+ - Fix issue with commandline arguments not being parsed
 
 
 ## Beta-1
