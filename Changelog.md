@@ -17,6 +17,7 @@
  - Improve the texture quality by using Linear Mipmapping on default
  - Automatically compute a reasonable aspect ratio for custom window sizes
  - Fix issue with commandline arguments not being parsed
+ - Fixed hanging torrent download issue
 
 
 ## Beta-1
