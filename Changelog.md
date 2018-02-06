@@ -3,6 +3,11 @@
   - Tentative version: 0.12.0
   - Tentative date:  ?
 
+## Beta-1
+  - Version: 0.11.1
+  - Date: 2018-02-06
+  - Finished: [1bd1b183012336a690ba433c79fd04818bc3dfcc](https://github.com/OpenSpace/OpenSpace/commit/1bd1b183012336a690ba433c79fd04818bc3dfcc)
+
 
 ## Beta-1
   - Version: 0.11.0
