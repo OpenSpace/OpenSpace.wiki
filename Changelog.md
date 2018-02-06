@@ -6,7 +6,7 @@
 ## Beta-1
   - Version: 0.11.1
   - Date: ???
-  - Finished: [1bd1b183012336a690ba433c79fd04818bc3dfcc](https://github.com/OpenSpace/OpenSpace/commit/1bd1b183012336a690ba433c79fd04818bc3dfcc)
+  - Finished: 
 
 ### Changelog
  - Stability fixes with regard to caching
