@@ -30,7 +30,7 @@ The source code for OpenSpace is distributed via [[GitHub|https://github.com/Ope
 ##### Advice on directory structure
 Building OpenSpace will be easier if you follow a few guidelines about where you put the source code and where you build OpenSpace the the libraries it needs.
 - OpenSpace depends on several other software components, which are loaded as git submodules when you do a recursive clone.  These are all in the `ext/` subdirectory.   One of these is a library called Ghoul, and Ghoul has it's own submodules, in `ext/Ghoul/ext/`.
-- OpenSpace also depends on some libraries that are separate, like Boost. These should be built in a "nearby" directory.  So one strategy that could make things easier is to create a common directory (we'll called it `develop` and then clone the various components in that directory.  Then OpenSpace would be in `develop/OpenSpace`, and Boost would be in `develop\Boost`.
+- OpenSpace also depends on some libraries that are separate, like Boost. These should be built in a "nearby" directory.  So one strategy that could make things easier is to create a common directory (we'll called it `develop` and then clone the various components in that directory).  Then in this example OpenSpace would be in `develop/OpenSpace`, and Boost would be in `develop\Boost`.
 
 #### Build Boost
 You can download the newest Boost version [here](https://sourceforge.net/projects/boost/files/boost-binaries/1.64.0/boost_1_64_0-msvc-14.1-64.exe/download), which will install all necessary Boost components.  For later ease of use, it is recommended to add `BOOST_PATH` to the list of environment variables (see above) and point it to the install directory (likely `C:\local\boost_1_64_0`)
