@@ -1,7 +1,7 @@
-OpenSpace is open source interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos.
-Documentation is available for [Developers](#developer), [Builders](#builders), and [Users](#users).
+OpenSpace is an open source interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos covering all possible scales.
+There is documentation is available for [Developers](#developer), [Builders](#builders), and [Users](#users) of OpenSpace down below, as well as instructional videos and examples on our [YouTube channel](https://www.youtube.com/c/OpenSpaceSoftware).
 
-Regarding any issues, you are very welcome on our official [Slack support channel](https://openspacesupport.slack.com) to which you can freely [sign-up](https://openspacesupport.slack.com/join/shared_invite/enQtMjUxNzUyMTQ1ODQxLTI4YjNmMTY3ZDI1N2Q1NWM1ZjQ1NTQyNzAxM2YyMGQ5Y2NmYWJiNjI1NjU4YTkyNTc5ZDE5NzdhNGM2YmUzYTk).
+Regarding any issues, whether it is building the application, creating new content, presenting with it, or suggesting changes, you are very welcome on our official [Slack support channel](https://openspacesupport.slack.com) to which you can freely [sign-up](https://openspacesupport.slack.com/join/shared_invite/enQtMjUxNzUyMTQ1ODQxLTI4YjNmMTY3ZDI1N2Q1NWM1ZjQ1NTQyNzAxM2YyMGQ5Y2NmYWJiNjI1NjU4YTkyNTc5ZDE5NzdhNGM2YmUzYTk).
 
 # Developers
 "Developers" are those working on the OpenSpace code to add new functionality, improve the interface, build and package binaries, and fix bugs.
