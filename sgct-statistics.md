@@ -1,9 +1,14 @@
 # SGCT Statistics Graph
 
-Red lines:  zero 0ms, 16.66ms, 33ms
-Grey lines: 1ms distance
+Red and grey lines indicate timing values:
+
+Red lines at 0ms (bottom), 16.66ms (middle), 33ms (top)
+
+Grey lines at 1ms distance
 
 ## Timings
-Frame time (yellow) : Full timing between two frames
-Draw Time (pink)    : Timing for only the draw calls
-Sync Time (cyan)    : Time to send data to clients
+| Name       | Color  | Description                      |
+|------------|--------|----------------------------------|
+| Frame time | yellow | Full timing between two frames   |
+| Draw time  | pink   | Timing for only the draw calls   |
+| Sync time  | cyan   | Time to send data to clients     |
