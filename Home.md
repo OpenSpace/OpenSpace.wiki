@@ -21,6 +21,7 @@ Regarding any issues, whether it is building the application, creating new conte
     - [[Import Data into WMS Server|WMS_server_import]]
     - [[Convert Data for WMS Server|WMS_data_conversion]]
   - [[Changelog|Changelog]]
+  - [[SGCT Statistics Graph|sgct/statistics]]
   - [[C++ Core Guidelines|https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md]]
   - [[Exception Handling|https://isocpp.org/wiki/faq/exceptions]]
 
