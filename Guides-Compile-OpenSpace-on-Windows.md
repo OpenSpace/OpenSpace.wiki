@@ -72,3 +72,7 @@ Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command li
 ##### Visual Studio
 
 - When switching between `Release` and `Debug` configuration in Visual Studio, there has been cases where some targets aren't getting rebuilt properly. Therefore, highlight `tinyxml2static` and `VRPN` in the solution, right click and select `Rebuild Selection` _after_ changing build configuration.
+
+
+#### FAQ
+If Windows is complaining that it cannot find the `VCOMP120.dll`, download https://www.microsoft.com/en-us/download/details.aspx?id=40784 the Visual Studio 2013 Redistributable.  On Windows 10, this is not installed on defaul anymore.
