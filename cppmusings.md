@@ -23,6 +23,7 @@ int byRef(const Container& b, int i) {
 ```
 
 GCC 6.3 with -O3
+
 ```assembly
 byValue(Container const&, int):
   push rbx
@@ -43,8 +44,6 @@ byRef(Container const&, int):
 ```
 
 Clang with -O3:
-```
-
 ```assembly
 byValue(Container const&, int):
   push rbx
