@@ -22,7 +22,7 @@ int byRef(const Container& b, int i) {
 }
 ```
 
-GCC 6.3 with -O3
+GCC 6.3 with -O3 and Clang with -O3:
 
 ```assembly
 byValue(Container const&, int):
@@ -42,28 +42,3 @@ byRef(Container const&, int):
   mov eax, DWORD PTR [rdi+rsi*4]
   ret
 ```
-
-Clang with -O3:
-```assembly
-byValue(Container const&, int):
-  push rbx
-  mov edx, 81920
-  movsx rbx, esi
-  mov rsi, rdi
-  sub rsp, 81920
-  mov rdi, rsp
-  call memcpy
-  mov eax, DWORD PTR [rsp+rbx*4]
-  add rsp, 81920
-  pop rbx
-  ret
-byRef(Container const&, int):
-  movsx rsi, esi
-  mov eax, DWORD PTR [rdi+rsi*4]
-  ret
-```
-
-
-https://godbolt.org/g/iTrsYU
-
-
