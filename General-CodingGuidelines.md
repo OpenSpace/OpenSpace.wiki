@@ -6,7 +6,7 @@ The main goal of these guidelines is to improve readability and thereby the unde
 ## 2. Class and method headers must include Doxygen comments ##
  > It is important to document the header so that other people do not need to dive into the code to understand the API.
 
-## 3. Enumerations should not be in upper case and should be strongly typed ##
+## 3. Enumerations must not be in upper case and should be strongly typed ##
 If there is no inherent mapping to integer types, the first value should be manually set to be equal to 0. If possible, prefer strongly typed enumerations for type safety. Setting the first value to 0 will force the values to be consecutive integers and therefore any switch statement will be very efficient. The strongly typed enumerations introduced in C++11 will prevent misuse in client code. If a strongly typed enumeration is not possible (due to mixing with outside code, each enumerated type should contain the enum name as a prefix. 
 ```cpp
 enum Color {
@@ -27,7 +27,7 @@ Methods should be named in such a way that, if applied to a properly named varia
 ```Vector::normalize(vector)`vs. `normalizedVector = vector.normalized()```
  > Following this standard, it becomes easy to spot bugs where a return value is omitted.
 
-## 5. Names representing namespaces must be all lowercase and must not be nested deeper than two levels ##
+## 5. Names representing namespaces must be all lowercase and should not be nested deeper than two levels ##
 A third level is admissible if the last level is an `internal` namespace that is an implementation detail.
  > Limiting the `namespace`s to two prevents awkwardly long prefixes in the code which would otherwise require `using` statements.
 
@@ -38,7 +38,7 @@ openDvdPlayer();    // NOT: openDVDPlayer();
 ```
  > Using all uppercase for the base name will give conflicts with the naming conventions given above. A variable of this type would have to be named dVD, hTML etc. which obviously is not very readable. Another problem is illustrated in the examples above; When the name is connected to another, the readability is seriously reduced; the word following the abbreviation does not stand out as it should.
 
-## 7. Private class variables must have underscore prefix ##
+## 7. Private class variables must have underscore prefix if part of a larger class ##
 ```cpp
 class SomeClass {
 private:
@@ -51,6 +51,7 @@ void setDepth(int depth) {
   _depth = depth;
 }
 ```
+ > An exception to this is simple `struct`s whose main purpose is to hold multiple values without much additional logic.
 
 ## 8. Variables with a large scope should have long names, variables with a small scope can have short names ##
  > Obviously this is just a rule of thumb. Scratch variables used for temporary storage or indices are best kept short. A programmer reading such variables should be able to assume that its value is not used outside of a few lines of code.
@@ -172,6 +173,8 @@ floatValue = static_cast<float>(intValue); // NOT: floatValue = intValue;
 
 ## 24. Implicit test for `0` should only be used for boolean variables and pointers ##
 ```cpp
+bool isTrue;
+if (isTrue) // NOT: if (isTrue == true)
 int nLines;
 if (nLines != 0) // NOT: if (nLines)
 double value;
@@ -181,7 +184,7 @@ if (ptr)        // OR: if (ptr != nullptr)
 ```
  > Using an explicit test, the statement gives an immediate clue of the type being tested. Testing pointers for `nullptr` is so common that it can be used.
 
-## 25. Complex conditional expressions must be avoided. Introduce constant temporary boolean variables instead ##
+## 25. Complex conditional expressions should be avoided. Introduce constant temporary boolean variables instead ##
 ```cpp
 bool isFinished = (elementNo < 0) || (elementNo > maxElement);
 bool isRepeatedEntry = elementNo == lastElement;
@@ -195,7 +198,7 @@ if ((elementNo < 0) || (elementNo > maxElement)||
 ```
  > By assigning boolean variables to expressions, the program gets automatic documentation. The construction will be easier to read, debug, and maintain. In optimized code, the intermediate variables will be removed either way, so they don't incur any performance drawbacks.
 
-## 26. Executable statements in conditionals must be avoided ##
+## 26. Executable statements in conditionals should be avoided ##
 ```cpp
 File* fileHandle = open(fileName, "w");
 if (!fileHandle) {
@@ -204,7 +207,7 @@ if (!fileHandle) {
 if (!(fileHandle = open(fileName, "w"))) {
 ... }
 ```
- > This is an extension of the "one statement per line" rule that makes things easier to debug. Storing values in local variables is not a performance drawback as they will get optimized away.
+ > This is an extension of the "one statement per line" rule that makes things easier to debug. Storing values in local variables is not a performance drawback as they will get optimized away. This rule also discourages assignments in `if` statements as allowed in newer C++:  `if (int i = value()) { ... }`
 
 ## 27. The use of magic values in the code should be avoided ##
 Numbers other than `0`, `1`, or `-1` should be declared as named constants instead. The same holds true for string constants, refactoring is made easier if they are defined as a constant.
@@ -215,3 +218,6 @@ Numbers other than `0`, `1`, or `-1` should be declared as named constants inste
 
 ## 29. Use `//` for all comments, including multi-line comments ##
 Using `//` comments ensure that it is always possible to comment out entire sections of a file using /\* \*/ for debugging purposes etc. Please note that his rule does not apply to the Doxygen comments in the header, as we use the variant that starts with `/**`
+
+## 30. Use the `auto` keyword sparingly ##
+The overuse of `auto` in the code can make the code much harder to understand. If the return type of a function is known, the `auto` keyword must not be used unless the type is very verbose. The only every-day location where `auto` would be necessary is generic lambdas or shorthand for iterator types.
