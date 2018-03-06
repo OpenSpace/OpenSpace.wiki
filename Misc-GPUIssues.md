@@ -11,6 +11,7 @@ On this page, we can track the GPUs on which see different issues or which work.
 | Nvidia       | Quadro P5000       |                | Windows 8.1      |
 | Nvidia       | Quadro M5000       | 362.56         | Windows 8.1      |
 | Nvidia       | Quadro K5000       | 331.82         | Windows 7        |
+| AMD          | Radeon Pro WX7100  | 22.19.161.2561 | Windows 10        |
 
 ## Faulty #
 | Manufacturer | Model       | Driver Version | Operating System | Issue |
