@@ -75,4 +75,4 @@ Checkout OpenSpace **recursively** using SourceTree, SmartGit, or the command li
 
 
 #### FAQ
-If Windows is complaining that it cannot find the `VCOMP120.dll`, download https://www.microsoft.com/en-us/download/details.aspx?id=40784 the Visual Studio 2013 Redistributable.  On Windows 10, this is not installed on defaul anymore.
+If Windows is complaining that it cannot find the `VCOMP120.dll`, download https://www.microsoft.com/en-us/download/details.aspx?id=40784 the Visual Studio 2013 Redistributable.  On Windows 10, this is not installed by default anymore.
