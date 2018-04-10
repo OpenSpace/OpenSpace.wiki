@@ -28,10 +28,11 @@ On some systems, the apache module path might be `/etc/httpd/modules` or `/usr/l
 4. Type `make` to build the module, and `make install` to install the resulting library file (for example, mod_mrf.so on linux) to the apache modules location. Prefacing this with `sudo` may be required.
 
 5. Add the module to Apache's module loader config file by editing the file `/etc/apache2/loadmodule.conf` and adding the following line at the end:
-`LoadModule mod_mrf_module      /usr/lib64/apache2-prefork/mod_mrf.so`
+`LoadModule mrf_module      /usr/lib64/apache2-prefork/mod_mrf.so`
 Note the `-prefork` in the path, and make sure that this path matches the apache2 install path on the system. In other words, add `-prefork` to the end of the **MOD_PATH** from your Makefile, and then verify that the resulting path exists on the filesystem. This is a directory created by Apache at runtime, so it may be necessary to restart on a system where Apache was newly installed. At startup, Apache takes the modules from the **MOD_PATH** location and copies them to the prefork directory.
+Note: On Ubuntu 16.04, no `-prefork` is created and the `so` file is placed in the same directory as specified
 
-6. Add the mrf module to the list of **APACHE_MODULES** in the file `/etc/sysconfig/apache2`. This is a space-delimited list of modules. Note that the module names do not have the **mod_** prefix or the **.so** suffix, so just add **mrf** to the end of this line.
+6. Add the mrf module to the list of **APACHE_MODULES** in the file `/etc/sysconfig/apache2`. This is a space-delimited list of modules. Note that the module names do not have the **mod_** prefix or the **.so** suffix, so just add **mrf** to the end of this line. (Note: This does not seem to exist on Ubuntu 16.04)
 
 7. Restart Apache using the command:
 `sudo service apache2 restart`
