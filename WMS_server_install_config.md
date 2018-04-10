@@ -9,7 +9,7 @@ Install the following software via the Operating System's package installer.
 1. Apache web server (version 2.4.23 or higher is required).
 2. GDAL (version 2.1.3 or higher is recommended).
 
-Install the four MRF modules (**mrf**, **receivef**, **sfim**, **reproject**), which run as modules in the Apache web server. For each module, it is necessary to download the source code, compile the module, and configure Apache to run the module. The steps are similar for all modules, so instructions are given first for the **mod_mrf** module, and then any differing or specific information is provided for the others in subsequent sections.
+Install the four MRF modules (**mrf**, **receivef**, **sfim**, **reproject**), which run as modules in the Apache web server. For each module, it is necessary to download the source code, compile the module, and configure Apache to run the module. The steps are similar for all modules, so instructions are given first for the **mod_mrf** module, and then any differing or specific information is provided for the others in subsequent sections. **Note**: The mrf module depends on the `mod_receive` module, which has to be installed **first**.
 
 ## Add the _mod_mrf_ module ##
 1. Clone the source code repository using the following command:
