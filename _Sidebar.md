@@ -37,6 +37,7 @@
 - Modules
   - [[Globe Browsing|Concepts/Modules/GlobeBrowsing]]
   - [[Satellites|Concepts/Modules/Satellites]]
+  - [[Touch Interface|Concepts/Modules/Touch]]
 - [[Launcher|Concepts/Launcher]]
 - [[OpenSpace with OpenVR support|Concepts/OpenSpace-with-OpenVR-support]]
 - [[GPU Issues|Misc/GPUIssues]]
