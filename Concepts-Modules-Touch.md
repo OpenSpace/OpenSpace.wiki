@@ -57,16 +57,16 @@ With each `PreSync` call, the following calls to `TouchInteraction` are made:
 * `resetAfterInput` (if all touch events have been handled, touch properties are reset for the next gesture)
 * `step` (handles gesture and camera behavior based on the time step elapsed since the previous frame)
 
-The `updateStateFromInput` function determines the X,Y position of each touch, and determines if a tap or double-tap have occurred.
+The `updateStateFromInput` function determines the X,Y position of each touch, and determines if a tap or double-tap has occurred.
 
-`interpretInteraction` is called to determine what gesture the touch event(s) represent. The output of this function can be: *PICK* (tap), *ROT*ate, *ZOOM_OUT*, *ROLL*, or *PINCH* (zoom in/out gesture).
+`interpretInteraction` is called to determine what gesture the touch event(s) represents. The output of this function can be: *PICK* (tap), *ROT*ate, *ZOOM_OUT*, *ROLL*, or *PINCH* (zoom in/out gesture).
 
-Next, `computeVelocities` is called with the list of touch events. Based on the gesture type from above and the gesture speed, a camera velocity is calculated (but not yet applied to the camera). A velocity decay rate is also calculated here for the purpose of determining a smooth decay to zero after the touch gesture is over. This decay time is a property that can be changed if desired.
+Next, `computeVelocities` is called with the list of touch events. Based on the gesture type & speed from above, a camera velocity is calculated (but not yet applied to the camera). A velocity decay rate is also calculated here for the purpose of determining a smooth decay to zero after the touch gesture is over. This decay time is a property that can be changed.
 
 In the `step` function, the time elapsed since the previous rendering frame is used to update the camera position based on the velocities updated in `computeVelocities`. The components of movement in the roll, pan, orbit, and zoom directions are computed individually. At the end of the function, the camera position is updated with the sum of all velocities.
 
 For gestures in Direct Touch mode, the `directControl` function is used to determine the planet movement in order to match the gestures (to achieve the effect of the planet surface movement directly matching the finger movement).
 
-For double-tap events, the `findSelectedMode` function is used to cast a ray out from the location of the tap to see if it intersects with any objects in an approved list (e.g. planets, moons, Sun, etc.). If a match is found, then the focus node is set to the matching SceneGraphNode object.
+For double-tap events, the `findSelectedMode` function is used to cast a ray out from the location of the tap to see if it intersects with any objects in an approved list (e.g. planets, moons, Sun). If a match is found, then the focus node is set to the matching SceneGraphNode object.
 
 Finally, the `decelerate` function is called to apply the velocity decay coefficients to the orbit, roll, pan, and zoom velocities.
