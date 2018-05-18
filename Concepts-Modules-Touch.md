@@ -37,4 +37,36 @@ Double-tap does not work in direct-touch mode. Zooming-out away from the planet 
 It is necessary to press F3 on the keyboard to bring up the on-screen menu (as well as hiding). There is also an additional menu component that toggles with F2. Once visible, the touch interface can be used to manipulate the menu controls.
 
 ## BASIC DESCRIPTION OF SOURCE CODE
+Upon initialization, the touch module registers its callback functions with the OpenSpaceEngine component:
+* `InitializeGL` - initialization for on-screen markers that display with each touch
+* `DeinitializeGL` - de-initialization of the on-screen markers
+* `PreSync` - called at every frame by the openspaceengine component. This callback (in touchmodule.cpp) will process any new touch events received from the TUIO server.
+* `Render` - called along with other OpenSpace render components to render the on-screen touch markers
 
+The instance of the `TouchModule` class contains instances of these classes:
+### `TuioEar`
+This is a listener on port 3333 for UDP packets from the TUIO Server, which runs as a separate process. The `getInput` method of this class is called to get any new touch events/coordinates that may have been received since the previous frame.
+### `TouchMarker`
+This class renders a visible marker (currently a transparent red circle) with each finger touch. The properties (color, size, transparency) can be modified.
+### `TouchInteraction`
+This class interprets the touch events as gestures and determines the resulting interaction in OpenSpace.
+With each `PreSync` call, the following calls to `TouchInteraction` are made:
+* `setCamera` (just set pointer to OpenSpaceEngine's navigation handler camera)
+* `setFocusNode` (just set pointer to OpenSpaceEngine's navigation handler focus node)
+* `updateStateFromInput` (if new touch events have occurred)
+* `resetAfterInput` (if all touch events have been handled, touch properties are reset for the next gesture)
+* `step` (handles gesture and camera behavior based on the time step elapsed since the previous frame)
+
+The `updateStateFromInput` function determines the X,Y position of each touch, and determines if a tap or double-tap have occurred.
+
+`interpretInteraction` is called to determine what gesture the touch event(s) represent. The output of this function can be: *PICK* (tap), *ROT*ate, *ZOOM_OUT*, *ROLL*, or *PINCH* (zoom in/out gesture).
+
+Next, `computeVelocities` is called with the list of touch events. Based on the gesture type from above and the gesture speed, a camera velocity is calculated (but not yet applied to the camera). A velocity decay rate is also calculated here for the purpose of determining a smooth decay to zero after the touch gesture is over. This decay time is a property that can be changed if desired.
+
+In the `step` function, the time elapsed since the previous rendering frame is used to update the camera position based on the velocities updated in `computeVelocities`. The components of movement in the roll, pan, orbit, and zoom directions are computed individually. At the end of the function, the camera position is updated with the sum of all velocities.
+
+For gestures in Direct Touch mode, the `directControl` function is used to determine the planet movement in order to match the gestures (to achieve the effect of the planet surface movement directly matching the finger movement).
+
+For double-tap events, the `findSelectedMode` function is used to cast a ray out from the location of the tap to see if it intersects with any objects in an approved list (e.g. planets, moons, Sun, etc.). If a match is found, then the focus node is set to the matching SceneGraphNode object.
+
+Finally, the `decelerate` function is called to apply the velocity decay coefficients to the orbit, roll, pan, and zoom velocities.
