@@ -32,13 +32,13 @@ This step creates a raster image using either PNG or JPEG compression, and a .mr
 ```
 gdal_translate -of MRF -co COMPRESS=PNG -co BLOCKSIZE=512 -r bilinear dataset.vrt dataset.mrf
 ```
-Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies the blocksize in pixels, where values of 256 or 512 are common (should be a power of 2). The flag **-r** specifies resampling algorithm to be used. The input .vrt file from the previous step is provided, followed by the output filename.
+Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies the blocksize in pixels, where values of 256, 360, or 512 are common (should be a power of 2). Sometimes the dimensions of the original image have a common multiple that can be used for the blocksize value. The flag **-r** specifies resampling algorithm to be used. The input .vrt file from the previous step is provided, followed by the output filename.
 If JPEG compression is desired, this can be specified instead by **-co COMPRESS=JPG -co QUALITY=xx**, where the quality can be an integer from 1 to 100 to specify jpeg compression quality.
 
 ### 2.3 _gdaladdo_ step ##
 This step creates overviews/tiles at a series of lower-resolution levels from the MRF data set base image. Provided as arguments are subsampling factors that increase by the power of 2, which will be used to divide the base image for each overview/tile level. This count increases up to the point where any further sub-sampling would produce an image smaller than the block size (e.g. tile size) specified in the **gdal\_translate** step. [[This page|http://www.gdal.org/gdaladdo.html]] provides a usage description for the **gdal\_translate** software tool.
 
-For example, if the total raster size is 131072, and block size is 256, then 512 is the largest subsampling factor since 131072 / 512 = 256, and thus 9 overviews are possible in this example, which would then use the following command:
+For example, if the total (or just horizontal?) raster size is 131072, and block size is 256, then 512 is the largest sub-sampling factor since 131072 / 512 = 256, and thus 9 overviews are possible in this example, which would then use the following command:
 ```
 gdaladdo -r avg dataset.mrf 2 4 8 16 32 64 128 256 512
 ```
