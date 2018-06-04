@@ -32,7 +32,7 @@ This step creates a raster image using either PNG or JPEG compression, and a .mr
 ```
 gdal_translate -of MRF -co COMPRESS=PNG -co BLOCKSIZE=512 -r bilinear dataset.vrt dataset.mrf
 ```
-Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies the blocksize in pixels, where values of 256, 360, or 512 are common (should be a power of 2). Sometimes the dimensions of the original image have a common multiple that can be used for the blocksize value. The flag **-r** specifies resampling algorithm to be used. The input .vrt file from the previous step is provided, followed by the output filename.
+Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies the blocksize in pixels, where values of 256, 360, or 512 are common. Sometimes the dimensions of the original image have a common multiple that can be used for the blocksize value. The flag **-r** specifies resampling algorithm to be used. The input .vrt file from the previous step is provided, followed by the output filename.
 If JPEG compression is desired, this can be specified instead by **-co COMPRESS=JPG -co QUALITY=xx**, where the quality can be an integer from 1 to 100 to specify jpeg compression quality.
 
 ### 2.3 _gdaladdo_ step ##
