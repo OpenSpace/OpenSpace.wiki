@@ -36,13 +36,18 @@ Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies 
 If JPEG compression is desired, this can be specified instead by **-co COMPRESS=JPG -co QUALITY=xx**, where the quality can be an integer from 1 to 100 to specify jpeg compression quality.
 
 ### 2.3 _gdaladdo_ step ##
-This step creates overviews/tiles at a series of lower-resolution levels from the MRF data set base image. Provided as arguments are subsampling factors that increase by the power of 2, which will be used to divide the base image for each overview/tile level. This count increases up to the point where any further sub-sampling would produce an image smaller than the block size (e.g. tile size) specified in the **gdal\_translate** step. [[This page|http://www.gdal.org/gdaladdo.html]] provides a usage description for the **gdal\_translate** software tool.
-
-For example, if the total (or just horizontal?) raster size is 131072, and block size is 256, then 512 is the largest sub-sampling factor since 131072 / 512 = 256, and thus 9 overviews are possible in this example, which would then use the following command:
+This step creates overviews/tiles at a series of lower-resolution levels from the MRF data set base image. Provided as arguments are subsampling factors that increase by the power of 2, which will be used to divide the base image for each overview/tile level. This count increases up to the point where any further sub-sampling would produce an image with a horizontal resolution less than or equal to the block size (e.g. tile size) specified in the **gdal\_translate** step. [[This page|http://www.gdal.org/gdaladdo.html]] provides a usage description for the **gdal\_translate** software tool.
+Put another way, the number of overviews must satisfy:
+```(Horizontal_resolution / 2^n ) > block size (pixels)```
+where n is the tile level (number of overviews). For example, a common map configuration used is a source map with a 92160 x 46080 resolution and a block size of 360. Choosing n=8 overviews, the equation would be:
+92160 / 256 = 360, which is equal to the block size. Even though this divides evenly, it will result in a distorted map when projected on the planet.
+So for this particular map configuration, the following command would be used to generate 7 overviews:
 ```
-gdaladdo -r avg dataset.mrf 2 4 8 16 32 64 128 256 512
+gdaladdo -r avg dataset.mrf 2 4 8 16 32 64 128
 ```
-Here, **-r avg** specifies a sub-sampling algorithm to average the colors, and the 9 integers specify the subsampling factors for the 9 overview/tile levels.
+Here, **-r avg** specifies a sub-sampling algorithm to average the colors, and the 7 integers specify the subsampling factors for the 7 overview/tile levels.
+Another way to compute the number of overviews:
+```INT(LOG2(Horizontal_resolution/block_size) - 0.0001)```
 
 ## 3.0 How to Convert Raw Raster Data to Geospatially-Located GeoTIFF Format ##
 This section covers the case where a raw raster data file (e.g. image) does not contain any geo-spatial information (e.g. no coordinate system, no location).
