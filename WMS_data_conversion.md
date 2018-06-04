@@ -48,6 +48,7 @@ gdaladdo -r avg dataset.mrf 2 4 8 16 32 64 128
 Here, **-r avg** specifies a sub-sampling algorithm to average the colors, and the 7 integers specify the subsampling factors for the 7 overview/tile levels.
 Another way to compute the number of overviews:
 ```INT(LOG2(Horizontal_resolution/block_size) - 0.0001)```
+The rule for how many overviews are allowed does not seem to have been made clear. However, all maps currently used by OpenSpace follow the above rule. It should be noted that all of these maps have an aspect ratio of 2.0. An image with a different ratio (especially if larger) might violate the rule.
 
 ## 3.0 How to Convert Raw Raster Data to Geospatially-Located GeoTIFF Format ##
 This section covers the case where a raw raster data file (e.g. image) does not contain any geo-spatial information (e.g. no coordinate system, no location).
