@@ -21,11 +21,17 @@ If the "**Coordinate System is:**" entry is blank, then skip the rest of this se
 
 ### 2.1 _gdalbuildvrt_ step ##
 This step builds a .vrt (ViRTual dataset) file from the GeoTIFF file. [[This page|http://www.gdal.org/gdalbuildvrt.html]] provides a usage description for the **gdalbuildvrt** software tool.
-Here is a typical usage example:
+Here is a simple usage example:
+```
+gdalbuildvrt dataset.vrt dataset.tif
+```
+where **dataset.tif** is the GeoTIFF input file, and **dataset.vrt** is the output file.
+
+Here is an example of specifying the geo-referenced extents of the map:
 ```
 gdalbuildvrt dataset.vrt -te -180 -90 180 90 dataset.tif
 ```
-where **dataset.tif** is the GeoTIFF input file, and **dataset.vrt** is the output file. The **-te** flag is used to specify the xmin, ymin, xmax, and ymax geo-referenced extents. Here, **x** is the longitude angle and **y** the latitude angle in degrees. A ±180° and ±90° range, respectively, covers the entire globe.
+The **-te** flag is used to specify the xmin, ymin, xmax, and ymax extents. Here, **x** is the longitude angle and **y** the latitude angle in degrees. The ±180° and ±90° range, respectively, in this example covers the entire globe. It is probably best to leave the **-te** options out, unless specifying the map extents is necessary.
 
 ### 2.2 _gdal\_translate_ step ##
 This step creates a raster image using either PNG or JPEG compression, and a .mrf file for the data set. [[This page|http://www.gdal.org/gdal_translate.html]] provides a usage description for the **gdal\_translate** software tool. This is the usage for PNG:
