@@ -23,13 +23,13 @@ If the "**Coordinate System is:**" entry is blank, then skip the rest of this se
 This step builds a .vrt (ViRTual dataset) file from the GeoTIFF file. [[This page|http://www.gdal.org/gdalbuildvrt.html]] provides a usage description for the **gdalbuildvrt** software tool.
 Here is a simple usage example:
 ```
-gdalbuildvrt dataset.vrt dataset.tif
+gdalbuildvrt -overwrite dataset.vrt dataset.tif
 ```
 where **dataset.tif** is the GeoTIFF input file, and **dataset.vrt** is the output file.
 
 Here is an example of specifying the geo-referenced extents of the map:
 ```
-gdalbuildvrt dataset.vrt -te -180 -90 180 90 dataset.tif
+gdalbuildvrt -overwrite dataset.vrt -te -180 -90 180 90 dataset.tif
 ```
 The **-te** flag is used to specify the xmin, ymin, xmax, and ymax extents. Here, **x** is the longitude angle and **y** the latitude angle in degrees. The ±180° and ±90° range, respectively, in this example covers the entire globe. It is probably best to leave the **-te** options out, unless specifying the map extents is necessary.
 
@@ -39,7 +39,10 @@ This step creates a raster image using either PNG or JPEG compression, and a .mr
 gdal_translate -of MRF -co COMPRESS=PNG -co BLOCKSIZE=512 -r bilinear dataset.vrt dataset.mrf
 ```
 Here, the **-of** specifies MRF output format, and **-co BLOCKSIZE=** specifies the blocksize in pixels, where values of 256, 360, or 512 are common. Sometimes the dimensions of the original image have a common multiple that can be used for the blocksize value. The flag **-r** specifies resampling algorithm to be used. The input .vrt file from the previous step is provided, followed by the output filename.
+
 If JPEG compression is desired, this can be specified instead by **-co COMPRESS=JPG -co QUALITY=xx**, where the quality can be an integer from 1 to 100 to specify jpeg compression quality.
+
+Another option that is used in some conversions is **-co OPTIONS="V1:1"**. The documentation is not very clear on the function of this option, however.
 
 ### 2.3 _gdaladdo_ step ##
 This step creates overviews/tiles at a series of lower-resolution levels from the MRF data set base image. Provided as arguments are subsampling factors that increase by the power of 2, which will be used to divide the base image for each overview/tile level. This count increases up to the point where any further sub-sampling would produce an image with a horizontal resolution less than or equal to the block size (e.g. tile size) specified in the **gdal\_translate** step. [[This page|http://www.gdal.org/gdaladdo.html]] provides a usage description for the **gdal\_translate** software tool.
@@ -85,7 +88,7 @@ where:
 * `${fullY}` is the full vertical resolution of the source image
 After this, the *gdalbuildvrt* the steps in section 2.1 should be replaced with the following commands:
 ```
-gdalbuildvrt -q whole.vrt west.vrt east.vrt
+gdalbuildvrt -q -overwrite whole.vrt west.vrt east.vrt
 ```
 If this swap operation is not performed, then the steps in section 2.1 should be used.
 
