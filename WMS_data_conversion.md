@@ -92,5 +92,17 @@ gdalbuildvrt -q -overwrite whole.vrt west.vrt east.vrt
 ```
 If this swap operation is not performed, then the steps in section 2.1 should be used.
 
-## 4.0 Additional Information / Examples ##
+## 4.0 Handling Binary Source Files Masquerading as Image Files ##
+Maps for the planet Mercury were created for OpenSpace using maps from the Messenger mission at the USGS site. Although the files appeared to be image files (due to their .tif extensions), they required special treatment in order to be converted. This special case is covered here in case this format type is encountered in future maps.
+
+The source files had a 32-bit float data type. It is necessary to add `-ot Byte` to the `gdal_translate` step in order to get an 8-bit integer type expected for an image channel. In addition to specifying byte output, a lookup table entry is needed in the .vrt file to map the range of floating-point values to the 8-bit range. After the .vrt file is generated, `<LUT>` entries should be added to it manually using a text editor. Each color channel (or just one for grayscale) has a `<VRTRasterBand>` tag, and inside this there is a `<ComplexSource>` tag. A new `<LUT>` entry is added as a sub-entry to this. For example:
+```
+<LUT>0.2:0, 2.5:255</LUT>
+```
+maps the 0.2 to 2.5 floating-point range to the full 8-bit integer range.
+Using the `gdalinfo -hist` is a good way to see the distribution of floating-point values in the file. In the case of the Mercury maps, however, the value chosen to represent "no data" pixels was a very large value. In bands with such pixels, unfortunately, the histogram was useless by these large values and the range had to be determined by trial-and-error.
+
+The files contained multiple bands, as shown in their `gdalinfo` output. Some had as many as 17 separate bands, and it was unclear which ones were color channels. Fortunately, treating the first 3 bands as RGB channels worked. The command  `gdalbuildvrt -b 1 -b 2 -b 3 input.vrt source_image.tif` was used to import only the first 3 bands in the order listed. Together with adding `-co PHOTOMETRIC=RGB` to the `gdal_translate` command, a successful color conversion was achieved. For a grayscale map, the `PHOTOMETRIC` options is not used, and the `-b` option specifies which band is used as the input (used only if the input file has more than one band).
+
+## 5.0 Additional Information / Examples ##
 [[This google doc|https://docs.google.com/document/d/1In1OlcfIvDw5fZFDxmyR8OgQoc4ckmOLLQolTSFaZH8/edit?ts=590b97cd#heading=h.lys59mv78h3m]] has more conversion examples in its Appendix.
