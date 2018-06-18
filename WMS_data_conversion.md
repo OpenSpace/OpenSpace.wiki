@@ -59,6 +59,8 @@ The rule for how many overviews are allowed does not seem to have been made clea
 
 ## 3.0 How to Convert Raw Raster Data to Geospatially-Located GeoTIFF Format ##
 This section covers the case where a raw raster data file (e.g. image) does not contain any geo-spatial information (e.g. no coordinate system, no location).
+
+### 3.1 Simple Example of a Complete Mapping of Source Image to Sphere ##
 The **gdal\_translate** software tool is used to convert the source raster file. Here is a usage example:
 ```
 gdal_translate -of GTiff -a_ullr -180 90 180 -90 -a_srs <SRS_Coordinates> main_COL_v007.png main_COL_v007.tif
@@ -70,7 +72,22 @@ First, note that the text <SRS_Coordinates> is a substitute for the following st
 which can be given directly in the **gdal\_translate** command, or can be put into a text file in which case the **-a\_srs** argument is that filename.
 The **-of** specifies the GeoTIFF output format using the **GTiff** tag, and **-a\_ullr** lists the longitude & latitude of the upper-left corner and lower-right corner of the raster mapping on the globe in degrees. The final arguments are the input raster file and output GeoTIFF file.
 
-After creating the GeoTIFF file, proceed to section 2.1 to convert it to MRF format.
+### 3.2 Example of Swapping East & West Hemispheres ##
+It is apparently a common situation for a map to be shifted to the east by 180°, making it necessary to swap the east/west hemispheres of the map (left/right halves of the image). The following console commands can be used to create a .vrt file that performs this swap operation:
+```
+gdal_translate -of VRT -srcwin ${halfX} 0 ${halfX} ${fullY} -a_ullr -180 90 0 -90 -a_srs "${PRJ}" ${SRC} west.vrt 
+gdal_translate -of VRT -srcwin 0 0 ${halfX} ${fullY} -a_ullr 0 90 180 -90 -a_srs "${PRJ}" ${SRC} east.vrt 
+```
+where:
+* `${SRC}` is the source image file
+* `${PRJ}` is the string that defines the map projection
+* `${halfX}` is half the horizontal resolution of the source image
+* `${fullY}` is the full vertical resolution of the source image
+After this, the *gdalbuildvrt* the steps in section 2.1 should be replaced with the following commands:
+```
+gdalbuildvrt -q whole.vrt west.vrt east.vrt
+```
+If this swap operation is not performed, then the steps in section 2.1 should be used.
 
 ## 4.0 Additional Information / Examples ##
 [[This google doc|https://docs.google.com/document/d/1In1OlcfIvDw5fZFDxmyR8OgQoc4ckmOLLQolTSFaZH8/edit?ts=590b97cd#heading=h.lys59mv78h3m]] has more conversion examples in its Appendix.
