@@ -8,9 +8,7 @@ This is the OpenSpace Glossary, a catalogue of terms used in the OpenSpace softw
   2. The high-level model-agnostic object for opening and interpolating CCMC-provided simulation results. 
 
 - **Module**:  
-  Right now "module' can mean two different things in OpenSpace (we are debating name changes to make this clearer). 
-  1. a "scene module" is a part of a scene
-  1. a "software module" is a component of executable code that can be loaded on demand while the program is running. 
+A module is a part of the software responsible for a particular feature, such as `globebrowsing`, `volume`. Using cmake, it is possible to turn on/off individual modules. Modules may depend on each other. 
 
 - **Scale Graph**:
 
