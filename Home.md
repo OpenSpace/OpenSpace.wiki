@@ -64,3 +64,10 @@ Regarding any issues, whether it is building the application, creating new conte
   - [[Launcher|Concepts/Launcher]]
   - [[OpenSpace with OpenVR support|Concepts/OpenSpace-with-OpenVR-support]]
   - [[GPU Issues|Misc/GPUIssues]]
+
+# Thesis projects
+- 2018 
+  - LiU 
+    - [[How to render stars from Gaia DR2 in OpenSpace | Render/Gaia/stars]]
+    - [[How to create new subsets from Gaia DR2 and how to render them (or your own star data) in OpenSpace | Create/new/subsets/or/render/own/data]]
+ 
