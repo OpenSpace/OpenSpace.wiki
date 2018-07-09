@@ -1,3 +1,5 @@
+**OBS**: The official OpenSpace wiki has moved to [http://wiki.openspaceproject.com](http://wiki.openspaceproject.com)
+
 OpenSpace is an open source interactive data visualization software designed to visualize the entire known universe and portray our ongoing efforts to investigate the cosmos covering all possible scales.
 There is documentation is available for [Developers](#developer), [Builders](#builders), and [Users](#users) of OpenSpace down below, as well as instructional videos and examples on our [YouTube channel](https://www.youtube.com/c/OpenSpaceSoftware).
 
