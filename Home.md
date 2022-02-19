@@ -1,1 +1,1 @@
-**OBS**: The official OpenSpace wiki has moved to [http://wiki.openspaceproject.com](http://wiki.openspaceproject.com)
+
