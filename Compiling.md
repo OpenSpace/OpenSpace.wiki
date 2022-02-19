@@ -44,16 +44,16 @@ Roughly speaking, the following steps are taken on any platform:
 
 Follow one of the linked instruction pages for your specific platform:
   - [Windows](https://github.com/OpenSpace/OpenSpace/wiki/Compiling-Windows)
-  - [macOS](compiling-macos)
-  - [Ubuntu](compiling-ubuntu)
-  - [FreeBSD](compiling-freebsd)
-  - [Fedora](compiling-fedora)
+  - [macOS](https://github.com/OpenSpace/OpenSpace/wiki/Compiling-MacOS)
+  - [Ubuntu](https://github.com/OpenSpace/OpenSpace/wiki/Compiling-Ubuntu)
+  - [FreeBSD](https://github.com/OpenSpace/OpenSpace/wiki/Compiling-FreeBSD)
+  - [Fedora](https://github.com/OpenSpace/OpenSpace/wiki/Compiling-Fedora)
 
 # 4. After compiling
 - See the [Getting Started Guide: Using OpenSpace](http://wiki.openspaceproject.com/docs/users/getting-started/general) page for how to get started with running and using OpenSpace.
-- The [Coding Style](coding-style) describe the general coding guidelines that are applicable to the Ghoul, SGCT, and OpenSpace repository
-- See the [OpenSpace Layout](folder-layout) page for more information about the structure of OpenSpace directories
-- See the [Deploy to a Windows Machine](deploying/windows) page for additional information about what goes where on Windows (and how to copy from one machine to another).
+- The [Coding Style](https://github.com/OpenSpace/OpenSpace/wiki/Coding-Style) describe the general coding guidelines that are applicable to the Ghoul, SGCT, and OpenSpace repository
+- See the [OpenSpace Layout](https://github.com/OpenSpace/OpenSpace/wiki/Folder-Layout) page for more information about the structure of OpenSpace directories
+- See the [Deploy to a Windows Machine](https://github.com/OpenSpace/OpenSpace/wiki/Deploying-Windows) page for additional information about what goes where on Windows (and how to copy from one machine to another).
 - The source code is written in C++17 with the feature set supported by Visual Studio 2019.7.  The available features are detailed [here](https://docs.microsoft.com/en-us/cpp/visual-cpp-language-conformance)
 - Developers, before committing to the repository, read the post about [Structuring commit messages](http://tbaggery.com/2008/04/19/a-note-about-git-commit-messages.html).  In general you can push to the feature branch you have been working on, but do not push directly to the `master` branch.  Instead, send a Pull Request.
 - Some useful information about C++ can be found in the form of [C++ Core Guidelines](https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md) and [Exception Handling](https://isocpp.org/wiki/faq/exceptions)
