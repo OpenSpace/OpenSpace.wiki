@@ -14,7 +14,7 @@ Please read this page first, since it contains details that apply to all platfor
 To compile OpenSpace on any platform you will need a Git client, CMake, and a C++ compiler that supports at least C++17.
 
 ## Git Client
-see [Git](compiling/git) for information about a Git client
+see [Git](https://github.com/OpenSpace/OpenSpace/wiki/Git) for information about a Git client
 
 ## CMake
 [CMake](http://www.cmake.org) is a multi-platform project-generation tool.  OpenSpace uses CMake so that we can more easily configure and compile OpenSpace on various platforms.  We require CMake version 3.12 or above.  If you favor the commandline you can use the `cmake` command, but you might also like to know that you can use `ccmake`, which is CMake with an interactive curses interface.
@@ -43,11 +43,11 @@ Roughly speaking, the following steps are taken on any platform:
 1. Compile
 
 Follow one of the linked instruction pages for your specific platform:
-  - [Windows](compiling/windows)
-  - [macOS](compiling/macos)
-  - [Ubuntu](compiling/ubuntu)
-  - [FreeBSD](compiling/freebsd)
-  - [Fedora](compiling/fedora)
+  - [Windows](https://github.com/OpenSpace/OpenSpace/wiki/Compiling-Windows)
+  - [macOS](compiling-macos)
+  - [Ubuntu](compiling-ubuntu)
+  - [FreeBSD](compiling-freebsd)
+  - [Fedora](compiling-fedora)
 
 # 4. After compiling
 - See the [Getting Started Guide: Using OpenSpace](http://wiki.openspaceproject.com/docs/users/getting-started/general) page for how to get started with running and using OpenSpace.
