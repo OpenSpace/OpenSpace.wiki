@@ -5,9 +5,12 @@ Install the following tools:
  - Git 2.7+
  - GCC 9+
  - CMake 3.12+
+ - Ninja 1.10+
 
 ## GCC
-You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps.  The final commands configure ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
+You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps.  OpenSpace will currently only build using the Ninja generator (GNU Make isn't an option).
+
+The final commands configure ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
 ```
 sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade && sudo apt-get autoclean && sudo apt-get autoremove
 ```
@@ -67,7 +70,7 @@ Note that a Qt5 installation is currently required (see general compile page). C
 # Compile OpenSpace
 1. Checkout
 1. Configure
-1. Make
+1. Build
 
 ```
 openSpaceHome="$HOME/source/OpenSpace"
@@ -78,21 +81,20 @@ mkdir -p "$openSpaceHome/build"
 cd "$openSpaceHome/build" || exit
 
 cmake \
+-G Ninja
 -DCMAKE_BUILD_TYPE:STRING="Release" \
 -DCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-9 \
 -DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-9 \
--DCMAKE_CXX_FLAGS:STRING="-DGLM_ENABLE_EXPERIMENTAL" \
--DOpenGL_GL_PREFERENCE:STRING=GLVND \
--DASSIMP_BUILD_MINIZIP=1 "$openSpaceHome"
+-DASSIMP_BUILD_MINIZIP=1 "$openSpaceHome/build"
 
-make
+ninja
 ```
 
 ### CMake step
 This can be one of the following:
-* `cmake ..` The simplest way if there are no CMake issues to resolve or build options to set.
-* `ccmake ..` A curses pseudo-gui version of CMake (run `sudo apt install cmake-curses-gui` if not installed).
-* `cmake-gui ..` A Qt GUI version of CMake.
+* `cmake -G Ninja ..` The simplest way if there are no CMake issues to resolve or build options to set.
+* `ccmake -G Ninja ..` A curses pseudo-gui version of CMake (run `sudo apt install cmake-curses-gui` if not installed).
+* `cmake-gui ..` A Qt GUI version of CMake (select Ninja in the generator menu).
 
 With any of these methods, CMake is first configured, then (if no errors) the generate step creates the build files.
 
