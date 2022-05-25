@@ -5,10 +5,9 @@ Install the following tools:
  - Git 2.7+
  - GCC 9+
  - CMake 3.12+
- - Ninja 1.10+
 
 ## GCC
-You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps.  OpenSpace will currently only build using the Ninja generator (GNU Make isn't an option).
+You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps.
 
 The final commands configure ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
 ```
@@ -81,20 +80,19 @@ mkdir -p "$openSpaceHome/build"
 cd "$openSpaceHome/build" || exit
 
 cmake \
--G Ninja
 -DCMAKE_BUILD_TYPE:STRING="Release" \
 -DCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-9 \
 -DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-9 \
 -DASSIMP_BUILD_MINIZIP=1 "$openSpaceHome/build"
 
-ninja
+make
 ```
 
 ### CMake step
 This can be one of the following:
-* `cmake -G Ninja ..` The simplest way if there are no CMake issues to resolve or build options to set.
-* `ccmake -G Ninja ..` A curses pseudo-gui version of CMake (run `sudo apt install cmake-curses-gui` if not installed).
-* `cmake-gui ..` A Qt GUI version of CMake (select Ninja in the generator menu).
+* `cmake ..` The simplest way if there are no CMake issues to resolve or build options to set.
+* `ccmake ..` A curses pseudo-gui version of CMake (run `sudo apt install cmake-curses-gui` if not installed).
+* `cmake-gui ..` A Qt GUI version of CMake.
 
 With any of these methods, CMake is first configured, then (if no errors) the generate step creates the build files.
 
