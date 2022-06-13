@@ -7,7 +7,7 @@ Install the following tools:
  - CMake 3.12+
 
 ## GCC
-You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps.
+You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps. gcc-10 also works, but currently there are problems building with gcc-11.
 
 The final commands configure ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
 ```
