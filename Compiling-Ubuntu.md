@@ -1,6 +1,13 @@
-OpenSpace has been tested on Ubuntu versions 18.04 and 20.04.
+OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04.
 
-# Developer Tools
+# 22.04
+  1. Install all of the necessary dependencies: `sudo apt install freeglut3-dev git cmake libxrandr-dev libxinerama-dev xorg-dev libxcursor-dev libxi-dev libgdal-dev libboost1.74-frb qt6-base-dev`
+  1. Clone the repository: `git clone --recursive https://github.com/OpenSpace/OpenSpace`
+  1. `cd OpenSpace && mkdir build && cd build` followed by `cmake ..` and then `make -j`
+
+
+# Pre 22.04
+## Developer Tools
 Install the following tools:
  - Git 2.7+
  - GCC 9+
@@ -66,7 +73,7 @@ git
 
 Note that a Qt5 installation is currently required (see general compile page). CMake will need help finding this install (for example, the required `Qt5_DIR` entry may be something like: /opt/Qt/5.15.0/gcc_64/lib/cmake/Qt5). In the future, this will be updated with the libQt5\*.so files which can be installed via `apt-get`.
 
-# Compile OpenSpace
+## Compile OpenSpace
 1. Checkout
 1. Configure
 1. Build
@@ -98,7 +105,7 @@ With any of these methods, CMake is first configured, then (if no errors) the ge
 
 The Web GUI interface does not work with the linux version of OpenSpace. Use the F1 menu instead, which provides full functionality but has a different layout.
 
-# Run OpenSpace
+## Run OpenSpace
 
 Execute:
 
@@ -106,7 +113,7 @@ Execute:
 "$openSpaceHome"/bin/OpenSpace
 ```
 
-# Troubleshooting
+## Troubleshooting
 Make sure that you are using the correct version of gcc/g++  
  - Double check `CMAKE_CXX_COMPILER` and `/usr/bin/c++ --version` to be sure.  It should be at least 8.0
 
