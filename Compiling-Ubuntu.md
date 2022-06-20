@@ -5,6 +5,7 @@ OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04.
   1. Clone the repository: `git clone --recursive https://github.com/OpenSpace/OpenSpace`
   1. `cd OpenSpace && mkdir build && cd build` followed by `cmake ..` and then `make -j`
 
+There are currently some issues with the compilation of Cef in Ubuntu 22.04
 
 # Pre 22.04
 ## Developer Tools
