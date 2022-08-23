@@ -27,7 +27,7 @@ see [Git](https://github.com/OpenSpace/OpenSpace/wiki/Git) for information about
 OpenSpace is written in C++20 and thus requires modern compiler versions that support a large portion of the new standard.  Thus we require the following versions of the compiler:
   - Windows:  MSVC 19.31 (Visual Studio 2022, from Version 17.1)
   - macOS:    AppleClang 13.1.6 (Xcode 13.4.1)
-  - Linux     GCC 11 or Clang 14
+  - Linux:    GCC 11 or Clang 14
 
 # 2. Required libraries
   - [SGCT](https://github.com/sgct/sgct) is the Simple Graphics Cluster Toolkit, which was developed at C-Research, Linköping University.  SGCT is included as a submodule in OpenSpace, so it will automatically be updated and built.
