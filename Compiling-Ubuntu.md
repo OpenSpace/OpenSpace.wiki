@@ -1,7 +1,7 @@
 OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04.
 
 # 22.04
-  1. Install all of the necessary dependencies: `sudo apt install freeglut3-dev git cmake libxrandr-dev libxinerama-dev xorg-dev libxcursor-dev libxi-dev libasound2-dev libgdal-dev libboost1.74-frb qt6-base-dev`
+  1. Install all of the necessary dependencies: `sudo apt install freeglut3-dev git cmake libxrandr-dev libxinerama-dev xorg-dev libxcursor-dev libxi-dev libasound2-dev libgdal-dev libboost1.74-dev qt6-base-dev`
   1. Clone the repository: `git clone --recursive https://github.com/OpenSpace/OpenSpace`
   1. `cd OpenSpace && mkdir build && cd build` followed by `cmake ..` and then `make -j`
 
