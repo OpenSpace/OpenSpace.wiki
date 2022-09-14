@@ -1,7 +1,7 @@
 # Developer Tools
 Install the following tools:
  - Git 2.7+
- - GCC 7.1+ or Clang
+ - GCC 11+ or Clang
  - CMake 3.12+
 
 ## Git
@@ -23,14 +23,14 @@ Before version 3.10.0, you will need to modify `/usr/local/share/cmake/Modules/F
 ```
 
 ## gcc
-You can install gcc7 as follows
-`sudo pkg install gcc7-devel`
+You can install gcc11 as follows
+`sudo pkg install gcc11-devel`
 
 You will need to set environment variables as follows (for sh, bash, zsh):
 ```
-CC=gcc7; export CC
-CXX=g++7; export CXX
-CPP=c++7; export CPP
+CC=gcc11; export CC
+CXX=g++11; export CXX
+CPP=c++11; export CPP
 CXXFLAGS=-std=gnu++17; export CXXFLAGS
 ```
 
