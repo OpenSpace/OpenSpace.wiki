@@ -5,17 +5,16 @@ OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04.
   1. Clone the repository: `git clone --recursive https://github.com/OpenSpace/OpenSpace`
   1. `cd OpenSpace && mkdir build && cd build` followed by `cmake ..` and then `make -j`
 
-There are currently some issues with the compilation of Cef in Ubuntu 22.04
 
 # Pre 22.04
 ## Developer Tools
 Install the following tools:
  - Git 2.7+
- - GCC 9+
+ - GCC 11+
  - CMake 3.12+
 
 ## GCC
-You can install gcc-9 using the following commands.  At the time of this writing, gcc-9 is not the default version in ubuntu 18.04 (but is default in 20.04), so this might involves some additional steps. gcc-10 also works, but currently there are problems building with gcc-11.
+You can install gcc-11 using the following commands.
 
 The final commands configure ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
 ```
@@ -28,15 +27,15 @@ reboot in case there are kernel changes
 sudo apt-get install build-essential software-properties-common
 sudo add-apt-repository ppa:ubuntu-toolchain-r/test
 sudo apt-get update
-sudo apt-get install gcc-9 g++-9
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-9 60 --slave /usr/bin/g++ g++ /usr/bin/g++-9
+sudo apt-get install gcc-11 g++-11
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 60 --slave /usr/bin/g++ g++ /usr/bin/g++-11
 sudo update-alternatives --config gcc
 ```
 
-If you don't want to install GCC 9 globally, you can overwrite the CMake options instead:
+If you don't want to install GCC 11 globally, you can overwrite the CMake options instead:
 ```
-CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-9
-CMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-9
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-11
+CMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-11
 ```
 
 If you do want to change the defaults: [here](https://stackoverflow.com/questions/7832892/how-to-change-the-default-gcc-compiler-in-ubuntu)
@@ -66,7 +65,7 @@ sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
 sudo apt-get update
 sudo apt-get install -y \
 build-essential software-properties-common \
-gcc-9 g++-9 cmake \
+gcc-11 g++-11 cmake \
 glew-utils freeglut3-dev libpng-dev \
 libxrandr-dev libxinerama-dev xorg-dev libcurl4-openssl-dev libgdal-dev libxcursor-dev \
 git
@@ -89,8 +88,8 @@ cd "$openSpaceHome/build" || exit
 
 cmake \
 -DCMAKE_BUILD_TYPE:STRING="Release" \
--DCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-9 \
--DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-9 \
+-DCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-11 \
+-DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-11 \
 -DASSIMP_BUILD_MINIZIP=1 "$openSpaceHome/build"
 
 make
