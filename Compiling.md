@@ -7,7 +7,7 @@ Please read this page first, since it contains details that apply to all platfor
   - A mouse makes navigation easier than using a trackpad, since you need both left and right mouse buttons
   - Enough disk space (all numbers approximate):
     - 1 GB of disk space to clone the GitHub repository
-    - 15 GB of additional disk space to build OpenSpace
+    - A minimum of 15 GB of additional disk space to build OpenSpace (more might be required depending on number of configurations and modules)
     - 10+ GB of disk space to hold the current OpenSpace dataset (about half for Scenes and half for SPICE kernels).  Expect that to grow as time goes on.
 
 # 1. Developer Tools
