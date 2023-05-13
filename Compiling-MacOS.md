@@ -26,6 +26,7 @@ Once you have installed homebrew you can use it to install other useful utilitie
     brew install mpv
     brew install vulkan-headers
     brew install vulkan-loader
+    brew install brotli
     brew tap osgeo/osgeo4mac && brew install gdal2
 ```
 
