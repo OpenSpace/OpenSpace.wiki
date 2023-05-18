@@ -1,4 +1,4 @@
-OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04.
+OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04. The latest LTS version (22.04) is recommended. For details on older versions of Ubuntu, see the "Outdated Versions" section below.
 
   1. Install all of the necessary dependencies: `sudo apt install freeglut3-dev git cmake libxrandr-dev libxinerama-dev xorg-dev libxcursor-dev libxi-dev libasound2-dev libgdal-dev libboost1.74-dev qt6-base-dev libmpv-dev libvulkan-dev`
   1. Clone the repository: `git clone --recursive https://github.com/OpenSpace/OpenSpace`
@@ -103,12 +103,14 @@ With any of these methods, CMake is first configured, then (if no errors) the ge
 The Web GUI interface does not work with the linux version of OpenSpace. Use the F1 menu instead, which provides full functionality but has a different layout.
 
 ## Run OpenSpace
-
 Execute:
 
 ```
 "$openSpaceHome"/bin/OpenSpace
 ```
+
+## Outdated Versions of Ubuntu
+Currently, pre- 22.04 versions of Ubuntu use versions of libmpv-dev that are too old. An up-to-date debian package for mpv installation can be downloaded from [here](https://mpv.io/installation/), which would install an updated version of libmpv-dev.
 
 ## Troubleshooting
 Make sure that you are using the correct version of gcc/g++  
