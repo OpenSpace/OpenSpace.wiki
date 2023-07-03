@@ -87,7 +87,7 @@ cmake \
 -DCMAKE_BUILD_TYPE:STRING="Release" \
 -DCMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-11 \
 -DCMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-11 \
--DASSIMP_BUILD_MINIZIP=1 "$openSpaceHome/build"
+-DASSIMP_BUILD_MINIZIP=1 "$openSpaceHome"
 
 make
 ```
