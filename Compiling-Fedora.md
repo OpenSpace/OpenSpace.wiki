@@ -4,7 +4,7 @@ OpenSpace has been tested on Fedora 33. You also need a GPU that supports OpenGL
 Install the following tools using dnf:
 
 ```
-sudo dnf install git gcc-c++ git cmake glfw-devel libXi-devel libXinerama-devel libXrandr-devel libXxf86vm-devel libXxf86vm-devel libcurl-devel mesa-libGLU-devel qt5-qtbase-devel gdal-devel harfbuzz-devel zziplib-devel 
+sudo dnf install git gcc-c++ git cmake glfw-devel libXi-devel libXinerama-devel libXrandr-devel libXxf86vm-devel libcurl-devel mesa-libGLU-devel qt5-qtbase-devel gdal-devel harfbuzz-devel zziplib-devel 
 ```
 
 # Compile OpenSpace
