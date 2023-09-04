@@ -1,6 +1,12 @@
-OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04. The latest LTS version (22.04) is recommended. For details on older versions of Ubuntu, see the "Outdated Versions" section below.
+OpenSpace requires the latest LTS version (22.04) as the Qt6 dependency is not available for 20.04 and before. For details on older versions of Ubuntu, see the "Outdated Versions" section below.
 
-  1. Install all of the necessary dependencies: `sudo apt install freeglut3-dev git cmake libxrandr-dev libxinerama-dev xorg-dev libxcursor-dev libxi-dev libasound2-dev libgdal-dev libboost1.74-dev qt6-base-dev libmpv-dev libvulkan-dev`
+  1. Install all of the necessary dependencies: `sudo apt install glew-utils libpng-dev freeglut3-dev git libxrandr-dev libxinerama-dev xorg-dev libxcursor-dev libcurl4-openssl-dev libxi-dev libasound2-dev libgdal-dev libboost1.74-dev qt6-base-dev libmpv-dev libvulkan-dev`
+  1. If it not provided through `apt`, install at least version 3.25 of CMake by
+     1. `wget https://github.com/Kitware/CMake/releases/download/v3.25.0/cmake-3.25.0-linux-x86_64.sh -q -O /tmp/cmake-install.sh`
+     1. `chmod u+x /tmp/cmake-install.sh`
+     1. `mkdir /opt/cmake`
+     1. `/tmp/cmake-install.sh --skip-license --prefix=/opt/cmake`
+     1. `ln -s /opt/cmake/bin/* /usr/local/bin`
   1. Clone the repository: `git clone --recursive https://github.com/OpenSpace/OpenSpace`
   1. `cd OpenSpace && mkdir build && cd build` followed by `cmake ..` and then `make -j`
 
@@ -8,67 +14,10 @@ OpenSpace has been tested on Ubuntu versions 18.04, 20.04, and 22.04. The latest
 Install the following tools:
  - Git 2.7+
  - GCC 11+
- - CMake 3.12+
+ - CMake 3.25+
 
-## GCC
-You can install gcc-11 using the following commands.
-
-The final commands configure ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
-```
-sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade && sudo apt-get autoclean && sudo apt-get autoremove
-```
-
-reboot in case there are kernel changes
-
-```
-sudo apt-get install build-essential software-properties-common
-sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-sudo apt-get update
-sudo apt-get install gcc-11 g++-11
-sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 60 --slave /usr/bin/g++ g++ /usr/bin/g++-11
-sudo update-alternatives --config gcc
-```
-
-If you don't want to install GCC 11 globally, you can overwrite the CMake options instead:
-```
-CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-11
-CMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-11
-```
-
-If you do want to change the defaults: [here](https://stackoverflow.com/questions/7832892/how-to-change-the-default-gcc-compiler-in-ubuntu)
 
 There are specific CMake variables that need to be set. See the "Compile OpenSpace" section below for specific commandline arguments to CMake, including CMAKE_BUILD_TYPE, CMAKE_CXX_FLAGS, OpenGL_GL_PREFERENCE, etc. If using the CMake GUI, these will need to be set manually.
-
-# Dependencies
-Install the following libraries:
-
-
-|    Package    |    Library    |
-| ------------- | ------------- |
-| [`glew-utils`](https://packages.ubuntu.com/bionic/glew-utils) | [OpenGL Extension Wrangler Library (GLEW)](http://glew.sourceforge.net/) |
-|[`freeglut3-dev`](https://packages.ubuntu.com/bionic/freeglut3-dev)|[Free OpenGL Utility Toolkit (GLUT)](http://freeglut.sourceforge.net/)|
-|[`libpng-dev`](https://packages.ubuntu.com/bionic/libpng-dev)|[PNG Library](http://www.libpng.org/pub/png/)|
-|[`libxrandr-dev`](https://packages.ubuntu.com/bionic/libxrandr-dev)|[X Window System Protocol 11 (X11) Resize, Rotate and Reflection (XRandR) extension library (development headers)](https://salsa.debian.org/xorg-team/lib/libxrandr)|
-|[`libxinerama-dev`](https://packages.ubuntu.com/bionic/libxinerama-dev)|[X Window System Protocol 11 (X11) Xinerama extension library (development headers)](https://salsa.debian.org/xorg-team/lib/libxinerama)|
-|[`xorg-dev`](https://packages.ubuntu.com/bionic/xorg-dev)|[X.Org X Window System development libraries](http://www.x.org/)|
-|[`libcurl4-openssl-dev`](https://packages.ubuntu.com/bionic/libcurl4-openssl-dev)|[Library for Client URL (cURL)(libcurl) - OpenSSL flavour](https://curl.haxx.se/)|
-|[`libgdal-dev`](https://packages.ubuntu.com/bionic/libgdal-dev)|[Geospatial Data Abstraction Library (GDAL) - Development files](http://www.gdal.org/)|
-|[`libxcursor-dev`](https://packages.ubuntu.com/bionic/libxcursor-dev)|[X cursor management library (development files)](https://www.x.org/)|
-|[`git`](https://packages.ubuntu.com/bionic/git)|[git](https://git-scm.com/)|
-
-  
-```
-sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-sudo apt-get update
-sudo apt-get install -y \
-build-essential software-properties-common \
-gcc-11 g++-11 cmake \
-glew-utils freeglut3-dev libpng-dev \
-libxrandr-dev libxinerama-dev xorg-dev libcurl4-openssl-dev libgdal-dev libxcursor-dev \
-git
-```
-
-Note that a Qt6 installation is currently required (see general compile page). CMake will need help finding this install (for example, the required `Qt6_DIR` entry may be something like: /opt/Qt/6.2.0/gcc_64/lib/cmake/Qt6). In the future, this will be updated with the libQt6\*.so files which can be installed via `apt-get`.
 
 ## Compile OpenSpace
 1. Checkout
@@ -110,7 +59,36 @@ Execute:
 ```
 
 ## Outdated Versions of Ubuntu
-Currently, pre- 22.04 versions of Ubuntu use versions of libmpv-dev that are too old. An up-to-date debian package for mpv installation can be downloaded from [here](https://mpv.io/installation/), which would install an updated version of libmpv-dev.
+Currently, pre-22.04 versions of Ubuntu use versions of `libmpv-dev` that are too old. An up-to-date debian package for mpv installation can be downloaded from [here](https://mpv.io/installation/), which would install an updated version of `libmpv-dev`.
+
+Similarly, `qt6-base-dev` is not available but can be installed through other means such as [aqtinstall](https://github.com/miurahr/aqtinstall)
+
+You can install gcc-11 using the following commands in case it is not supported:
+The final commands configure Ubuntu's "update-alternatives", which allows a user to select among multiple installations of gcc:
+```
+sudo apt-get update && sudo apt-get upgrade && sudo apt-get dist-upgrade && sudo apt-get autoclean && sudo apt-get autoremove
+```
+reboot in case there are kernel changes
+
+```
+sudo apt-get install build-essential software-properties-common
+sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+sudo apt-get update
+sudo apt-get install gcc-11 g++-11
+sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-11 60 --slave /usr/bin/g++ g++ /usr/bin/g++-11
+sudo update-alternatives --config gcc
+```
+
+If you don't want to install GCC 11 globally, you can overwrite the CMake options instead:
+```
+CMAKE_CXX_COMPILER:FILEPATH=/usr/bin/g++-11
+CMAKE_C_COMPILER:FILEPATH=/usr/bin/gcc-11
+```
+
+If you do want to change the defaults: [here](https://stackoverflow.com/questions/7832892/how-to-change-the-default-gcc-compiler-in-ubuntu)
+
+
+
 
 ## Troubleshooting
 Make sure that you are using the correct version of gcc/g++  
