@@ -27,7 +27,7 @@ Once you have installed homebrew you can use it to install other useful utilitie
     brew install vulkan-headers
     brew install vulkan-loader
     brew install brotli
-    brew tap osgeo/osgeo4mac && brew install gdal2
+    brew install gdal
 ```
 
 Additionally, only if you are compiling with Kameleon:
